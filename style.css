@@ -1,7 +1,8 @@
 
-/* ========================================
-   BEAUTY OF NATURE - COMPLETE STYLESHEET
-======================================== */
+/* ==========================================
+   BEAUTY OF NATURE
+   PREMIUM GLOWING DESIGN
+========================================== */
 
 * {
   margin: 0;
@@ -17,7 +18,7 @@ body {
 
 body {
   font-family: "DM Sans", sans-serif;
-  background: #07150d;
+  background: #06150c;
   color: #fff;
 }
 
@@ -28,28 +29,27 @@ a {
 
 .bon-home {
   position: relative;
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
   overflow: hidden;
 
   background:
     linear-gradient(
       90deg,
-      rgba(3, 17, 10, 0.70) 0%,
-      rgba(3, 17, 10, 0.35) 48%,
-      rgba(3, 17, 10, 0.12) 100%
+      rgba(2, 15, 8, 0.72),
+      rgba(3, 18, 9, 0.32),
+      rgba(2, 15, 8, 0.12)
     ),
     linear-gradient(
       0deg,
-      rgba(2, 13, 8, 0.72) 0%,
-      transparent 45%
+      rgba(2, 12, 6, 0.75),
+      transparent 55%
     ),
     url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 /* HEADER */
@@ -59,182 +59,247 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  min-height: 90px;
-  padding: 20px 4%;
+  padding: 22px 4%;
 
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  align-items: center;
+  gap: 20px;
 
   z-index: 10;
-  background: rgba(4, 20, 12, 0.20);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(7px);
+
+  background: rgba(4, 25, 13, 0.24);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
 }
 
 .bon-logo {
-  flex-shrink: 0;
   font-family: "Playfair Display", serif;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  text-shadow: 0 0 15px rgba(255,255,255,0.4);
 }
 
 .bon-logo span {
-  color: #b5e89b;
+  color: #c6f5a9;
+  text-shadow: 0 0 15px rgba(180,255,140,0.8);
 }
+
+/* NAVIGATION */
 
 .bon-nav {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
+
   padding: 8px;
 
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255,255,255,0.30);
   border-radius: 50px;
-  backdrop-filter: blur(12px);
+
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 0 15px rgba(255,255,255,0.08),
+    inset 0 0 12px rgba(255,255,255,0.06);
 }
 
 .bon-nav a {
-  padding: 10px 12px;
+  position: relative;
+  padding: 10px 13px;
   border-radius: 30px;
+
   font-size: 12px;
-  font-weight: 600;
-  color: #fff;
+  font-weight: 700;
   white-space: nowrap;
-  transition: 0.3s ease;
+
+  transition: 0.35s ease;
 }
 
 .bon-nav a:hover,
 .bon-nav .bon-active {
   color: #102313;
-  background: #d7f4c4;
-  box-shadow: 0 0 16px rgba(215, 244, 196, 0.35);
+  background: #d8f5c2;
+
+  box-shadow:
+    0 0 8px #fff,
+    0 0 18px rgba(205,255,180,0.8),
+    0 0 30px rgba(205,255,180,0.4);
+
+  transform: translateY(-2px);
 }
 
+/* LOGIN */
+
 .bon-login {
-  flex-shrink: 0;
-  padding: 11px 19px;
-  border: 1px solid rgba(220, 255, 205, 0.8);
+  padding: 12px 21px;
+
+  border: 1px solid #d8f5c2;
   border-radius: 30px;
+
+  background: rgba(20,65,34,0.50);
 
   color: #fff;
   font-size: 13px;
   font-weight: 700;
 
-  background: rgba(28, 70, 40, 0.45);
-  transition: 0.3s ease;
+  box-shadow: 0 0 12px rgba(200,255,170,0.18);
+
+  transition: 0.35s ease;
 }
 
 .bon-login:hover {
-  background: #d7f4c4;
+  background: #d8f5c2;
   color: #102313;
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px rgba(215, 244, 196, 0.45);
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 25px #bdf49c;
+
+  transform: scale(1.06);
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .bon-hero {
   position: relative;
   z-index: 2;
 
-  width: 100%;
   max-width: 850px;
   padding: 190px 0 180px 8%;
 }
 
 .bon-welcome {
-  margin-bottom: 12px;
-  color: #d8f5c4;
+  color: #d9f8c4;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 4px;
-  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px rgba(210,255,180,0.7);
 }
 
 .bon-title {
   font-family: "Playfair Display", serif;
-  font-size: clamp(43px, 6vw, 76px);
-  line-height: 1.12;
+  font-size: clamp(45px, 6vw, 78px);
+  line-height: 1.15;
   font-weight: 800;
-  color: #fff;
-  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+
+  text-shadow:
+    0 3px 15px rgba(0,0,0,0.65),
+    0 0 25px rgba(255,255,255,0.18);
 }
 
 .bon-title span {
-  color: #c7efaa;
+  color: #d2f5b5;
+  text-shadow:
+    0 0 12px rgba(190,255,155,0.8),
+    0 0 30px rgba(190,255,155,0.4);
 }
 
 .bon-tagline {
   margin-top: 18px;
-  color: #fff;
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255,255,255,0.4);
 }
 
 .bon-description {
-  max-width: 570px;
-  margin-top: 17px;
-  color: rgba(255, 255, 255, 0.91);
+  max-width: 560px;
+  margin-top: 18px;
+
   font-size: 15px;
   line-height: 1.9;
   font-weight: 500;
+
+  color: rgba(255,255,255,0.94);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 
-/* HERO BUTTONS */
+/* BUTTONS */
 
 .bon-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 28px;
+  gap: 14px;
+  margin-top: 30px;
 }
 
 .bon-button {
+  position: relative;
+  overflow: hidden;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 12px 21px;
-  min-height: 43px;
+  padding: 13px 23px;
+  min-height: 44px;
 
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 40px;
 
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: rgba(255,255,255,0.13);
+  backdrop-filter: blur(12px);
 
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 
-  backdrop-filter: blur(10px);
-  transition: 0.3s ease;
+  transition: 0.35s ease;
+}
+
+.bon-button::before,
+.bon-login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,0.55),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  transition: 0.7s ease;
+}
+
+.bon-button:hover::before {
+  left: 140%;
 }
 
 .bon-button:hover {
-  transform: translateY(-3px) scale(1.04);
-  background: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px) scale(1.05);
+
   border-color: #fff;
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 22px rgba(255,255,255,0.45);
 }
 
 .bon-button-primary {
-  background: #d7f4c4;
-  color: #15321c;
-  border-color: #d7f4c4;
+  color: #16331b;
+  background: #d8f5c2;
+  border-color: #d8f5c2;
+
+  box-shadow:
+    0 0 12px rgba(210,255,180,0.5);
 }
 
 .bon-button-primary:hover {
   background: #fff;
-  color: #15321c;
+  color: #102313;
 }
 
 /* BOTTOM STATISTICS */
@@ -260,68 +325,91 @@ a {
 }
 
 .bon-stat {
-  min-width: 112px;
-  padding: 12px 16px;
+  min-width: 120px;
+  padding: 14px 17px;
 
-  background: rgba(10, 35, 20, 0.42);
-  border: 1px solid rgba(220, 255, 205, 0.38);
-  border-radius: 13px;
-
-  backdrop-filter: blur(12px);
   text-align: center;
-  transition: 0.3s ease;
+
+  background: rgba(5,35,17,0.48);
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(210,255,190,0.48);
+  border-radius: 14px;
+
+  box-shadow:
+    0 0 12px rgba(190,255,170,0.12),
+    inset 0 0 12px rgba(255,255,255,0.05);
+
+  transition: 0.35s ease;
 }
 
 .bon-stat:hover {
-  transform: translateY(-4px);
-  border-color: #e0ffd0;
-  box-shadow: 0 0 17px rgba(220, 255, 205, 0.24);
+  transform: translateY(-6px) scale(1.04);
+
+  border-color: #e7ffd8;
+
+  box-shadow:
+    0 0 12px #fff,
+    0 0 25px rgba(190,255,160,0.45);
 }
 
 .bon-stat strong {
   display: block;
-  color: #d8f5c4;
-  font-size: 21px;
+  color: #d8f5c2;
+  font-size: 22px;
   font-weight: 800;
+
+  text-shadow: 0 0 12px rgba(190,255,150,0.65);
 }
 
 .bon-stat small {
   display: block;
-  margin-top: 4px;
+  margin-top: 5px;
+
   color: #fff;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
 }
+
+/* NATURE IS LIFE */
 
 .bon-nature-line {
   margin-left: auto;
   padding: 8px 0;
 
-  color: #fff;
-  font-family: "Playfair Display", serif;
-  font-size: 21px;
-  font-style: italic;
-  font-weight: 700;
+  font-family: "DM Sans", sans-serif;
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 
   text-align: right;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+
+  color: #fff;
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.9),
+    0 0 18px rgba(190,255,160,0.8),
+    0 0 30px rgba(190,255,160,0.45);
 }
 
 /* FOOTER */
 
 .bon-footer {
   position: absolute;
-  bottom: 2.2%;
   left: 4%;
+  bottom: 2.2%;
   z-index: 4;
 
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255,255,255,0.9);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
+  font-weight: 600;
+
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
 }
 
-/* FLOATING CONTACT BUTTONS */
+/* FLOATING BUTTONS */
 
 .bon-floating {
   position: fixed;
@@ -336,35 +424,41 @@ a {
 }
 
 .bon-float-btn {
-  width: 47px;
-  height: 47px;
+  width: 48px;
+  height: 48px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border: 2px solid #c7efaa;
+  border: 2px solid #c7efa9;
   border-radius: 50%;
 
-  background: rgba(10, 48, 26, 0.82);
+  background: rgba(8,48,23,0.82);
+  backdrop-filter: blur(12px);
+
   color: #fff;
-
   font-size: 23px;
-  font-weight: 700;
 
-  box-shadow: 0 0 14px rgba(200, 255, 180, 0.22);
-  backdrop-filter: blur(10px);
-  transition: 0.3s ease;
+  box-shadow:
+    0 0 10px rgba(200,255,170,0.4),
+    inset 0 0 10px rgba(255,255,255,0.08);
+
+  transition: 0.35s ease;
 }
 
 .bon-float-btn:hover {
-  transform: scale(1.12);
-  background: #d7f4c4;
-  color: #15321c;
-  box-shadow: 0 0 22px rgba(215, 244, 196, 0.65);
+  transform: scale(1.15);
+
+  background: #d8f5c2;
+  color: #123018;
+
+  box-shadow:
+    0 0 12px #fff,
+    0 0 25px rgba(190,255,160,0.8);
 }
 
-/* TABLET RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 1050px) {
   .bon-header {
@@ -378,37 +472,31 @@ a {
     flex-wrap: wrap;
   }
 
-  .bon-nav a {
-    font-size: 11px;
-  }
-
   .bon-hero {
-    padding-top: 210px;
+    padding-top: 220px;
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 650px) {
   .bon-home {
     min-height: 100vh;
-    background-attachment: scroll;
     background-position: center;
   }
 
   .bon-header {
     position: relative;
-    min-height: auto;
     padding: 15px 12px;
-    gap: 13px;
+    gap: 12px;
   }
 
   .bon-logo {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .bon-login {
-    padding: 9px 14px;
+    padding: 9px 13px;
     font-size: 11px;
   }
 
@@ -433,7 +521,7 @@ a {
   }
 
   .bon-title {
-    font-size: 43px;
+    font-size: 42px;
   }
 
   .bon-tagline {
@@ -452,7 +540,6 @@ a {
 
   .bon-button {
     padding: 10px 15px;
-    min-height: 39px;
     font-size: 11px;
   }
 
@@ -487,7 +574,7 @@ a {
 
   .bon-nature-line {
     align-self: flex-end;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .bon-footer {
@@ -515,7 +602,7 @@ a {
 
 @media (max-width: 380px) {
   .bon-title {
-    font-size: 36px;
+    font-size: 35px;
   }
 
   .bon-nav a {
