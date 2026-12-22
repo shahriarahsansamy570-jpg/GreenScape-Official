@@ -1,1016 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173522">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google Search Console Verification -->
-<meta name="google-site-verification" content="uOqGP7ETZB_D8IT_ed-zaPVyfs4OsnUCELp2U5qM3cA">
+  <title>Beauty of Nature | Discover the Beauty of Nature</title>
 
-<!-- SEO -->
-<title>Beauty of Nature | Bangladesh &amp; World Nature Photography</title>
-<meta name="description" content="Explore Beauty of Nature: beautiful nature photography from Bangladesh and around the world, including green fields, forests, rivers, mountains, waterfalls, flowers and sunsets.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
+  <meta name="description"
+    content="Explore beautiful nature photography, green fields, rivers, forests and sunsets at Beauty of Nature.">
 
-<!-- Social sharing preview -->
-<meta property="og:title" content="Beauty of Nature | Bangladesh &amp; World Nature Photography">
-<meta property="og:description" content="Discover beautiful nature photography, peaceful rural landscapes and the natural beauty of Bangladesh and the world.">
-<meta property="og:url" content="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Beauty of Nature">
+  <meta name="google-site-verification"
+    content="uOqGP7ETZB_D8IT_ed-zaPVyfs4OsnUCELp2U5qM3cA">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="canonical"
+    href="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
 
-<style>
-:root{
- --green:#244b31;
- --deep:#102519;
- --light:#d8e8c9;
- --cream:#f5f7ef;
- --muted:#778274;
- --serif:"Playfair Display",serif;
- --sans:"DM Sans",sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:var(--sans);background:var(--cream);color:#203327;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-button,input{font-family:inherit}
-img{width:100%;height:100%;object-fit:cover;display:block}
-.container{width:min(1200px,92%);margin:auto}
+  <link rel="stylesheet" href="style.css">
 
-/* TOP BAR */
-.topbar{
- background:#173522;color:#dcebd6;text-align:center;
- padding:9px;font-size:10px;letter-spacing:2px
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-/* NAVIGATION */
-.nav-wrap{position:absolute;top:35px;left:0;width:100%;z-index:100}
-.nav{
- width:min(1360px,94%);margin:auto;min-height:76px;
- display:flex;align-items:center;justify-content:space-between;
- gap:16px;padding:13px 22px;color:white;
- background:#10251970;border:1px solid #ffffff32;
- border-radius:17px;backdrop-filter:blur(17px)
-}
-.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.logo-icon{
- width:39px;height:39px;border:1px solid #ffffff80;
- border-radius:50%;display:grid;place-items:center;font-size:20px
-}
-.logo-name{font:20px var(--serif)}
-.logo-name small{display:block;font:8px var(--sans);letter-spacing:3px;margin-top:3px}
-.nav-links{display:flex;align-items:center;gap:22px}
-.nav-links>a,.drop-btn{font-size:11px;color:white;white-space:nowrap;opacity:.9}
-.nav-links>a:hover,.drop-btn:hover{color:#d8e8c9}
-.drop-btn{background:none;border:0;cursor:pointer}
-.dropdown{position:relative}
-.dropdown-menu{
- display:none;position:absolute;top:30px;left:-15px;width:230px;
- padding:10px;background:#f8f8f1;color:#203327;
- border-radius:12px;box-shadow:0 15px 40px #0003
-}
-.dropdown.open .dropdown-menu{display:block}
-.dropdown-menu a{display:block;padding:10px;border-radius:7px;font-size:12px}
-.dropdown-menu a:hover{background:#e4ebdc}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.search-toggle,.menu-toggle{
- width:38px;height:38px;border-radius:50%;
- border:1px solid #ffffff80;color:white;background:transparent;
- cursor:pointer;font-size:17px
-}
-.login-btn{
- background:#d8e8c9;color:#173522;padding:11px 15px;
- border-radius:30px;font-size:10px;font-weight:700;white-space:nowrap
-}
-.menu-toggle{display:none}
-
-/* SEARCH PANEL */
-.search-panel{
- display:none;position:absolute;top:88px;left:50%;
- transform:translateX(-50%);width:min(540px,94%);
- padding:12px;background:#fff;border-radius:14px;
- box-shadow:0 15px 40px #0003
-}
-.search-panel.show{display:flex;gap:8px}
-.search-panel input{
- flex:1;min-width:0;border:0;outline:0;
- padding:12px;font-size:13px;color:#203327
-}
-.search-submit{
- border:0;background:#244b31;color:white;
- padding:0 18px;border-radius:9px;cursor:pointer
-}
-
-/* HERO */
-.hero{
- min-height:760px;height:100svh;max-height:950px;
- display:flex;align-items:center;position:relative;color:white;isolation:isolate;
- background:
- linear-gradient(90deg,rgba(20,34,22,.78) 0%,rgba(35,39,25,.36) 48%,rgba(35,27,17,.10) 100%),
- linear-gradient(0deg,rgba(24,34,20,.55) 0%,transparent 52%),
- linear-gradient(180deg,rgba(190,104,45,.16),rgba(18,38,24,.08)),
- url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=90")
- center/cover;
-}
-.hero-content{width:min(1200px,90%);margin:auto;padding-top:90px}
-.hero-kicker{font-size:10px;letter-spacing:4px;color:#d7e9c8;margin-bottom:25px}
-.hero-kicker:before{content:"";display:inline-block;width:32px;height:1px;background:#d7e9c8;vertical-align:middle;margin-right:12px}
-.hero h1{
- font:500 clamp(55px,9vw,110px)/1.05 var(--serif);
- letter-spacing:-2px;max-width:850px
-}
-.hero h1 em{color:#d8e8c9}
-.hero p{max-width:450px;font-size:14px;line-height:1.9;color:#e4e9df;margin:24px 0 30px}
-.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
-.btn-primary,.btn-outline{
- display:inline-flex;align-items:center;gap:12px;
- padding:15px 22px;border-radius:30px;font-size:12px;font-weight:700
-}
-.btn-primary{background:#d8e8c9;color:#173522}
-.btn-outline{border:1px solid #ffffff80;color:white}
-.btn-primary:hover{background:white}
-.btn-outline:hover{background:#ffffff20}
-.hero-bottom{
- position:absolute;bottom:28px;left:0;width:100%;
- padding:0 5%;display:flex;justify-content:space-between;gap:16px;
- font-size:9px;letter-spacing:2px;color:#ffffffdf
-}
-.hero-note{color:#f3dcb6;text-align:center}
-.btn-primary,.btn-outline{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn-primary:hover,.btn-outline:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0003}
-
-/* GENERAL SECTION */
-section{padding:90px 0}
-.section-head{
- display:flex;justify-content:space-between;align-items:end;
- gap:25px;margin-bottom:35px
-}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#71836e;margin-bottom:13px}
-.section-title{font:500 clamp(34px,4.5vw,54px)/1.15 var(--serif)}
-.section-title em{color:#65845c}
-.section-desc{max-width:390px;font-size:12px;line-height:1.9;color:var(--muted)}
-.text-link{font-size:12px;font-weight:700;color:#34553b;white-space:nowrap}
-
-/* CATEGORY */
-.categories{background:#f5f7ef}
-.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
-.category-card{
- height:220px;position:relative;border-radius:13px;
- overflow:hidden;color:white;cursor:pointer;background:#294832;
- border:1px solid #ffffff45;transition:transform .3s ease,box-shadow .3s ease
-}
-.category-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #18352235,0 0 0 1px #d8e8c9}
-.category-card img{transition:.6s}
-.category-card:hover img{transform:scale(1.08)}
-.category-card:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#0a1e12d9,transparent 75%)
-}
-.category-info{position:absolute;bottom:18px;left:16px;right:12px;z-index:2}
-.category-info small{font-size:8px;letter-spacing:2px;color:#d5e8c6}
-.category-info h3{font:500 19px var(--serif);margin-top:7px}
-.category-arrow{
- position:absolute;right:13px;top:13px;z-index:3;
- width:30px;height:30px;border:1px solid #ffffff8a;
- border-radius:50%;display:grid;place-items:center
-}
-
-/* GALLERY */
-.gallery-section{background:white}
-.gallery-tools{
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;margin-bottom:25px;flex-wrap:wrap
-}
-.filter-list{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{
- padding:9px 14px;border:1px solid #dce4d7;
- background:white;color:#49604b;border-radius:25px;
- font-size:10px;cursor:pointer
-}
-.filter-btn.active,.filter-btn:hover{background:#244b31;color:white;border-color:#244b31}
-.result-label{font-size:12px;color:#758174}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.gallery-card{
- border-radius:12px;overflow:hidden;background:#f1f3ec;
- cursor:pointer;transition:.25s
-}
-.gallery-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #18352218}
-.gallery-image{height:210px;position:relative;overflow:hidden}
-.gallery-image img{transition:.5s}
-.gallery-card:hover .gallery-image img{transform:scale(1.05)}
-.gallery-image:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#10251940,transparent 55%)
-}
-.gallery-info{padding:14px}
-.gallery-info small{font-size:9px;color:#788675;letter-spacing:1px}
-.gallery-info h3{font:500 20px var(--serif);margin-top:5px}
-.no-results{
- display:none;text-align:center;padding:55px 15px;
- background:#f4f6ef;border-radius:14px;color:#526451
-}
-.no-results h3{font:25px var(--serif);margin-bottom:10px}
-.no-results p{font-size:12px}
-.load-more{
- display:block;margin:32px auto 0;border:0;
- background:#244b31;color:white;padding:13px 24px;
- border-radius:30px;font-size:11px;cursor:pointer
-}
-
-/* FEATURED */
-.featured{background:#edf0e7}
-.featured-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:230px 230px;gap:15px}
-.featured-card{position:relative;border-radius:14px;overflow:hidden;color:white}
-.featured-card:first-child{grid-row:span 2}
-.featured-card img{transition:.6s}
-.featured-card:hover img{transform:scale(1.06)}
-.featured-card:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#102519b8,transparent 70%)
-}
-.featured-info{position:absolute;bottom:20px;left:20px;z-index:2}
-.featured-info small{font-size:9px;letter-spacing:2px;color:#d5e8c6}
-.featured-info h3{font:25px var(--serif);margin-top:7px}
-
-/* BANGLADESH */
-.bangladesh{background:#193b27;color:white}
-.bangladesh .eyebrow{color:#c0d7ad}
-.bangladesh .section-desc{color:#d0dbcb}
-.bd-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;height:450px}
-.bd-main,.bd-small{position:relative;overflow:hidden;border-radius:14px}
-.bd-main img,.bd-small img{transition:.6s}
-.bd-main:hover img,.bd-small:hover img{transform:scale(1.05)}
-.bd-main:after,.bd-small:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#0b1d12c9,transparent 70%)
-}
-.bd-side{display:grid;grid-template-rows:1fr 1fr;gap:17px}
-.bd-label{position:absolute;bottom:20px;left:20px;z-index:2}
-.bd-label small{font-size:9px;letter-spacing:2px;color:#d5e8c6}
-.bd-label h3{font:25px var(--serif);margin-top:7px}
-
-/* WORLD */
-.world{background:#f5f7ef}
-.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.world-card{background:white;border-radius:14px;overflow:hidden}
-.world-card img{height:250px;transition:.5s}
-.world-card:hover img{transform:scale(1.04)}
-.world-card div{padding:18px}
-.world-card small{font-size:9px;letter-spacing:2px;color:#788675}
-.world-card h3{font:25px var(--serif);margin:8px 0}
-.world-card p{font-size:11px;line-height:1.8;color:var(--muted)}
-
-/* SEASONS */
-.seasons{background:white}
-.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.season-card{height:250px;position:relative;overflow:hidden;border-radius:13px;color:white}
-.season-card img{transition:.5s}
-.season-card:hover img{transform:scale(1.06)}
-.season-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1025199c,transparent)}
-.season-card h3{position:absolute;bottom:20px;left:18px;z-index:2;font:27px var(--serif)}
-
-/* MY PHOTOGRAPH */
-.personal{background:#e5eddf}
-.personal-banner{
- min-height:420px;border-radius:18px;overflow:hidden;
- display:flex;align-items:center;color:white;
- background:linear-gradient(90deg,#102519dd,#10251966,transparent),
- url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85") center/cover
-}
-.personal-content{padding:55px;max-width:620px}
-.personal-content .eyebrow{color:#d5e8c6}
-.personal-content h2{font:500 clamp(40px,5vw,62px)/1.15 var(--serif)}
-.personal-content p{font-size:12px;line-height:1.9;color:#e5ecdf;margin:18px 0 25px;max-width:390px}
-
-/* ABOUT */
-.about{background:#f5f7ef}
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
-.about-image{height:410px;border-radius:15px;overflow:hidden}
-.about-content h2{font:500 clamp(36px,4vw,52px)/1.2 var(--serif)}
-.about-content p{font-size:12px;line-height:2;color:var(--muted);margin:20px 0}
-.signature{font:italic 22px var(--serif);color:#456a47;margin-top:22px}
-
-/* FOOTER */
-footer{background:#102619;color:#e5eddf;padding:60px 0 22px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px;padding-bottom:40px}
-.footer-brand p{max-width:280px;font-size:11px;line-height:1.9;color:#b4c3b0;margin-top:18px}
-.footer-col h4{font-size:10px;letter-spacing:2px;margin-bottom:18px}
-.footer-col a{display:block;color:#b9c7b5;font-size:11px;margin:12px 0}
-.footer-col a:hover{color:#d8e8c9}
-.footer-bottom{border-top:1px solid #ffffff20;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aab9a5;font-size:10px}
-.social{display:flex;gap:15px}
-.float-contact{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;gap:11px}
-.float-contact a{
- width:49px;height:49px;border-radius:50%;display:grid; place-items:center;background:#173d29;color:white;
- border:1px solid #b9d7a7;font-size:20px;
- box-shadow:0 5px 20px #0003;transition:.25s
-}
-.float-contact a:hover{transform:scale(1.12);background:#d8e8c9;color:#173522}
-
-/* RESPONSIVE */
-@media(max-width:1050px){
- .nav-links{gap:13px}
- .category-grid{grid-template-columns:repeat(3,1fr)}
- .gallery-grid{grid-template-columns:repeat(3,1fr)}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:760px){
- .nav-wrap{top:28px}
- .nav{padding:10px 13px;min-height:65px}
- .logo-name{font-size:17px}
- .nav-links{
-  display:none;position:absolute;top:73px;left:0;width:100%;
-  padding:18px;background:#102519f5;border:1px solid #ffffff30;
-  border-radius:13px;align-items:stretch;gap:0;flex-direction:column
- }
- .nav-links.mobile-open{display:flex}
- .nav-links>a,.drop-btn{display:block;padding:13px 5px;text-align:left}
- .dropdown-menu{position:static;width:100%;margin-top:7px}
- .menu-toggle{display:block}
- .search-toggle{display:none}
- .login-btn{padding:10px 12px;font-size:9px}
- .hero{min-height:700px;height:92svh}
- .hero-content{padding-top:80px}
- .hero h1{font-size:clamp(48px,13vw,76px)}
- .hero p{font-size:12px}
- .hero-bottom{font-size:8px;letter-spacing:1px}
- section{padding:65px 0}
- .section-head{align-items:start;flex-direction:column}
- .section-desc{max-width:100%}
- .category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .category-card{height:190px}
- .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .gallery-image{height:155px}
- .gallery-info{padding:11px}
- .gallery-info h3{font-size:17px}
- .featured-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 170px 170px}
- .featured-card:first-child{grid-row:span 2}
- .featured-info h3{font-size:19px}
- .bd-grid{grid-template-columns:1fr;height:auto}
- .bd-main{height:260px}
- .bd-side{grid-template-columns:1fr 1fr;grid-template-rows:170px}
- .bd-label h3{font-size:19px}
- .world-grid{grid-template-columns:1fr 1fr}
- .world-card img{height:180px}
- .world-card div{padding:12px}
- .world-card h3{font-size:20px}
- .season-grid{grid-template-columns:1fr 1fr}
- .season-card{height:190px}
- .season-card h3{font-size:22px}
- .personal-banner{min-height:390px}
- .personal-content{padding:28px}
- .about-grid{grid-template-columns:1fr;gap:30px}
- .about-image{height:330px}
- .footer-grid{gap:25px}
-}
-@media(max-width:420px){
- .logo-icon{width:33px;height:33px}
- .logo-name{font-size:15px}
- .logo-name small{font-size:7px}
- .login-btn{padding:9px 10px}
- .category-card{height:165px}
- .category-info h3{font-size:17px}
- .gallery-image{height:135px}
- .filter-btn{padding:8px 10px;font-size:9px}
- .world-grid{grid-template-columns:1fr}
- .world-card img{height:210px}
- .footer-grid{grid-template-columns:1fr 1fr}
- .footer-brand{grid-column:span 2}
- .hero-bottom{bottom:18px}
- .hero-note{display:none}
-}
-
-/* HIDE FILTERED ITEMS */
-.gallery-card.hidden{display:none}
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="topbar">
- DISCOVER THE BEAUTY OF NATURE · BANGLADESH &amp; THE WORLD
-</div>
+  <main class="bon-home">
 
-<!-- NAVIGATION -->
-<div class="nav-wrap">
- <nav class="nav">
-  <a class="logo" href="index.html">
-   <span class="logo-icon">✦</span>
-   <span class="logo-name">Beauty of Nature<small>EXPLORE THE NATURAL WORLD</small></span>
-  </a>
+    <!-- HEADER -->
 
-  <div class="nav-links" id="navLinks">
-   <a href="index.html">Home</a>
+    <header class="bon-header">
 
-   <div class="dropdown" id="exploreDropdown">
-    <button class="drop-btn" id="dropButton" type="button">Explore Gallery ▾</button>
-    <div class="dropdown-menu">
-     <a href="#categories">Nature Categories</a>
-     <a href="#gallery">Photo Gallery</a>
-     <a href="#world">World Nature</a>
-     <a href="#seasons">Nature Seasons</a>
-    </div>
-   </div>
+      <a href="index.html" class="bon-logo">
+        ❧ Beauty of <span>Nature</span>
+      </a>
 
-   <a href="#bangladesh">Bangladesh</a>
-   <a href="#personal">My Photography</a>
-   <a href="#about">About Me</a>
-   <a href="contact.html">Contact</a>
-  </div>
+      <nav class="bon-nav">
 
-  <div class="nav-actions">
-   <button class="search-toggle" id="searchToggle" aria-label="Open search">⌕</button>
-   <a class="login-btn" href="account.html">Login / Account</a>
-   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-  </div>
+        <a href="index.html" class="bon-active">⌂ Home</a>
 
-  <form class="search-panel" id="searchPanel">
-   <input type="search" id="siteSearch" placeholder="Search nature, mountains, rivers...">
-   <button class="search-submit" type="submit">Search</button>
-  </form>
- </nav>
-</div>
+        <a href="explore-gallery.html">Explore Gallery</a>
 
-<!-- HERO -->
-<header class="hero">
- <div class="hero-content">
-  <div class="hero-kicker">WELCOME TO BEAUTY OF NATURE</div>
-  <h1>Feel the<br><em>Beauty</em> of<br>Nature.</h1>
-  <p>
-   Discover the peaceful beauty of nature through breathtaking
-   landscapes, green fields, rivers, forests and unforgettable sunsets.
-   Explore the natural world with us.
-  </p>
-  <div class="hero-buttons">
-   <a href="#gallery" class="btn-primary">Explore Gallery <span>↗</span></a>
-   <a href="#about" class="btn-outline">Discover More <span>→</span></a>
-  </div>
- </div>
- <div class="hero-bottom">
-  <span>01 — THE BEAUTY OF EARTH</span>
-  <span class="hero-note">A JOURNEY THROUGH NATURE</span>
-  <span>BANGLADESH · WORLDWIDE</span>
- </div>
-</header>
+        <a href="world-nature.html">World Nature</a>
 
-<!-- CATEGORIES -->
-<section class="categories" id="categories">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">EXPLORE BY CATEGORY</div>
-    <h2 class="section-title">Nature's <em>Gallery</em></h2>
-   </div>
-   <p class="section-desc">
-    Every corner of the natural world has a story.
-    Choose a category and discover its beauty.
-   </p>
-  </div>
+        <a href="my-photography.html">My Photography</a>
 
-  <div class="category-grid">
-   <a href="#gallery" class="category-card" data-category="forest">
-    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85" alt="Beautiful green forest">
-    <span class="category-arrow">↗</span>
-    <div class="category-info"><small>01 · GREEN WORLD</small><h3>Forests</h3></div>
-   </a>
+        <a href="videos.html">Videos</a>
 
-   <a href="#gallery" class="category-card" data-category="mountain">
-    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=85" alt="Mountain landscape">
-    <span class="category-arrow">↗</span>
-    <div class="category-info"><small>02 · HIGH LAND</small><h3>Mountains</h3></div>
-   </a>
+        <a href="about.html">About Me</a>
 
-   <a href="#gallery" class="category-card" data-category="river">
-    <img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=700&q=85" alt="Peaceful river">
-    <span class="category-arrow">↗</span>
-    <div class="category-info"><small>03 · BLUE BEAUTY</small><h3>Rivers</h3></div>
-   </a>
+        <a href="contact.html">Contact</a>
 
-   <a href="#gallery" class="category-card" data-category="waterfall">
-    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=700&q=85" alt="Waterfall in nature">
-    <span class="category-arrow">↗</span>
-    <div class="category-info"><small>04 · FLOWING WATER</small><h3>Waterfalls</h3></div>
-   </a>
+      </nav>
 
-   <a href="#gallery" class="category-card" data-category="flower">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="Beautiful flowers">
-    <span class="category-arrow">↗</span>
-    <div class="category-info"><small>05 · COLORFUL LIFE</small><h3>Flowers</h3></div>
-   </a>
-  </div>
- </div>
-</section>
+      <a href="account.html" class="bon-login">
+        Login / Account
+      </a>
 
-<!-- PHOTO GALLERY -->
-<section class="gallery-section" id="gallery">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">A COLLECTION OF BEAUTY</div>
-    <h2 class="section-title">Explore <em>Gallery</em></h2>
-   </div>
-   <p class="section-desc">
-    Explore peaceful moments from nature.
-    Select a category to find the photographs you love.
-   </p>
-  </div>
+    </header>
 
-  <div class="gallery-tools">
-   <div class="filter-list" id="filterList">
-    <button class="filter-btn active" data-filter="all">All Photos</button>
-    <button class="filter-btn" data-filter="forest">Forest</button>
-    <button class="filter-btn" data-filter="mountain">Mountains</button>
-    <button class="filter-btn" data-filter="river">Rivers</button>
-    <button class="filter-btn" data-filter="waterfall">Waterfalls</button>
-    <button class="filter-btn" data-filter="flower">Flowers</button>
-    <button class="filter-btn" data-filter="sunset">Sunset</button>
-   </div>
-   <span class="result-label" id="resultCount">12 photographs</span>
-  </div>
 
-  <div class="gallery-grid" id="galleryGrid">
+    <!-- MAIN HOME CONTENT -->
 
-   <article class="gallery-card" data-category="forest" data-search="forest green trees nature">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=85" alt="Green forest trees">
-    </div>
-    <div class="gallery-info"><small>FOREST · 01</small><h3>Green Forest</h3></div>
-   </article>
+    <section class="bon-hero">
 
-   <article class="gallery-card" data-category="mountain" data-search="mountain hills landscape">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Beautiful mountains">
-    </div>
-    <div class="gallery-info"><small>MOUNTAIN · 02</small><h3>Mountain View</h3></div>
-   </article>
+      <p class="bon-welcome">
+        Welcome to
+      </p>
 
-   <article class="gallery-card" data-category="river" data-search="river water nature">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=800&q=85" alt="River in nature">
-    </div>
-    <div class="gallery-info"><small>RIVER · 03</small><h3>River Beauty</h3></div>
-   </article>
+      <h1 class="bon-title">
+        ❧ Beauty of <span>Nature</span>
+      </h1>
 
-   <article class="gallery-card" data-category="waterfall" data-search="waterfall jharna flowing water">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=85" alt="Waterfall">
-    </div>
-    <div class="gallery-info"><small>WATERFALL · 04</small><h3>Natural Waterfall</h3></div>
-   </article>
+      <p class="bon-tagline">
+        Discover The Beauty Of Nature
+      </p>
 
-   <article class="gallery-card" data-category="flower" data-search="flower colorful garden">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85" alt="Colorful flowers">
-    </div>
-    <div class="gallery-info"><small>FLOWER · 05</small><h3>Flower Garden</h3></div>
-   </article>
+      <p class="bon-description">
+        Explore breathtaking landscapes, green fields,
+        beautiful rivers, peaceful forests and unforgettable
+        sunsets. Discover the wonderful beauty of our nature.
+      </p>
 
-   <article class="gallery-card" data-category="sunset" data-search="sunset orange sky evening">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=800&q=85" alt="Golden sunset">
-    </div>
-    <div class="gallery-info"><small>SUNSET · 06</small><h3>Golden Sunset</h3></div>
-   </article>
+      <div class="bon-actions">
 
-   <article class="gallery-card" data-category="mountain" data-search="snow mountain landscape">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85" alt="Snow covered mountain">
-    </div>
-    <div class="gallery-info"><small>MOUNTAIN · 07</small><h3>Snowy Peaks</h3></div>
-   </article>
+        <a href="explore-gallery.html"
+          class="bon-button bon-button-primary">
+          ❧ Explore Gallery →
+        </a>
 
-   <article class="gallery-card" data-category="river" data-search="blue lake water river">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85" alt="Lake and mountain">
-    </div>
-    <div class="gallery-info"><small>WATER · 08</small><h3>Quiet Blue Lake</h3></div>
-   </article>
+        <a href="videos.html" class="bon-button">
+          ▶ Watch Videos →
+        </a>
 
-   <article class="gallery-card" data-category="forest" data-search="forest pathway trees green">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=85" alt="Forest pathway">
-    </div>
-    <div class="gallery-info"><small>FOREST · 09</small><h3>Forest Pathway</h3></div>
-   </article>
+      </div>
 
-   <article class="gallery-card" data-category="flower" data-search="pink flower nature">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=85" alt="Pink flower">
-    </div>
-    <div class="gallery-info"><small>FLOWER · 10</small><h3>Soft Petals</h3></div>
-   </article>
+    </section>
 
-   <article class="gallery-card" data-category="sunset" data-search="sunset sky orange clouds">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Sunset landscape">
-    </div>
-    <div class="gallery-info"><small>SUNSET · 11</small><h3>Evening Glow</h3></div>
-   </article>
 
-   <article class="gallery-card" data-category="waterfall" data-search="waterfall green forest">
-    <div class="gallery-image">
-     <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=85" alt="Water flowing in nature">
-    </div>
-    <div class="gallery-info"><small>WATER · 12</small><h3>Flowing Nature</h3></div>
-   </article>
+    <!-- NATURE STATISTICS -->
 
-  </div>
+    <section class="bon-bottom">
 
-  <div class="no-results" id="noResults">
-   <h3>No photographs found</h3>
-   <p>Try searching for forest, mountain, river, flower or sunset.</p>
-  </div>
+      <div class="bon-stats">
 
-  <button class="load-more" id="resetGallery" type="button">Show All Photographs</button>
- </div>
-</section>
+        <div class="bon-stat">
+          <strong>1000+</strong>
+          <small>Beautiful Photos</small>
+        </div>
 
-<!-- FEATURED COLLECTION -->
-<section class="featured">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">HANDPICKED MOMENTS</div>
-    <h2 class="section-title">Nature <em>Highlights</em></h2>
-   </div>
-   <p class="section-desc">Some beautiful scenes remind us how wonderful our world is.</p>
-  </div>
+        <div class="bon-stat">
+          <strong>7+</strong>
+          <small>Nature Categories</small>
+        </div>
 
-  <div class="featured-grid">
-   <a class="featured-card" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Peaceful mountain lake">
-    <div class="featured-info"><small>DISCOVER THE PEACE</small><h3>Peaceful Landscapes</h3></div>
-   </a>
-   <a class="featured-card" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=800&q=85" alt="Sunset sky">
-    <div class="featured-info"><small>GOLDEN MOMENTS</small><h3>Sunset Stories</h3></div>
-   </a>
-   <a class="featured-card" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=85" alt="Forest">
-    <div class="featured-info"><small>GREEN WORLD</small><h3>Forest Dreams</h3></div>
-   </a>
-   <a class="featured-card" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85" alt="Flower garden">
-    <div class="featured-info"><small>COLOR OF LIFE</small><h3>Flower Moments</h3></div>
-   </a>
-   <a class="featured-card" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=85" alt="Waterfall">
-    <div class="featured-info"><small>WILD BEAUTY</small><h3>Waterfall Views</h3></div>
-   </a>
-  </div>
- </div>
-</section>
+        <div class="bon-stat">
+          <strong>Nature</strong>
+          <small>Our Inspiration</small>
+        </div>
 
-<!-- BANGLADESH NATURE -->
-<section class="bangladesh" id="bangladesh">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">MY BEAUTIFUL COUNTRY</div>
-    <h2 class="section-title">Beauty of <em>Bangladesh</em></h2>
-   </div>
-   <p class="section-desc">
-    Green villages, rivers, fields and beautiful natural scenery
-    make Bangladesh a wonderful place.
-   </p>
-  </div>
+      </div>
 
-  <div class="bd-grid">
-   <a class="bd-main" href="#gallery">
-    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85" alt="Green countryside landscape">
-    <div class="bd-label"><small>THE GREEN COUNTRYSIDE</small><h3>Village &amp; Fields</h3></div>
-   </a>
-   <div class="bd-side">
-    <a class="bd-small" href="#gallery">
-     <img src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=700&q=85" alt="River landscape">
-     <div class="bd-label"><small>RIVER BEAUTY</small><h3>Rivers of Bangladesh</h3></div>
+      <div class="bon-nature-line">
+        Nature is Life...
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bon-footer">
+      © 2026 Beauty of Nature —
+      Created by শাহরিয়ার হাসান সামি
+    </footer>
+
+  </main>
+
+
+  <!-- FLOATING CONTACT BUTTONS -->
+
+  <div class="bon-floating">
+
+    <a class="bon-float-btn"
+      href="https://wa.me/"
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp">
+      ☏
     </a>
-    <a class="bd-small" href="#gallery">
-     <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=700&q=85" alt="Golden evening sky">
-     <div class="bd-label"><small>GOLDEN EVENING</small><h3>Sunset Moments</h3></div>
+
+    <a class="bon-float-btn"
+      href="https://www.facebook.com/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Facebook">
+      ✉
     </a>
-   </div>
+
   </div>
- </div>
-</section>
-
-<!-- WORLD NATURE -->
-<section class="world" id="world">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">BEYOND BORDERS</div>
-    <h2 class="section-title">World <em>Nature</em></h2>
-   </div>
-   <p class="section-desc">Discover the natural beauty of different landscapes around our planet.</p>
-  </div>
-
-  <div class="world-grid">
-   <article class="world-card">
-    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Mountain ranges">
-    <div><small>HIGH LANDSCAPES</small><h3>Majestic Mountains</h3><p>Explore the beauty of mountain landscapes and distant peaks.</p></div>
-   </article>
-   <article class="world-card">
-    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Green forest">
-    <div><small>GREEN PLANET</small><h3>Deep Forests</h3><p>Find peace in the green world of trees and natural life.</p></div>
-   </article>
-   <article class="world-card">
-    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=85" alt="Natural waterfall">
-    <div><small>FLOWING BEAUTY</small><h3>Waterfall Wonders</h3><p>Discover the amazing movement and beauty of flowing water.</p></div>
-   </article>
-  </div>
- </div>
-</section>
-
-<!-- SEASONS -->
-<section class="seasons" id="seasons">
- <div class="container">
-  <div class="section-head">
-   <div>
-    <div class="eyebrow">THE CHANGING WORLD</div>
-    <h2 class="section-title">Nature Through <em>Seasons</em></h2>
-   </div>
-   <p class="section-desc">Every season paints nature in a different color.</p>
-  </div>
-
-  <div class="season-grid">
-   <article class="season-card">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="Spring flowers">
-    <h3>Spring</h3>
-   </article>
-   <article class="season-card">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Summer landscape">
-    <h3>Summer</h3>
-   </article>
-   <article class="season-card">
-    <img src="https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=700&q=85" alt="Autumn sunset">
-    <h3>Autumn</h3>
-   </article>
-   <article class="season-card">
-    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=85" alt="Winter forest">
-    <h3>Winter</h3>
-   </article>
-  </div>
- </div>
-</section>
-
-<!-- MY PHOTOGRAPHY -->
-<section class="personal" id="personal">
- <div class="container">
-  <div class="personal-banner">
-   <div class="personal-content">
-    <div class="eyebrow">CAPTURED THROUGH MY LENS</div>
-    <h2>My Photography</h2>
-    <p>
-     A personal collection of nature photographs.
-     Every picture captures a moment, a memory and a little piece of beauty.
-    </p>
-    <a href="my-photography.html" class="btn-primary">View My Photos <span>↗</span></a>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
- <div class="container">
-  <div class="about-grid">
-   <div class="about-image">
-    <img src="images/IMG-20260921-WA0066.jpg" alt="Website creator">
-   </div>
-   <div class="about-content">
-    <div class="eyebrow">A LITTLE ABOUT THE CREATOR</div>
-    <h2>Behind the <em>Beauty of Nature</em></h2>
-    <p>
-     Welcome to Beauty of Nature. This website is created to share
-     the wonderful beauty of nature through photography.
-     From peaceful village landscapes to forests, rivers,
-     mountains and sunsets, every natural scene has its own story.
-    </p>
-    <p>
-     Thank you for visiting and exploring the beauty of our natural world.
-    </p>
-    <div class="signature">Created with passion for nature</div>
-   </div>
-  </div>
- </div>
-</section><!-- FOOTER -->
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div class="footer-brand">
-    <a class="logo" href="index.html">
-     <span class="logo-icon">✦</span>
-     <span class="logo-name">Beauty of Nature<small>EXPLORE THE NATURAL WORLD</small></span>
-    </a>
-    <p>
-     Discover the beauty of nature through photography.
-     Explore the peaceful landscapes of Bangladesh and the world.
-    </p>
-   </div>
-
-   <div class="footer-col">
-    <h4>EXPLORE</h4>
-    <a href="index.html">Home</a>
-    <a href="#categories">Nature Categories</a>
-    <a href="#gallery">Photo Gallery</a>
-    <a href="#world">World Nature</a>
-   </div>
-
-   <div class="footer-col">
-    <h4>INFORMATION</h4>
-    <a href="#about">About Me</a>
-    <a href="my-photography.html">My Photography</a>
-    <a href="contact.html">Contact</a>
-    <a href="account.html">Login / Account</a>
-   </div>
-
-   <div class="footer-col">
-    <h4>USEFUL LINKS</h4>
-    <a href="faq.html">FAQ</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-   </div>
-  </div>
-
-  <div class="footer-bottom">
-   <span>© 2026 Beauty of Nature. All rights reserved.</span>
-   <span>Created by শাহরিয়ার হাসান সামি</span>
-   <div class="social">
-    <a href="#" aria-label="Facebook">Facebook</a>
-    <a href="#" aria-label="YouTube">YouTube</a>
-   </div>
-  </div>
- </div>
-</footer>
-
-<!-- FLOATING CONTACT BUTTONS -->
-<div class="float-contact">
- <a href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp message">✉</a>
- <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook message">✉</a>
-</div>
-
-<!-- JAVASCRIPT -->
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-const searchToggle = document.getElementById("searchToggle");
-const searchPanel = document.getElementById("searchPanel");
-const siteSearch = document.getElementById("siteSearch");
-const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
-const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-const resultCount = document.getElementById("resultCount");
-const noResults = document.getElementById("noResults");
-const resetGallery = document.getElementById("resetGallery");
-const exploreDropdown = document.getElementById("exploreDropdown");
-const dropButton = document.getElementById("dropButton");
-
-let activeFilter = "all";
-let activeSearch = "";
-
-menuToggle.addEventListener("click", () => {
- navLinks.classList.toggle("mobile-open");
-});
-
-searchToggle.addEventListener("click", () => {
- searchPanel.classList.toggle("show");
- if(searchPanel.classList.contains("show")){
-  siteSearch.focus();
- }
-});
-
-dropButton.addEventListener("click", () => {
- exploreDropdown.classList.toggle("open");
-});
-
-document.addEventListener("click", (event) => {
- if(!exploreDropdown.contains(event.target)){
-  exploreDropdown.classList.remove("open");
- }
-});
-
-function updateGallery(){
- let visible = 0;
-
- galleryCards.forEach(card => {
-  const category = card.dataset.category;
-  const searchText = (
-   card.dataset.search + " " +
-   card.querySelector("h3").textContent
-  ).toLowerCase();
-
-  const categoryMatch =
-   activeFilter === "all" || category === activeFilter;
-
-  const searchMatch =
-   !activeSearch || searchText.includes(activeSearch);
-
-  const show = categoryMatch && searchMatch;
-
-  card.classList.toggle("hidden", !show);
-
-  if(show) visible++;
- });
-
- resultCount.textContent = visible + " photographs";
- noResults.style.display = visible === 0 ? "block" : "none";
-}
-
-filterButtons.forEach(button => {
- button.addEventListener("click", () => {
-  activeFilter = button.dataset.filter;
-
-  filterButtons.forEach(item => {
-   item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  updateGallery();
-
-  document.getElementById("gallery").scrollIntoView({
-   behavior:"smooth"
-  });
- });
-});
-
-document.getElementById("searchPanel").addEventListener("submit", event => {
- event.preventDefault();
-
- const query = siteSearch.value.trim().toLowerCase();
-
- if(!query) return;
-
- activeSearch = query;
- activeFilter = "all";
-
- filterButtons.forEach(button => {
-  button.classList.toggle(
-   "active",
-   button.dataset.filter === "all"
-  );
- });
-
- updateGallery();
-
- searchPanel.classList.remove("show");
-
- document.getElementById("gallery").scrollIntoView({
-  behavior:"smooth"
- });
-});
-
-document.querySelectorAll(".category-card").forEach(card => {
- card.addEventListener("click", () => {
-  const category = card.dataset.category;
-
-  activeFilter = category;
-  activeSearch = "";
-
-  filterButtons.forEach(button => {
-   button.classList.toggle(
-    "active",
-    button.dataset.filter === category
-   );
-  });
-
-  siteSearch.value = "";
-  updateGallery();
- });
-});
-
-resetGallery.addEventListener("click", () => {
- activeFilter = "all";
- activeSearch = "";
- siteSearch.value = "";
-
- filterButtons.forEach(button => {
-  button.classList.toggle(
-   "active",
-   button.dataset.filter === "all"
-  );
- });
-
- updateGallery();
-
- document.getElementById("gallery").scrollIntoView({
-  behavior:"smooth"
- });
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
- link.addEventListener("click", () => {
-  navLinks.classList.remove("mobile-open");
- });
-});
-
-updateGallery();
-</script>
 
 </body>
 </html>
