@@ -1,120 +1,529 @@
 
- /* ==================================
-   HOMEPAGE FINAL DESIGN ADJUSTMENTS
-   ================================== */
+/* ========================================
+   BEAUTY OF NATURE - COMPLETE STYLESHEET
+======================================== */
 
-/* BOTTOM AREA */
-.bon-bottom {
-    position: absolute;
-    left: 3%;
-    bottom: 7%;
-    width: 94%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 5;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* SMALLER STATISTICS BOX */
-.bon-stats {
-    padding: 8px 10px;
-    gap: 0;
-    border-radius: 18px;
-    background: rgba(0, 30, 8, 0.68);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(90, 255, 90, 0.5);
+html,
+body {
+  width: 100%;
+  min-height: 100%;
 }
 
-.bon-stat {
-    min-width: 135px;
-    padding: 5px 13px;
-    gap: 8px;
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #07150d;
+  color: #fff;
 }
 
-.bon-stat strong {
-    font-size: 19px;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.bon-stat small {
-    font-size: 11px;
+.bon-home {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 17, 10, 0.70) 0%,
+      rgba(3, 17, 10, 0.35) 48%,
+      rgba(3, 17, 10, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(2, 13, 8, 0.72) 0%,
+      transparent 45%
+    ),
+    url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-/* NATURE IS LIFE — RIGHT CORNER */
-.bon-nature-line {
-    position: static;
-    margin-left: auto;
-    margin-right: 2%;
-    font-size: 27px;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    transform: rotate(-5deg);
-    color: #ffffff;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+/* HEADER */
+
+.bon-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 20px 4%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  z-index: 10;
+  background: rgba(4, 20, 12, 0.20);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(7px);
 }
 
-/* SMALLER AND PREMIUM BUTTONS */
+.bon-logo {
+  flex-shrink: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.bon-logo span {
+  color: #b5e89b;
+}
+
+.bon-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 50px;
+  backdrop-filter: blur(12px);
+}
+
+.bon-nav a {
+  padding: 10px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.bon-nav a:hover,
+.bon-nav .bon-active {
+  color: #102313;
+  background: #d7f4c4;
+  box-shadow: 0 0 16px rgba(215, 244, 196, 0.35);
+}
+
+.bon-login {
+  flex-shrink: 0;
+  padding: 11px 19px;
+  border: 1px solid rgba(220, 255, 205, 0.8);
+  border-radius: 30px;
+
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+
+  background: rgba(28, 70, 40, 0.45);
+  transition: 0.3s ease;
+}
+
+.bon-login:hover {
+  background: #d7f4c4;
+  color: #102313;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(215, 244, 196, 0.45);
+}
+
+/* HERO SECTION */
+
+.bon-hero {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 850px;
+  padding: 190px 0 180px 8%;
+}
+
+.bon-welcome {
+  margin-bottom: 12px;
+  color: #d8f5c4;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.bon-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.12;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.bon-title span {
+  color: #c7efaa;
+}
+
+.bon-tagline {
+  margin-top: 18px;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bon-description {
+  max-width: 570px;
+  margin-top: 17px;
+  color: rgba(255, 255, 255, 0.91);
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 500;
+}
+
+/* HERO BUTTONS */
+
 .bon-actions {
-    gap: 14px;
-    margin-top: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
 }
 
 .bon-button {
-    padding: 12px 21px;
-    font-size: 14px;
-    font-weight: 700;
-    border-radius: 35px;
-    letter-spacing: 0.2px;
-    transition: all 0.3s ease;
-}
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-.bon-button:first-child {
-    box-shadow: 0 0 12px rgba(65, 255, 0, 0.35);
+  padding: 12px 21px;
+  min-height: 43px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
 }
 
 .bon-button:hover {
-    transform: translateY(-3px) scale(1.04);
+  transform: translateY(-3px) scale(1.04);
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+  border-color: #fff;
 }
 
-/* MOBILE ADJUSTMENT */
-@media (max-width: 700px) {
-
-    .bon-bottom {
-        bottom: 8%;
-        left: 4%;
-        width: 92%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .bon-stats {
-        padding: 6px;
-        width: 100%;
-    }
-
-    .bon-stat {
-        min-width: 0;
-        padding: 5px;
-    }
-
-    .bon-nature-line {
-        display: block;
-        align-self: flex-end;
-        margin-right: 2%;
-        font-size: 20px;
-    }
-
-    .bon-actions {
-        gap: 9px;
-    }
-
-    .bon-button {
-        padding: 10px 14px;
-        font-size: 12px;
-    }
+.bon-button-primary {
+  background: #d7f4c4;
+  color: #15321c;
+  border-color: #d7f4c4;
 }
 
-        bottom: 2%;
-        font-size: 10px;
-    }
+.bon-button-primary:hover {
+  background: #fff;
+  color: #15321c;
+}
+
+/* BOTTOM STATISTICS */
+
+.bon-bottom {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 9%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+
+  z-index: 3;
+}
+
+.bon-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bon-stat {
+  min-width: 112px;
+  padding: 12px 16px;
+
+  background: rgba(10, 35, 20, 0.42);
+  border: 1px solid rgba(220, 255, 205, 0.38);
+  border-radius: 13px;
+
+  backdrop-filter: blur(12px);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.bon-stat:hover {
+  transform: translateY(-4px);
+  border-color: #e0ffd0;
+  box-shadow: 0 0 17px rgba(220, 255, 205, 0.24);
+}
+
+.bon-stat strong {
+  display: block;
+  color: #d8f5c4;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.bon-stat small {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.bon-nature-line {
+  margin-left: auto;
+  padding: 8px 0;
+
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 700;
+
+  text-align: right;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* FOOTER */
+
+.bon-footer {
+  position: absolute;
+  bottom: 2.2%;
+  left: 4%;
+  z-index: 4;
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+/* FLOATING CONTACT BUTTONS */
+
+.bon-floating {
+  position: fixed;
+  right: 22px;
+  top: 43%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  z-index: 20;
+}
+
+.bon-float-btn {
+  width: 47px;
+  height: 47px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #c7efaa;
+  border-radius: 50%;
+
+  background: rgba(10, 48, 26, 0.82);
+  color: #fff;
+
+  font-size: 23px;
+  font-weight: 700;
+
+  box-shadow: 0 0 14px rgba(200, 255, 180, 0.22);
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.bon-float-btn:hover {
+  transform: scale(1.12);
+  background: #d7f4c4;
+  color: #15321c;
+  box-shadow: 0 0 22px rgba(215, 244, 196, 0.65);
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .bon-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bon-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .bon-nav a {
+    font-size: 11px;
+  }
+
+  .bon-hero {
+    padding-top: 210px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+  .bon-home {
+    min-height: 100vh;
+    background-attachment: scroll;
+    background-position: center;
+  }
+
+  .bon-header {
+    position: relative;
+    min-height: auto;
+    padding: 15px 12px;
+    gap: 13px;
+  }
+
+  .bon-logo {
+    font-size: 21px;
+  }
+
+  .bon-login {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+  .bon-nav {
+    gap: 3px;
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .bon-nav a {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .bon-hero {
+    padding: 85px 23px 250px;
+  }
+
+  .bon-welcome {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .bon-title {
+    font-size: 43px;
+  }
+
+  .bon-tagline {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .bon-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .bon-actions {
+    gap: 9px;
+  }
+
+  .bon-button {
+    padding: 10px 15px;
+    min-height: 39px;
+    font-size: 11px;
+  }
+
+  .bon-bottom {
+    left: 15px;
+    right: 15px;
+    bottom: 65px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bon-stats {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .bon-stat {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 5px;
+  }
+
+  .bon-stat strong {
+    font-size: 17px;
+  }
+
+  .bon-stat small {
+    font-size: 9px;
+  }
+
+  .bon-nature-line {
+    align-self: flex-end;
+    font-size: 17px;
+  }
+
+  .bon-footer {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 9px;
+  }
+
+  .bon-floating {
+    right: 12px;
+    top: auto;
+    bottom: 115px;
+    gap: 9px;
+  }
+
+  .bon-float-btn {
+    width: 39px;
+    height: 39px;
+    font-size: 19px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .bon-title {
+    font-size: 36px;
+  }
+
+  .bon-nav a {
+    padding: 7px;
+    font-size: 9px;
+  }
+
+  .bon-stat strong {
+    font-size: 15px;
+  }
 }
