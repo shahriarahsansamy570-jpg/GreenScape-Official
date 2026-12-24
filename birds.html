@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birds Gallery | GreenScape</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(2, 18, 10, 0.78), rgba(2, 18, 10, 0.92)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center / cover fixed;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: rgba(3, 20, 11, 0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .logo {
+      color: #b9f6c9;
+      font-size: 25px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 17px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #092014;
+      background: #b9f6c9;
+      box-shadow: 0 0 15px rgba(185,246,201,0.5);
+      transform: scale(1.05);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 7vw, 65px);
+      color: #d2ffdc;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #e0eee3;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .gallery {
+      width: 90%;
+      max-width: 1250px;
+      margin: 0 auto 70px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(8, 35, 20, 0.85);
+      border: 1px solid rgba(190,255,205,0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-7px) scale(1.025);
+      border-color: #c7ffd5;
+      box-shadow: 0 0 22px rgba(180,255,200,0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card p {
+      padding: 13px;
+      color: #e5ffeb;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 35px 15px;
+      color: #d8f5df;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.94);
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 38px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      background: rgba(0,0,0,0.45);
+      color: #c9ddce;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 13px;
+      }
+
+      .photo-card img {
+        height: 165px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="index.html">GreenScape</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore-gallery.html">Explore Gallery</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Birds Gallery</h1>
+    <p>Discover the beautiful world of birds through nature photography.</p>
+  </section>
+
+  <main class="gallery" data-gallery-category="birds">
+    <p class="message">Loading bird photographs...</p>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-lightbox" id="closeLightbox" aria-label="Close">&times;</button>
+    <img id="largeImage" src="" alt="Bird photograph">
+  </div>
+
+  <footer>
+    © 2026 GreenScape — Created by Shahriar Ahsan Samy.
+  </footer>
+
+  <script src="gallery.js" defer></script>
+
+</body>
+</html>
