@@ -6,13 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Rivers Gallery | Green Scape</title>
-
-  <meta name="description" content="Explore beautiful rivers and flowing water photography at Green Scape.">
+  <meta name="description" content="Explore beautiful rivers, flowing water and river landscape photography at Green Scape.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -22,9 +20,9 @@
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      color: #ffffff;
       min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
       background:
         linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
@@ -32,93 +30,98 @@
     }
 
     header {
-      width: 100%;
-      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,.12);
+      gap: 12px;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
     }
 
     .logo {
+      color: white;
       font-family: 'Playfair Display', serif;
-      font-size: 27px;
-      color: #ffffff;
-      font-weight: 700;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
     }
 
     .logo span {
-      color: #80d69a;
+      color: #75ff69;
     }
 
-    nav {
+    .nav-buttons {
       display: flex;
-      gap: 25px;
+      gap: 10px;
     }
 
-    nav a {
-      color: #ffffff;
+    .nav-buttons a {
+      color: white;
       text-decoration: none;
-      font-size: 14px;
+      padding: 10px 17px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
       transition: .3s;
+      font-size: 13px;
     }
 
-    nav a:hover {
-      color: #80d69a;
+    .nav-buttons a:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
     }
 
     .hero {
       text-align: center;
-      padding: 85px 20px 55px;
+      padding: 65px 20px 35px;
     }
 
     .hero small {
-      color: #80d69a;
-      letter-spacing: 3px;
-      font-size: 12px;
+      color: #8aff78;
+      letter-spacing: 4px;
       font-weight: 700;
     }
 
     .hero h1 {
+      margin-top: 15px;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 6vw, 65px);
-      margin: 18px 0;
+      font-size: clamp(40px, 6vw, 65px);
     }
 
     .hero h1 span {
-      color: #80d69a;
+      color: #7aff68;
     }
 
     .hero p {
-      color: #c9d8cd;
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.8;
+      margin-top: 15px;
+      color: #d0e7d1;
       font-size: 15px;
     }
 
     .gallery {
-      width: 86%;
+      width: 90%;
       max-width: 1250px;
-      margin: 20px auto 90px;
+      margin: 25px auto 75px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
+      gap: 22px;
     }
 
     .photo-card {
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(128,214,154,.25);
-      border-radius: 15px;
       overflow: hidden;
-      cursor: pointer;
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
       transition: .35s;
+      cursor: pointer;
     }
 
     .photo-card:hover {
-      transform: translateY(-8px);
-      border-color: #80d69a;
-      box-shadow: 0 10px 35px rgba(128,214,154,.2);
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
     }
 
     .photo-card img {
@@ -130,140 +133,149 @@
     }
 
     .photo-card:hover img {
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
 
     .photo-card p {
       padding: 14px;
-      color: #dce9df;
-      font-size: 13px;
+      text-align: center;
+      color: #d0e7d1;
+      font-size: 14px;
       overflow-wrap: anywhere;
     }
 
     .message {
-      grid-column: 1 / -1;
       text-align: center;
-      color: #c9d8cd;
-      padding: 30px;
+      color: #c4e8c7;
+      padding: 25px;
+      grid-column: 1 / -1;
     }
 
-    #lightbox {
+    .lightbox {
+      display: none;
       position: fixed;
       inset: 0;
+      z-index: 10;
       background: rgba(0,0,0,.94);
-      display: none;
-      justify-content: center;
       align-items: center;
-      z-index: 999;
-      padding: 25px;
+      justify-content: center;
+      padding: 20px;
     }
 
-    #largeImage {
-      max-width: 90%;
+    .lightbox img {
+      max-width: 95%;
       max-height: 85vh;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
-    #closeLightbox {
+    .close {
       position: absolute;
-      top: 25px;
-      right: 35px;
-      background: transparent;
+      top: 18px;
+      right: 25px;
       color: white;
-      border: none;
-      font-size: 38px;
+      font-size: 35px;
       cursor: pointer;
+      background: none;
+      border: none;
     }
 
     footer {
+      padding: 25px 15px;
       text-align: center;
-      padding: 25px;
-      color: #a9bbae;
-      border-top: 1px solid rgba(255,255,255,.12);
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
       font-size: 13px;
     }
 
-    @media (max-width: 768px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 15px;
-      }
-
+    @media(max-width:800px) {
       .gallery {
-        width: 90%;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
       }
 
       .photo-card img {
         height: 190px;
       }
-
-      .hero {
-        padding: 65px 18px 40px;
-      }
     }
 
-    @media (max-width: 480px) {
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-card img {
-        height: 230px;
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
       }
 
       .logo {
-        font-size: 22px;
+        font-size: 19px;
       }
 
-      nav a {
-        font-size: 12px;
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .gallery {
+        width: 92%;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+      }
+
+      .photo-card img {
+        height: 145px;
+      }
+
+      .photo-card p {
+        font-size: 11px;
+        padding: 10px 5px;
       }
     }
   </style>
-
-  <script src="gallery.js" defer></script>
 </head>
 
 <body>
 
   <header>
-    <div class="logo">❧ Green <span>Scape</span></div>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
 
-    <nav>
-      <a href="index.html">Home</a>
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
       <a href="explore-gallery.html">Explore</a>
     </nav>
   </header>
 
   <section class="hero">
     <small>DISCOVER THE BEAUTY OF RIVERS</small>
-
     <h1>Rivers <span>Gallery</span></h1>
-
-    <p>
-      Explore peaceful rivers, flowing water and beautiful
-      river landscapes of nature.
-    </p>
+    <p>Explore beautiful rivers, flowing water and peaceful river landscapes of nature.</p>
   </section>
 
   <main class="gallery" data-gallery-category="rivers">
     <p class="message">Loading river photographs...</p>
   </main>
 
-  <div id="lightbox">
-    <button id="closeLightbox">&times;</button>
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
     <img id="largeImage" src="" alt="River photograph">
   </div>
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
   </footer>
+
+  <script src="gallery.js" defer></script>
 
 </body>
 </html>
