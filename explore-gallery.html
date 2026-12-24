@@ -1,1 +1,295 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Explore Gallery | Green Scape</title>
+  <meta name="description" content="Explore beautiful nature categories at Green Scape. Discover animals, birds, flowers, forests, mountains, rivers and more.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      background:
+        linear-gradient(rgba(2, 17, 8, 0.94), rgba(2, 20, 9, 0.97)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px 6%;
+      background: rgba(0, 20, 8, 0.65);
+      border-bottom: 1px solid rgba(100, 255, 100, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #75ff69;
+    }
+
+    .home-btn {
+      text-decoration: none;
+      color: white;
+      padding: 11px 22px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .home-btn:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 20px #65ff65;
+      transform: scale(1.05);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin-top: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
+    }
+
+    .gallery {
+      width: 90%;
+      max-width: 1250px;
+      margin: 20px auto 75px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .category {
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 25px;
+      border: 1px solid rgba(105, 255, 105, 0.45);
+      border-radius: 20px;
+      background: rgba(8, 48, 20, 0.65);
+      backdrop-filter: blur(10px);
+      transition: 0.35s ease;
+      text-align: center;
+    }
+
+    .category:hover {
+      transform: translateY(-7px) scale(1.035);
+      border-color: #8aff72;
+      box-shadow:
+        0 0 12px rgba(105, 255, 105, 0.55),
+        0 0 30px rgba(105, 255, 105, 0.2);
+      background: rgba(17, 83, 30, 0.8);
+    }
+
+    .category .emoji {
+      font-size: 37px;
+    }
+
+    .category h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .category p {
+      color: #c4e8c7;
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100, 255, 100, 0.2);
+      background: rgba(0, 15, 5, 0.7);
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 17px 5%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .home-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .gallery {
+        width: 92%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .category {
+        min-height: 135px;
+        padding: 15px 8px;
+      }
+
+      .category .emoji {
+        font-size: 30px;
+      }
+
+      .category h2 {
+        font-size: 15px;
+      }
+
+      .category p {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+    <a href="index.html" class="home-btn">⌂ Home</a>
+  </header>
+
+  <section class="hero">
+    <small>DISCOVER THE BEAUTY OF NATURE</small>
+    <h1>Explore <span>Gallery</span></h1>
+    <p>Explore the wonderful world of nature through 11 beautiful categories.</p>
+  </section>
+
+  <main class="gallery">
+
+    <div class="category">
+      <div class="emoji">🦁</div>
+      <h2>Animals</h2>
+      <p>Discover Wildlife</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🦜</div>
+      <h2>Birds</h2>
+      <p>Beautiful Birds of Nature</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌸</div>
+      <h2>Flowers</h2>
+      <p>Colors of Nature</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌳</div>
+      <h2>Forest</h2>
+      <p>Explore Green Forests</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌾</div>
+      <h2>Green Fields</h2>
+      <p>Beautiful Green Landscapes</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🏔️</div>
+      <h2>Mountains</h2>
+      <p>Explore High Mountains</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌌</div>
+      <h2>Night Sky</h2>
+      <p>Stars and Night Beauty</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🏞️</div>
+      <h2>Rivers</h2>
+      <p>Peaceful River Views</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🏖️</div>
+      <h2>Sea & Beach</h2>
+      <p>Beautiful Ocean Views</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌅</div>
+      <h2>Sunset</h2>
+      <p>Golden Evening Beauty</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">💦</div>
+      <h2>Waterfall</h2>
+      <p>Wonderful Waterfalls</p>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+</body>
+</html>
+
