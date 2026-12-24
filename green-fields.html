@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Green Fields Gallery | Green Scape</title>
+  <meta name="description" content="Explore beautiful green fields and countryside nature photography at Green Scape.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      background:
+        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #75ff69;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-buttons a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 17px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
+      transition: .3s;
+      font-size: 13px;
+    }
+
+    .nav-buttons a:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin-top: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
+    }
+
+    .gallery {
+      width: 90%;
+      max-width: 1250px;
+      margin: 25px auto 75px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: .4s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-card p {
+      padding: 14px;
+      text-align: center;
+      color: #d0e7d1;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      text-align: center;
+      color: #c4e8c7;
+      padding: 25px;
+      grid-column: 1 / -1;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(0,0,0,.94);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .close {
+      position: absolute;
+      top: 18px;
+      right: 25px;
+      color: white;
+      font-size: 35px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
+      font-size: 13px;
+    }
+
+    @media(max-width:800px) {
+      .gallery {
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
+      }
+
+      .photo-card img {
+        height: 190px;
+      }
+    }
+
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .gallery {
+        width: 92%;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+      }
+
+      .photo-card img {
+        height: 145px;
+      }
+
+      .photo-card p {
+        font-size: 11px;
+        padding: 10px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
+      <a href="explore-gallery.html">Explore</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>DISCOVER THE BEAUTY OF GREEN FIELDS</small>
+    <h1>Green <span>Fields</span></h1>
+    <p>Explore the peaceful green fields and beautiful countryside landscapes of nature.</p>
+  </section>
+
+  <main class="gallery" data-gallery-category="green-fields">
+    <p class="message">Loading green field photographs...</p>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
+    <img id="largeImage" src="" alt="Green fields photograph">
+  </div>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+  <script src="gallery.js" defer></script>
+
+</body>
+</html>
