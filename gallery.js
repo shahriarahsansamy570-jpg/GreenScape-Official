@@ -26,8 +26,9 @@ const GreenScapeGallery = {
     const category = gallery.dataset.galleryCategory;
 
     const folderPath =
-      `${this.rootFolder}/${category}`;
-
+  category === "my-photography"
+    ? "images/My Photography"
+    : `${this.rootFolder}/${category}`; 
     gallery.innerHTML =
       '<p class="message">Loading nature photographs...</p>';
 
