@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | Green Scape</title>
+  <meta name="description" content="Login to Green Scape Nature Photography Gallery.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      background:
+        linear-gradient(rgba(2,17,8,.88), rgba(2,20,9,.94)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #75ff69;
+    }
+
+    .home-link {
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
+      transition: .3s;
+      font-size: 13px;
+    }
+
+    .home-link:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 15px 15px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 5vw, 50px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: #d0e7d1;
+      font-size: 14px;
+    }
+
+    .login-container {
+      width: 92%;
+      max-width: 440px;
+      margin: 25px auto 65px;
+      padding: 35px 30px;
+      background: rgba(5,35,15,.82);
+      border: 1px solid rgba(105,255,105,.45);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(105,255,105,.12);
+      backdrop-filter: blur(12px);
+      transition: .3s;
+    }
+
+    .login-container:hover {
+      border-color: #8aff72;
+      box-shadow: 0 0 30px rgba(105,255,105,.25);
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+    }
+
+    .input-group {
+      margin-bottom: 17px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #d0e7d1;
+      font-size: 13px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #466b50;
+      border-radius: 10px;
+      background: rgba(5,20,10,.8);
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      border-color: #8aff72;
+      box-shadow: 0 0 10px rgba(105,255,105,.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
+      background: #65ff65;
+      color: #06200a;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.025);
+      box-shadow: 0 0 18px #65ff65;
+    }
+
+    .google-btn {
+      background: white;
+      color: #222;
+      border-color: white;
+    }
+
+    .google-btn:hover {
+      box-shadow: 0 0 18px white;
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: white;
+      border-color: #65ff65;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      margin-top: 12px;
+      color: #8aff78;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .divider {
+      text-align: center;
+      color: #a9c9ad;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #8aff78;
+      overflow-wrap: anywhere;
+    }
+
+    .account-info {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #65ff65;
+      border-radius: 12px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
+      font-size: 13px;
+    }
+
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .login-container {
+        padding: 27px 20px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+    <a href="index.html" class="home-link">⌂ Home</a>
+  </header>
+
+  <section class="hero">
+    <small>WELCOME TO GREEN SCAPE</small>
+    <h1>Member <span>Login</span></h1>
+    <p>Join us and explore the beauty of nature.</p>
+  </section>
+
+  <main class="login-container">
+
+    <h2 id="formTitle">Welcome Back</h2>
+
+    <form id="loginForm">
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" id="loginBtn">
+        Login
+      </button>
+
+    </form>
+
+    <a href="#" class="forgot" id="forgotBtn">
+      Forgot Password?
+    </a>
+
+    <div class="divider">OR</div>
+
+    <button class="google-btn" id="googleBtn">
+      Continue with Google
+    </button>
+
+    <button class="secondary-btn" id="signupBtn">
+      Create New Account
+    </button>
+
+    <div id="message" aria-live="polite"></div>
+
+    <div class="account-info" id="accountInfo">
+      <p id="userEmail"></p>
+      <button class="secondary-btn" id="logoutBtn">
+        Logout
+      </button>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+  <script type="module">
+
+    import { auth } from "./firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const message = document.getElementById("message");
+
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const googleBtn = document.getElementById("googleBtn");
+    const forgotBtn = document.getElementById("forgotBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const accountInfo = document.getElementById("accountInfo");
+    const userEmail = document.getElementById("userEmail");
+
+    const provider = new GoogleAuthProvider();
+
+    function showMessage(text) {
+      message.textContent = text;
+    }
+
+    function friendlyError(error) {
+      const errors = {
+        "auth/email-already-in-use": "This email is already registered.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/invalid-credential": "Email or password is incorrect.",
+        "auth/popup-closed-by-user": "Google login was cancelled.",
+        "auth/unauthorized-domain": "This website domain is not authorized in Firebase."
+      };
+
+      return errors[error.code] || "Something went wrong. Please try again.";
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      try {
+        showMessage("Logging in...");
+
+        await signInWithEmailAndPassword(
+          auth,
+          email.value.trim(),
+          password.value
+        );
+
+        showMessage("Login successful!");
+
+      } catch (error) {
+        showMessage(friendlyError(error));
+      }
+    });
+
+    signupBtn.addEventListener("click", async () => {
+      try {
+        if (!email.value.trim() || !password.value) {
+          showMessage("Enter your email and password first.");
+          return;
+        }
+
+        showMessage("Creating your account...");
+
+        await createUserWithEmailAndPassword(
+          auth,
+          email.value.trim(),
+          password.value
+        );
+
+        showMessage("Account created successfully!");
+
+      } catch (error) {
+        showMessage(friendlyError(error));
+      }
+    });
+
+    googleBtn.addEventListener("click", async () => {
+      try {
+        showMessage("Opening Google Login...");
+
+        await signInWithPopup(auth, provider);
+
+        showMessage("Google login successful!");
+
+      } catch (error) {
+        showMessage(friendlyError(error));
+      }
+    });
+
+    forgotBtn.addEventListener("click", async (event) => {
+      event.preventDefault();
+
+      if (!email.value.trim()) {
+        showMessage("Enter your email address first.");
+        return;
+      }
+
+      try {
+        await sendPasswordResetEmail(
+          auth,
+          email.value.trim()
+        );
+
+        showMessage("Password reset email sent. Check your inbox.");
+
+      } catch (error) {
+        showMessage(friendlyError(error));
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        showMessage("You have logged out successfully.");
+      } catch (error) {
+        showMessage(friendlyError(error));
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        accountInfo.style.display = "block";
+        userEmail.textContent = "Signed in as: " + user.email;
+        loginForm.style.display = "none";
+        googleBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        forgotBtn.style.display = "none";
+        document.getElementById("formTitle").textContent = "Your Account";
+      } else {
+        accountInfo.style.display = "none";
+        loginForm.style.display = "block";
+        googleBtn.style.display = "block";
+        signupBtn.style.display = "block";
+        forgotBtn.style.display = "block";
+        document.getElementById("formTitle").textContent = "Welcome Back";
+      }
+    });
+
+  </script>
+
+</body>
+</html>
