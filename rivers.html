@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rivers Gallery | Green Scape</title>
+
+  <meta name="description" content="Explore beautiful rivers and flowing water photography at Green Scape.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #80d69a;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #80d69a;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 55px;
+    }
+
+    .hero small {
+      color: #80d69a;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 65px);
+      margin: 18px 0;
+    }
+
+    .hero h1 span {
+      color: #80d69a;
+    }
+
+    .hero p {
+      color: #c9d8cd;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .gallery {
+      width: 86%;
+      max-width: 1250px;
+      margin: 20px auto 90px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .photo-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(128,214,154,.25);
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px);
+      border-color: #80d69a;
+      box-shadow: 0 10px 35px rgba(128,214,154,.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: .4s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-card p {
+      padding: 14px;
+      color: #dce9df;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #c9d8cd;
+      padding: 30px;
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 25px;
+    }
+
+    #largeImage {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    #closeLightbox {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 38px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #a9bbae;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      .gallery {
+        width: 90%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .photo-card img {
+        height: 190px;
+      }
+
+      .hero {
+        padding: 65px 18px 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card img {
+        height: 230px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script src="gallery.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">❧ Green <span>Scape</span></div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore-gallery.html">Explore</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>DISCOVER THE BEAUTY OF RIVERS</small>
+
+    <h1>Rivers <span>Gallery</span></h1>
+
+    <p>
+      Explore peaceful rivers, flowing water and beautiful
+      river landscapes of nature.
+    </p>
+  </section>
+
+  <main class="gallery" data-gallery-category="rivers">
+    <p class="message">Loading river photographs...</p>
+  </main>
+
+  <div id="lightbox">
+    <button id="closeLightbox">&times;</button>
+    <img id="largeImage" src="" alt="River photograph">
+  </div>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+</body>
+</html>
