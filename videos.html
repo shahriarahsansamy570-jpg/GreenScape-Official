@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Videos | Green Scape</title>
-  <meta name="description" content="Explore beautiful nature videos on Green Scape.">
+  <title>Nature Videos | Green Scape</title>
+  <meta name="description" content="Explore beautiful nature videos at Green Scape.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -20,181 +20,201 @@
     }
 
     body {
+      min-height: 100vh;
       font-family: 'DM Sans', sans-serif;
       color: white;
-      min-height: 100vh;
       background:
-        linear-gradient(rgba(2,18,10,.82), rgba(2,18,10,.94)),
+        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
         center/cover fixed;
     }
 
     header {
-      width: 100%;
-      padding: 22px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      background: rgba(2,20,11,.75);
-      border-bottom: 1px solid rgba(160,255,180,.18);
+      gap: 12px;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
     }
 
     .logo {
+      color: white;
       font-family: 'Playfair Display', serif;
-      font-size: 27px;
-      color: #a8ffb7;
-      font-weight: bold;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
     }
 
-    nav {
+    .logo span {
+      color: #75ff69;
+    }
+
+    .nav-buttons {
       display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 22px;
     }
 
-    nav a {
+    .nav-buttons a {
       color: white;
       text-decoration: none;
-      font-size: 14px;
+      padding: 10px 17px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
       transition: .3s;
+      font-size: 13px;
     }
 
-    nav a:hover {
-      color: #a8ffb7;
-      text-shadow: 0 0 12px #80ff9b;
+    .nav-buttons a:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
     }
 
     .hero {
       text-align: center;
-      padding: 85px 20px 55px;
+      padding: 65px 20px 35px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
     }
 
     .hero h1 {
+      margin-top: 15px;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 7vw, 65px);
-      color: #c1ffcb;
-      margin-bottom: 15px;
+      font-size: clamp(40px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
     }
 
     .hero p {
-      color: #e1f4e4;
-      font-size: 16px;
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
     }
 
     .gallery {
       width: 90%;
-      max-width: 1200px;
-      margin: 0 auto 80px;
+      max-width: 1250px;
+      margin: 25px auto 75px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
+      gap: 22px;
     }
 
     .video-card {
-      background: rgba(5,30,17,.88);
-      border: 1px solid rgba(153,255,174,.28);
-      border-radius: 15px;
       overflow: hidden;
-      transition: .3s;
-      box-shadow: 0 5px 20px rgba(0,0,0,.3);
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
     }
 
     .video-card:hover {
-      transform: translateY(-7px) scale(1.02);
-      border-color: #a8ffb7;
-      box-shadow: 0 0 22px rgba(112,255,145,.3);
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
     }
 
-    video {
+    .video-card video {
       width: 100%;
       aspect-ratio: 16 / 9;
+      object-fit: contain;
       display: block;
       background: #07140c;
-      object-fit: contain;
     }
 
-    .video-info {
-      padding: 17px;
-    }
-
-    .video-info h3 {
-      color: #baffc5;
-      font-size: 18px;
-      margin-bottom: 7px;
+    .video-card p {
+      padding: 14px;
+      text-align: center;
+      color: #d0e7d1;
+      font-size: 14px;
       overflow-wrap: anywhere;
     }
 
-    .video-info p {
-      color: #d0dfd3;
-      font-size: 13px;
-    }
-
-    .empty-message {
-      grid-column: 1 / -1;
+    .message {
       text-align: center;
-      padding: 35px 20px;
-      border: 1px dashed rgba(168,255,183,.5);
-      border-radius: 15px;
-      color: #d8f4de;
-      line-height: 1.8;
-      background: rgba(5,30,17,.7);
+      color: #c4e8c7;
+      padding: 25px;
+      grid-column: 1 / -1;
     }
 
-    .refresh-btn {
-      display: block;
-      margin: -45px auto 65px;
-      padding: 12px 25px;
-      color: #06210e;
-      background: #a8ffb7;
-      border: none;
-      border-radius: 30px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .3s;
+    .loader {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(117,255,105,.2);
+      border-top-color: #75ff69;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
     }
 
-    .refresh-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 0 18px #80ff9b;
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     footer {
-      text-align: center;
       padding: 25px 15px;
-      background: rgba(0,15,7,.8);
-      border-top: 1px solid rgba(168,255,183,.2);
-      color: #c8e6ce;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
       font-size: 13px;
     }
 
-    @media (max-width: 800px) {
+    @media(max-width:800px) {
       .gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
       }
     }
 
-    @media (max-width: 520px) {
-      .gallery {
-        grid-template-columns: 1fr;
-        width: 88%;
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
       }
 
       .hero {
-        padding-top: 60px;
+        padding-top: 45px;
       }
 
-      nav {
-        gap: 14px;
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .gallery {
+        width: 92%;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+      }
+
+      .video-card p {
+        font-size: 11px;
+        padding: 10px 5px;
       }
     }
   </style>
@@ -203,31 +223,26 @@
 <body>
 
   <header>
-    <div class="logo">Green Scape</div>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
 
-    <nav>
-      <a href="index.html">Home</a>
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
       <a href="explore-gallery.html">Explore</a>
-      <a href="videos.html">Videos</a>
-      <a href="about.html">About Me</a>
-      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>Nature Videos</h1>
-    <p>Experience the beauty of nature through videos.</p>
+    <small>DISCOVER THE BEAUTY OF NATURE</small>
+    <h1>Nature <span>Videos</span></h1>
+    <p>Experience beautiful nature through videos and moving moments.</p>
   </section>
 
   <main class="gallery" id="videoGallery">
-    <div class="empty-message">
+    <div class="message">
+      <div class="loader"></div>
       Loading nature videos...
     </div>
   </main>
-
-  <button class="refresh-btn" onclick="loadVideos()">
-    Refresh Videos
-  </button>
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
@@ -240,14 +255,19 @@
       "https://api.github.com/repos/shahriarahsansamy570-jpg/GreenScape-Official/contents/videos";
 
     async function loadVideos() {
-      videoGallery.innerHTML =
-        '<div class="empty-message">Loading nature videos...</div>';
+
+      videoGallery.innerHTML = `
+        <div class="message">
+          <div class="loader"></div>
+          Loading nature videos...
+        </div>
+      `;
 
       try {
         const response = await fetch(apiURL);
 
         if (!response.ok) {
-          throw new Error("GitHub API could not load videos.");
+          throw new Error("Unable to load videos.");
         }
 
         const files = await response.json();
@@ -257,17 +277,25 @@
           /\.(mp4|webm|ogg)$/i.test(file.name)
         );
 
-        videos.sort((a, b) => a.name.localeCompare(b.name));
+        videos.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
 
         videoGallery.innerHTML = "";
 
         if (videos.length === 0) {
-          videoGallery.innerHTML =
-            '<div class="empty-message">No videos uploaded yet.<br>Upload MP4, WebM or OGG videos into the videos folder.</div>';
+          videoGallery.innerHTML = `
+            <p class="message">
+              No Videos Available Yet.
+              <br>
+              Beautiful nature videos will appear here soon.
+            </p>
+          `;
           return;
         }
 
         videos.forEach(file => {
+
           const card = document.createElement("div");
           card.className = "video-card";
 
@@ -289,27 +317,34 @@
 
           video.appendChild(source);
 
-          const info = document.createElement("div");
-          info.className = "video-info";
+          video.addEventListener("error", () => {
+            card.querySelector("p").textContent =
+              "Video Not Available";
+          });
 
-          const title = document.createElement("h3");
-          title.textContent = file.name.replace(/\.[^/.]+$/, "");
+          const title = document.createElement("p");
 
-          const description = document.createElement("p");
-          description.textContent = "Enjoy the beauty of nature.";
-
-          info.appendChild(title);
-          info.appendChild(description);
+          title.textContent = file.name.replace(
+            /\.[^/.]+$/, ""
+          );
 
           card.appendChild(video);
-          card.appendChild(info);
+          card.appendChild(title);
 
           videoGallery.appendChild(card);
+
         });
 
       } catch (error) {
-        videoGallery.innerHTML =
-          '<div class="empty-message">Unable to load videos.<br>Please check your internet connection and try again.</div>';
+
+        videoGallery.innerHTML = `
+          <p class="message">
+            Videos Not Available.
+            <br>
+            Please check your internet connection and try again.
+          </p>
+        `;
+
         console.error(error);
       }
     }
