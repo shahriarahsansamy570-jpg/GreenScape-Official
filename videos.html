@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Videos | Green Scape</title>
+  <meta name="description" content="Explore beautiful nature videos on Green Scape.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@
       color: white;
       min-height: 100vh;
       background:
-        linear-gradient(rgba(2, 18, 10, 0.82), rgba(2, 18, 10, 0.94)),
+        linear-gradient(rgba(2,18,10,.82), rgba(2,18,10,.94)),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
         center/cover fixed;
     }
@@ -36,8 +37,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 18px;
-      background: rgba(2, 20, 11, 0.75);
-      border-bottom: 1px solid rgba(160, 255, 180, 0.18);
+      background: rgba(2,20,11,.75);
+      border-bottom: 1px solid rgba(160,255,180,.18);
     }
 
     .logo {
@@ -57,7 +58,7 @@
       color: white;
       text-decoration: none;
       font-size: 14px;
-      transition: 0.3s;
+      transition: .3s;
     }
 
     nav a:hover {
@@ -92,18 +93,18 @@
     }
 
     .video-card {
-      background: rgba(5, 30, 17, 0.85);
-      border: 1px solid rgba(153, 255, 174, 0.28);
+      background: rgba(5,30,17,.88);
+      border: 1px solid rgba(153,255,174,.28);
       border-radius: 15px;
       overflow: hidden;
-      transition: 0.3s;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: .3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,.3);
     }
 
     .video-card:hover {
       transform: translateY(-7px) scale(1.02);
       border-color: #a8ffb7;
-      box-shadow: 0 0 22px rgba(112, 255, 145, 0.3);
+      box-shadow: 0 0 22px rgba(112,255,145,.3);
     }
 
     video {
@@ -111,7 +112,7 @@
       aspect-ratio: 16 / 9;
       display: block;
       background: #07140c;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .video-info {
@@ -120,8 +121,9 @@
 
     .video-info h3 {
       color: #baffc5;
-      font-size: 19px;
+      font-size: 18px;
       margin-bottom: 7px;
+      overflow-wrap: anywhere;
     }
 
     .video-info p {
@@ -133,17 +135,36 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 35px 20px;
-      border: 1px dashed rgba(168,255,183,0.5);
+      border: 1px dashed rgba(168,255,183,.5);
       border-radius: 15px;
       color: #d8f4de;
       line-height: 1.8;
+      background: rgba(5,30,17,.7);
+    }
+
+    .refresh-btn {
+      display: block;
+      margin: -45px auto 65px;
+      padding: 12px 25px;
+      color: #06210e;
+      background: #a8ffb7;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .refresh-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 18px #80ff9b;
     }
 
     footer {
       text-align: center;
       padding: 25px 15px;
-      background: rgba(0, 15, 7, 0.8);
-      border-top: 1px solid rgba(168,255,183,0.2);
+      background: rgba(0,15,7,.8);
+      border-top: 1px solid rgba(168,255,183,.2);
       color: #c8e6ce;
       font-size: 13px;
     }
@@ -199,32 +220,102 @@
   </section>
 
   <main class="gallery" id="videoGallery">
-
-    <!-- Add your video cards below -->
-
     <div class="empty-message">
-      Your nature videos will appear here.<br>
-      Upload video files into the videos folder and add their names in this page's code.
+      Loading nature videos...
     </div>
-
-    <!-- Example video card:
-    <div class="video-card">
-      <video controls preload="metadata">
-        <source src="videos/forest.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-      <div class="video-info">
-        <h3>Beautiful Forest</h3>
-        <p>Enjoy the peaceful beauty of nature.</p>
-      </div>
-    </div>
-    -->
-
   </main>
+
+  <button class="refresh-btn" onclick="loadVideos()">
+    Refresh Videos
+  </button>
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
   </footer>
+
+  <script>
+    const videoGallery = document.getElementById("videoGallery");
+
+    const apiURL =
+      "https://api.github.com/repos/shahriarahsansamy570-jpg/GreenScape-Official/contents/videos";
+
+    async function loadVideos() {
+      videoGallery.innerHTML =
+        '<div class="empty-message">Loading nature videos...</div>';
+
+      try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+          throw new Error("GitHub API could not load videos.");
+        }
+
+        const files = await response.json();
+
+        const videos = files.filter(file =>
+          file.type === "file" &&
+          /\.(mp4|webm|ogg)$/i.test(file.name)
+        );
+
+        videos.sort((a, b) => a.name.localeCompare(b.name));
+
+        videoGallery.innerHTML = "";
+
+        if (videos.length === 0) {
+          videoGallery.innerHTML =
+            '<div class="empty-message">No videos uploaded yet.<br>Upload MP4, WebM or OGG videos into the videos folder.</div>';
+          return;
+        }
+
+        videos.forEach(file => {
+          const card = document.createElement("div");
+          card.className = "video-card";
+
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+
+          const source = document.createElement("source");
+          source.src = file.download_url;
+
+          const extension = file.name.split(".").pop().toLowerCase();
+
+          source.type = {
+            mp4: "video/mp4",
+            webm: "video/webm",
+            ogg: "video/ogg"
+          }[extension];
+
+          video.appendChild(source);
+
+          const info = document.createElement("div");
+          info.className = "video-info";
+
+          const title = document.createElement("h3");
+          title.textContent = file.name.replace(/\.[^/.]+$/, "");
+
+          const description = document.createElement("p");
+          description.textContent = "Enjoy the beauty of nature.";
+
+          info.appendChild(title);
+          info.appendChild(description);
+
+          card.appendChild(video);
+          card.appendChild(info);
+
+          videoGallery.appendChild(card);
+        });
+
+      } catch (error) {
+        videoGallery.innerHTML =
+          '<div class="empty-message">Unable to load videos.<br>Please check your internet connection and try again.</div>';
+        console.error(error);
+      }
+    }
+
+    loadVideos();
+  </script>
 
 </body>
 </html>
