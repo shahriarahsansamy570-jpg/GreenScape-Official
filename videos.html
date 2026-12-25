@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Videos | Green Scape</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(2, 18, 10, 0.82), rgba(2, 18, 10, 0.94)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: rgba(2, 20, 11, 0.75);
+      border-bottom: 1px solid rgba(160, 255, 180, 0.18);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      color: #a8ffb7;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #a8ffb7;
+      text-shadow: 0 0 12px #80ff9b;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 55px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 7vw, 65px);
+      color: #c1ffcb;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #e1f4e4;
+      font-size: 16px;
+    }
+
+    .gallery {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .video-card {
+      background: rgba(5, 30, 17, 0.85);
+      border: 1px solid rgba(153, 255, 174, 0.28);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .video-card:hover {
+      transform: translateY(-7px) scale(1.02);
+      border-color: #a8ffb7;
+      box-shadow: 0 0 22px rgba(112, 255, 145, 0.3);
+    }
+
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #07140c;
+      object-fit: cover;
+    }
+
+    .video-info {
+      padding: 17px;
+    }
+
+    .video-info h3 {
+      color: #baffc5;
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .video-info p {
+      color: #d0dfd3;
+      font-size: 13px;
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 35px 20px;
+      border: 1px dashed rgba(168,255,183,0.5);
+      border-radius: 15px;
+      color: #d8f4de;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      background: rgba(0, 15, 7, 0.8);
+      border-top: 1px solid rgba(168,255,183,0.2);
+      color: #c8e6ce;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        width: 88%;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Green Scape</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="explore-gallery.html">Explore</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Nature Videos</h1>
+    <p>Experience the beauty of nature through videos.</p>
+  </section>
+
+  <main class="gallery" id="videoGallery">
+
+    <!-- Add your video cards below -->
+
+    <div class="empty-message">
+      Your nature videos will appear here.<br>
+      Upload video files into the videos folder and add their names in this page's code.
+    </div>
+
+    <!-- Example video card:
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="videos/forest.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <div class="video-info">
+        <h3>Beautiful Forest</h3>
+        <p>Enjoy the peaceful beauty of nature.</p>
+      </div>
+    </div>
+    -->
+
+  </main>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+</body>
+</html>
