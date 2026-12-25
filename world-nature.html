@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>World Nature | Green Scape</title>
-  <meta name="description" content="Explore beautiful nature from countries around the world at Green Scape.">
+  <meta name="description" content="Explore beautiful nature from different countries around the world at Green Scape.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,4 +86,221 @@
     }
 
     .hero h1 {
-      margin
+      margin-top: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .gallery {
+      width: 90%;
+      max-width: 1250px;
+      margin: 25px auto 75px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .country-card {
+      overflow: hidden;
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+
+    .country-card:hover {
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
+    }
+
+    .country-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #07140c;
+    }
+
+    .country-card h2 {
+      padding: 15px 10px 5px;
+      text-align: center;
+      color: #8aff78;
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+    }
+
+    .country-card p {
+      padding: 5px 14px 17px;
+      text-align: center;
+      color: #d0e7d1;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
+      font-size: 13px;
+    }
+
+    @media(max-width:800px) {
+      .gallery {
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
+      }
+    }
+
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .gallery {
+        width: 92%;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+      }
+
+      .country-card h2 {
+        font-size: 15px;
+        padding: 12px 4px 4px;
+      }
+
+      .country-card p {
+        font-size: 11px;
+        padding: 5px 7px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
+      <a href="explore-gallery.html">Explore</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>DISCOVER THE BEAUTY OF NATURE</small>
+    <h1>World <span>Nature</span></h1>
+    <p>
+      Explore the breathtaking beauty of nature from different
+      countries around the world.
+    </p>
+  </section>
+
+  <main class="gallery" id="worldNatureGallery">
+
+    <a href="country-gallery.html?country=bangladesh" class="country-card">
+      <img src="images/World Nature/Bangladesh/cover.jpg" alt="Bangladesh Nature">
+      <h2>🇧🇩 Bangladesh</h2>
+      <p>Beautiful rivers, green fields and village landscapes.</p>
+    </a>
+
+    <a href="country-gallery.html?country=china" class="country-card">
+      <img src="images/World Nature/China/cover.jpg" alt="China Nature">
+      <h2>🇨🇳 China</h2>
+      <p>Magnificent mountains and beautiful natural scenery.</p>
+    </a>
+
+    <a href="country-gallery.html?country=switzerland" class="country-card">
+      <img src="images/World Nature/Switzerland/cover.jpg" alt="Switzerland Nature">
+      <h2>🇨🇭 Switzerland</h2>
+      <p>Alpine mountains, lakes and green valleys.</p>
+    </a>
+
+    <a href="country-gallery.html?country=japan" class="country-card">
+      <img src="images/World Nature/Japan/cover.jpg" alt="Japan Nature">
+      <h2>🇯🇵 Japan</h2>
+      <p>Cherry blossoms, forests and peaceful landscapes.</p>
+    </a>
+
+    <a href="country-gallery.html?country=norway" class="country-card">
+      <img src="images/World Nature/Norway/cover.jpg" alt="Norway Nature">
+      <h2>🇳🇴 Norway</h2>
+      <p>Beautiful fjords, waterfalls and dramatic mountains.</p>
+    </a>
+
+    <a href="country-gallery.html?country=canada" class="country-card">
+      <img src="images/World Nature/Canada/cover.jpg" alt="Canada Nature">
+      <h2>🇨🇦 Canada</h2>
+      <p>Vast forests, lakes and stunning wilderness.</p>
+    </a>
+
+    <a href="country-gallery.html?country=new-zealand" class="country-card">
+      <img src="images/World Nature/New Zealand/cover.jpg" alt="New Zealand Nature">
+      <h2>🇳🇿 New Zealand</h2>
+      <p>Green hills, clear lakes and scenic coastlines.</p>
+    </a>
+
+    <a href="country-gallery.html?country=iceland" class="country-card">
+      <img src="images/World Nature/Iceland/cover.jpg" alt="Iceland Nature">
+      <h2>🇮🇸 Iceland</h2>
+      <p>Waterfalls, glaciers and volcanic landscapes.</p>
+    </a>
+
+    <a href="country-gallery.html?country=indonesia" class="country-card">
+      <img src="images/World Nature/Indonesia/cover.jpg" alt="Indonesia Nature">
+      <h2>🇮🇩 Indonesia</h2>
+      <p>Tropical islands, forests and beautiful beaches.</p>
+    </a>
+
+    <a href="country-gallery.html?country=australia" class="country-card">
+      <img src="images/World Nature/Australia/cover.jpg" alt="Australia Nature">
+      <h2>🇦🇺 Australia</h2>
+      <p>Unique wildlife, coastlines and natural wonders.</p>
+    </a>
+
+  </main>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+</body>
+</html>
