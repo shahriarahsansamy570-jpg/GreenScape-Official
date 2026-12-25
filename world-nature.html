@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>World Nature | Green Scape</title>
-  <meta name="description" content="Explore beautiful nature from countries around the world at Green Scape.">
+  <title>World Nature Gallery | Green Scape</title>
+  <meta name="description" content="Explore beautiful nature photography from Bangladesh, Pakistan, Saudi Arabia and other countries at Green Scape.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,6 @@
     .nav-buttons {
       display: flex;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .nav-buttons a {
@@ -99,7 +98,6 @@
       margin-top: 15px;
       color: #d0e7d1;
       font-size: 15px;
-      line-height: 1.7;
     }
 
     .gallery {
@@ -111,45 +109,42 @@
       gap: 22px;
     }
 
-    .country-card {
+    .photo-card {
       overflow: hidden;
       border: 1px solid rgba(105,255,105,.4);
       border-radius: 18px;
       background: rgba(8,48,20,.65);
       transition: .35s;
+      cursor: pointer;
       text-decoration: none;
       color: white;
       display: block;
     }
 
-    .country-card:hover {
+    .photo-card:hover {
       transform: translateY(-6px);
       border-color: #8aff72;
       box-shadow: 0 0 25px rgba(105,255,105,.3);
     }
 
-    .country-card img {
+    .photo-card img {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 230px;
       object-fit: cover;
       display: block;
-      background: #07140c;
+      transition: .4s;
     }
 
-    .country-card h2 {
-      padding: 15px 10px 5px;
-      text-align: center;
-      color: #8aff78;
-      font-family: 'Playfair Display', serif;
-      font-size: 21px;
+    .photo-card:hover img {
+      transform: scale(1.06);
     }
 
-    .country-card p {
-      padding: 5px 14px 17px;
+    .photo-card p {
+      padding: 14px;
       text-align: center;
       color: #d0e7d1;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 14px;
+      overflow-wrap: anywhere;
     }
 
     footer {
@@ -165,6 +160,10 @@
       .gallery {
         grid-template-columns: repeat(2,1fr);
         gap: 14px;
+      }
+
+      .photo-card img {
+        height: 190px;
       }
     }
 
@@ -201,14 +200,13 @@
         gap: 12px;
       }
 
-      .country-card h2 {
-        font-size: 15px;
-        padding: 12px 4px 4px;
+      .photo-card img {
+        height: 145px;
       }
 
-      .country-card p {
+      .photo-card p {
         font-size: 11px;
-        padding: 5px 7px 12px;
+        padding: 10px 5px;
       }
     }
   </style>
@@ -227,83 +225,60 @@
 
   <section class="hero">
     <small>DISCOVER THE BEAUTY OF NATURE</small>
-    <h1>World <span>Nature</span></h1>
-    <p>
-      Explore the breathtaking beauty of nature from different
-      countries around the world.
-    </p>
+    <h1>World Nature <span>Gallery</span></h1>
+    <p>Explore beautiful nature, landscapes and breathtaking places from around the world.</p>
   </section>
 
-  <main class="gallery" id="worldNatureGallery">
+  <main class="gallery">
 
-    <!-- BANGLADESH -->
-    <a href="country-gallery.html?country=bangladesh" class="country-card">
+    <a href="country-gallery.html?country=bangladesh" class="photo-card">
       <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Bangladesh Nature">
-      <h2>Bangladesh</h2>
-      <p>Beautiful green fields, rivers and village landscapes.</p>
+      <p>Bangladesh</p>
     </a>
 
-    <!-- SWITZERLAND -->
-    <a href="country-gallery.html?country=switzerland" class="country-card">
-      <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85" alt="Switzerland Nature">
-      <h2>Switzerland</h2>
-      <p>Alpine mountains, beautiful lakes and green valleys.</p>
-    </a>
-
-    <!-- JAPAN -->
-    <a href="country-gallery.html?country=japan" class="country-card">
-      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Japan Nature">
-      <h2>Japan</h2>
-      <p>Peaceful landscapes, gardens and beautiful scenery.</p>
-    </a>
-
-    <!-- NORWAY -->
-    <a href="country-gallery.html?country=norway" class="country-card">
-      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Norway Nature">
-      <h2>Norway</h2>
-      <p>Beautiful fjords, waterfalls and dramatic landscapes.</p>
-    </a>
-
-    <!-- CANADA -->
-    <a href="country-gallery.html?country=canada" class="country-card">
-      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Canada Nature">
-      <h2>Canada</h2>
-      <p>Vast forests, peaceful lakes and natural beauty.</p>
-    </a>
-
-    <!-- ICELAND -->
-    <a href="country-gallery.html?country=iceland" class="country-card">
-      <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85" alt="Iceland Nature">
-      <h2>Iceland</h2>
-      <p>Waterfalls, glaciers and breathtaking landscapes.</p>
-    </a>
-
-    <!-- AUSTRALIA -->
-    <a href="country-gallery.html?country=australia" class="country-card">
-      <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85" alt="Australia Nature">
-      <h2>Australia</h2>
-      <p>Beautiful coastlines, beaches and natural wonders.</p>
-    </a>
-
-    <!-- SAUDI ARABIA -->
-    <a href="country-gallery.html?country=saudi-arabia" class="country-card">
-      <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85" alt="Saudi Arabia Makkah">
-      <h2>Saudi Arabia</h2>
-      <p>Explore the beauty of Makkah and Madinah.</p>
-    </a>
-
-    <!-- OMAN -->
-    <a href="country-gallery.html?country=oman" class="country-card">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Oman Nature">
-      <h2>Oman</h2>
-      <p>Beautiful mountains, valleys and desert landscapes.</p>
-    </a>
-
-    <!-- PAKISTAN -->
-    <a href="country-gallery.html?country=pakistan" class="country-card">
+    <a href="country-gallery.html?country=pakistan" class="photo-card">
       <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Pakistan Nature">
-      <h2>Pakistan</h2>
-      <p>Snow-covered mountains and beautiful green valleys.</p>
+      <p>Pakistan</p>
+    </a>
+
+    <a href="country-gallery.html?country=saudi-arabia" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85" alt="Saudi Arabia Nature">
+      <p>Saudi Arabia</p>
+    </a>
+
+    <a href="country-gallery.html?country=oman" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Oman Nature">
+      <p>Oman</p>
+    </a>
+
+    <a href="country-gallery.html?country=switzerland" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85" alt="Switzerland Nature">
+      <p>Switzerland</p>
+    </a>
+
+    <a href="country-gallery.html?country=japan" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Japan Nature">
+      <p>Japan</p>
+    </a>
+
+    <a href="country-gallery.html?country=norway" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Norway Nature">
+      <p>Norway</p>
+    </a>
+
+    <a href="country-gallery.html?country=canada" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Canada Nature">
+      <p>Canada</p>
+    </a>
+
+    <a href="country-gallery.html?country=iceland" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85" alt="Iceland Nature">
+      <p>Iceland</p>
+    </a>
+
+    <a href="country-gallery.html?country=australia" class="photo-card">
+      <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85" alt="Australia Nature">
+      <p>Australia</p>
     </a>
 
   </main>
