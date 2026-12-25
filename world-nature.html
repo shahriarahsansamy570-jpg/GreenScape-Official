@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>World Nature | Green Scape</title>
-
-  <meta name="description" content="Explore beautiful countries, famous destinations and breathtaking nature around the world at Green Scape.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
@@ -24,32 +18,35 @@
     body {
       font-family: 'DM Sans', sans-serif;
       color: #ffffff;
-      min-height: 100vh;
+
       background:
         linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
         center/cover fixed;
     }
 
+    /* HEADER */
+
     header {
-      width: 100%;
-      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 22px 7%;
       border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
     .logo {
       font-family: 'Playfair Display', serif;
       font-size: 27px;
-      color: #ffffff;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .logo span {
       color: #80d69a;
     }
+
+    /* RIVERS GALLERY STYLE NAVIGATION */
 
     nav {
       display: flex;
@@ -67,22 +64,25 @@
       color: #80d69a;
     }
 
+    /* HERO SECTION */
+
     .hero {
       text-align: center;
       padding: 85px 20px 55px;
     }
 
-    .hero small {
+    .hero-label {
       color: #80d69a;
-      letter-spacing: 3px;
       font-size: 12px;
+      letter-spacing: 3px;
       font-weight: 700;
+      margin-bottom: 15px;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(38px, 6vw, 65px);
-      margin: 18px 0;
+      margin-bottom: 18px;
     }
 
     .hero h1 span {
@@ -97,25 +97,29 @@
       font-size: 15px;
     }
 
+    /* COUNTRY GALLERY */
+
     .gallery {
       width: 86%;
       max-width: 1250px;
       margin: 20px auto 90px;
+
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 25px;
     }
+
+    /* COUNTRY CARD */
 
     .photo-card {
       background: rgba(255,255,255,.06);
       border: 1px solid rgba(128,214,154,.25);
       border-radius: 15px;
       overflow: hidden;
-      cursor: pointer;
-      transition: .35s;
       text-decoration: none;
       color: #ffffff;
-      display: block;
+
+      transition: .35s;
     }
 
     .photo-card:hover {
@@ -129,67 +133,55 @@
       height: 230px;
       object-fit: cover;
       display: block;
-      transition: .4s;
+      transition: .5s;
     }
 
     .photo-card:hover img {
       transform: scale(1.04);
     }
 
-    .photo-card p {
-      padding: 14px;
+    .card-info {
+      padding: 20px;
+    }
+
+    .card-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      color: #80d69a;
+      margin-bottom: 9px;
+    }
+
+    .card-info p {
       color: #dce9df;
       font-size: 13px;
-      overflow-wrap: anywhere;
       line-height: 1.7;
     }
 
-    .photo-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      padding: 15px 14px 0;
-    }
-
-    .explore-text {
-      display: block;
-      padding: 0 14px 16px;
-      color: #80d69a;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    /* FOOTER */
 
     footer {
       text-align: center;
       padding: 25px;
       color: #a9bbae;
-      border-top: 1px solid rgba(255,255,255,.12);
       font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,.12);
     }
 
+    /* TABLET */
+
     @media (max-width: 768px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 15px;
-      }
-
       .gallery {
-        width: 90%;
         grid-template-columns: repeat(2, 1fr);
+        width: 90%;
         gap: 15px;
       }
 
       .photo-card img {
         height: 190px;
       }
-
-      .hero {
-        padding: 65px 18px 40px;
-      }
     }
+
+    /* MOBILE */
 
     @media (max-width: 480px) {
       .gallery {
@@ -204,123 +196,223 @@
         font-size: 22px;
       }
 
+      nav {
+        gap: 15px;
+      }
+
       nav a {
         font-size: 12px;
       }
+
+      header {
+        padding: 20px 5%;
+      }
     }
+
   </style>
 </head>
 
 <body>
 
+  <!-- HEADER -->
+
   <header>
-    <div class="logo">❧ Green <span>Scape</span></div>
+
+    <div class="logo">
+      ❧ Green <span>Scape</span>
+    </div>
 
     <nav>
       <a href="index.html">Home</a>
       <a href="explore-gallery.html">Explore</a>
     </nav>
+
   </header>
 
-  <section class="hero">
-    <small>DISCOVER THE BEAUTY OF NATURE</small>
 
-    <h1>World <span>Nature</span></h1>
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-label">
+      DISCOVER THE BEAUTY OF NATURE
+    </div>
+
+    <h1>
+      World <span>Nature</span>
+    </h1>
 
     <p>
-      Discover beautiful countries around the world.
-      Explore breathtaking landscapes, famous tourist
-      destinations, historic places and natural wonders.
+      Explore the beautiful landscapes, famous destinations,
+      natural wonders and breathtaking scenery from different
+      countries around the world.
     </p>
+
   </section>
 
-  <main class="gallery">
 
-    <!-- 1. Bangladesh -->
+  <!-- WORLD NATURE COUNTRY GALLERY -->
+
+  <section class="gallery">
+
+    <!-- BANGLADESH -->
+
     <a href="country-gallery.html?country=bangladesh" class="photo-card">
-      <img src="images/IMG-20261225-WA1698.jpg" alt="Bangladesh">
-      <h2>Bangladesh</h2>
-      <p>Discover beautiful rivers, green fields, villages and famous destinations of Bangladesh.</p>
-      <span class="explore-text">Explore Bangladesh →</span>
+
+      <img src="images/IMG-20261225-WA1698.jpg"
+           alt="Beautiful Nature of Bangladesh">
+
+      <div class="card-info">
+        <h3>Bangladesh</h3>
+        <p>Discover the beautiful green landscapes and natural beauty of Bangladesh.</p>
+      </div>
+
     </a>
 
-    <!-- 2. Pakistan -->
+
+    <!-- PAKISTAN -->
+
     <a href="country-gallery.html?country=pakistan" class="photo-card">
-      <img src="images/IMG-20261225-WA6966.jpg" alt="Pakistan">
-      <h2>Pakistan</h2>
-      <p>Explore magnificent mountains, beautiful valleys and remarkable destinations.</p>
-      <span class="explore-text">Explore Pakistan →</span>
+
+      <img src="images/IMG-20261225-WA6966.jpg"
+           alt="Beautiful Nature of Pakistan">
+
+      <div class="card-info">
+        <h3>Pakistan</h3>
+        <p>Explore the stunning mountains and breathtaking landscapes of Pakistan.</p>
+      </div>
+
     </a>
 
-    <!-- 3. Saudi Arabia -->
+
+    <!-- SAUDI ARABIA -->
+
     <a href="country-gallery.html?country=saudi-arabia" class="photo-card">
-      <img src="images/IMG-20261225-WA7322.jpg" alt="Saudi Arabia">
-      <h2>Saudi Arabia</h2>
-      <p>Discover the Kaaba, Makkah, Madinah and famous places of Saudi Arabia.</p>
-      <span class="explore-text">Explore Saudi Arabia →</span>
+
+      <img src="images/IMG-20261225-WA7322.jpg"
+           alt="Kaaba Sharif in Saudi Arabia">
+
+      <div class="card-info">
+        <h3>Saudi Arabia</h3>
+        <p>Discover the beauty of the holy city of Makkah and the Kaaba Sharif.</p>
+      </div>
+
     </a>
 
-    <!-- 4. Oman -->
+
+    <!-- OMAN -->
+
     <a href="country-gallery.html?country=oman" class="photo-card">
-      <img src="images/IMG-20261225-WA2570.jpg" alt="Oman">
-      <h2>Oman</h2>
-      <p>Discover beautiful deserts, mountains, beaches and historic destinations.</p>
-      <span class="explore-text">Explore Oman →</span>
+
+      <img src="images/IMG-20261225-WA2570.jpg"
+           alt="Beautiful Nature of Oman">
+
+      <div class="card-info">
+        <h3>Oman</h3>
+        <p>Explore the beautiful landscapes and remarkable destinations of Oman.</p>
+      </div>
+
     </a>
 
-    <!-- 5. Switzerland -->
+
+    <!-- SWITZERLAND -->
+
     <a href="country-gallery.html?country=switzerland" class="photo-card">
-      <img src="images/IMG-20261225-WA2693.jpg" alt="Switzerland">
-      <h2>Switzerland</h2>
-      <p>Explore stunning Alpine mountains, peaceful lakes and green valleys.</p>
-      <span class="explore-text">Explore Switzerland →</span>
+
+      <img src="images/IMG-20261225-WA2693.jpg"
+           alt="Beautiful Nature of Switzerland">
+
+      <div class="card-info">
+        <h3>Switzerland</h3>
+        <p>Experience the breathtaking mountains and beautiful scenery of Switzerland.</p>
+      </div>
+
     </a>
 
-    <!-- 6. Japan -->
+
+    <!-- JAPAN -->
+
     <a href="country-gallery.html?country=japan" class="photo-card">
-      <img src="images/IMG-20261225-WA3739.jpg" alt="Japan">
-      <h2>Japan</h2>
-      <p>Discover Mount Fuji, cherry blossoms, beautiful gardens and famous landmarks.</p>
-      <span class="explore-text">Explore Japan →</span>
+
+      <img src="images/IMG-20261225-WA3739.jpg"
+           alt="Beautiful Nature of Japan">
+
+      <div class="card-info">
+        <h3>Japan</h3>
+        <p>Discover the beautiful landscapes and famous places of Japan.</p>
+      </div>
+
     </a>
 
-    <!-- 7. Norway -->
+
+    <!-- NORWAY -->
+
     <a href="country-gallery.html?country=norway" class="photo-card">
-      <img src="images/IMG-20261225-WA7923.jpg" alt="Norway">
-      <h2>Norway</h2>
-      <p>Explore breathtaking fjords, beautiful mountains and northern landscapes.</p>
-      <span class="explore-text">Explore Norway →</span>
+
+      <img src="images/IMG-20261225-WA7923.jpg"
+           alt="Beautiful Nature of Norway">
+
+      <div class="card-info">
+        <h3>Norway</h3>
+        <p>Explore the stunning fjords, mountains and natural beauty of Norway.</p>
+      </div>
+
     </a>
 
-    <!-- 8. Canada -->
+
+    <!-- CANADA -->
+
     <a href="country-gallery.html?country=canada" class="photo-card">
-      <img src="images/IMG-20261225-WA5066.jpg" alt="Canada">
-      <h2>Canada</h2>
-      <p>Discover spectacular forests, turquoise lakes and natural wonders.</p>
-      <span class="explore-text">Explore Canada →</span>
+
+      <img src="images/IMG-20261225-WA5066.jpg"
+           alt="Beautiful Nature of Canada">
+
+      <div class="card-info">
+        <h3>Canada</h3>
+        <p>Experience the peaceful forests, lakes and amazing landscapes of Canada.</p>
+      </div>
+
     </a>
 
-    <!-- 9. China -->
+
+    <!-- CHINA -->
+
     <a href="country-gallery.html?country=china" class="photo-card">
-      <img src="images/IMG-20261226-WA4782.jpg" alt="China">
-      <h2>China</h2>
-      <p>Explore the Great Wall, historic landmarks, mountains and scenic destinations.</p>
-      <span class="explore-text">Explore China →</span>
+
+      <img src="images/IMG-20261226-WA4782.jpg"
+           alt="Beautiful Nature of China">
+
+      <div class="card-info">
+        <h3>China</h3>
+        <p>Discover the famous destinations and beautiful natural scenery of China.</p>
+      </div>
+
     </a>
 
-    <!-- 10. Australia -->
+
+    <!-- AUSTRALIA -->
+
     <a href="country-gallery.html?country=australia" class="photo-card">
-      <img src="images/IMG-20261225-WA4235.jpg" alt="Australia">
-      <h2>Australia</h2>
-      <p>Discover beautiful coastlines, unique natural wonders and famous destinations.</p>
-      <span class="explore-text">Explore Australia →</span>
+
+      <img src="images/IMG-20261225-WA4235.jpg"
+           alt="Beautiful Nature of Australia">
+
+      <div class="card-info">
+        <h3>Australia</h3>
+        <p>Explore the beautiful coastlines and natural wonders of Australia.</p>
+      </div>
+
     </a>
 
-  </main>
+  </section>
+
+
+  <!-- FOOTER -->
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
   </footer>
+
 
 </body>
 </html>
