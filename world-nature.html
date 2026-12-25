@@ -1,291 +1,394 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>World Nature Gallery | Green Scape</title>
-  <meta name="description" content="Explore beautiful nature photography from Bangladesh, Pakistan, Saudi Arabia and other countries at Green Scape.">
+<title>World Nature | Green Scape</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: 'DM Sans', sans-serif;
-      color: white;
-      background:
-        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
+body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    background:
+        linear-gradient(rgba(2, 17, 10, 0.78), rgba(2, 17, 10, 0.88)),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
         center/cover fixed;
-    }
+}
 
+/* HEADER */
+header {
+    width: 100%;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    background: rgba(2, 20, 11, 0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #8ee6a5;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 10px 19px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    transition: 0.3s ease;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: rgba(100, 220, 130, 0.16);
+    border-color: #8ee6a5;
+    box-shadow: 0 0 16px rgba(120,255,160,0.35);
+    transform: scale(1.06);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 75px 20px 48px;
+}
+
+.hero-label {
+    color: #a6eeb7;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 62px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #91e5a6;
+}
+
+.hero p {
+    color: #d4e5d8;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* COUNTRY GALLERY */
+.gallery {
+    width: 88%;
+    max-width: 1250px;
+    margin: 0 auto 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 27px;
+}
+
+.country-card {
+    position: relative;
+    display: block;
+    height: 290px;
+    overflow: hidden;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: #10251a;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    transition: 0.35s ease;
+}
+
+.country-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.country-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.88),
+        rgba(0,0,0,0.05) 75%
+    );
+}
+
+.country-info {
+    position: absolute;
+    z-index: 2;
+    left: 22px;
+    right: 18px;
+    bottom: 21px;
+}
+
+.country-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.country-info p {
+    color: #d8e9dc;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.country-card:hover {
+    transform: translateY(-7px);
+    border-color: #91e5a6;
+    box-shadow: 0 0 22px rgba(110,255,150,0.3);
+}
+
+.country-card:hover img {
+    transform: scale(1.09);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #c4d8c9;
+    font-size: 13px;
+    background: rgba(0, 15, 8, 0.5);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+footer span {
+    color: #91e5a6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        width: 90%;
+    }
+}
+
+@media (max-width: 560px) {
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 20px 6%;
-      background: rgba(0,20,8,.75);
-      border-bottom: 1px solid rgba(100,255,100,.25);
-      backdrop-filter: blur(12px);
+        justify-content: center;
+        text-align: center;
     }
 
-    .logo {
-      color: white;
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: #75ff69;
-    }
-
-    .nav-buttons {
-      display: flex;
-      gap: 10px;
-    }
-
-    .nav-buttons a {
-      color: white;
-      text-decoration: none;
-      padding: 10px 17px;
-      border: 1px solid #65ff65;
-      border-radius: 30px;
-      transition: .3s;
-      font-size: 13px;
-    }
-
-    .nav-buttons a:hover {
-      background: #65ff65;
-      color: #06200a;
-      box-shadow: 0 0 18px #65ff65;
+    nav {
+        justify-content: center;
     }
 
     .hero {
-      text-align: center;
-      padding: 65px 20px 35px;
-    }
-
-    .hero small {
-      color: #8aff78;
-      letter-spacing: 4px;
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      margin-top: 15px;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(40px, 6vw, 65px);
-    }
-
-    .hero h1 span {
-      color: #7aff68;
-    }
-
-    .hero p {
-      margin-top: 15px;
-      color: #d0e7d1;
-      font-size: 15px;
+        padding: 55px 18px 35px;
     }
 
     .gallery {
-      width: 90%;
-      max-width: 1250px;
-      margin: 25px auto 75px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+        grid-template-columns: 1fr;
+        width: 90%;
+        gap: 20px;
     }
 
-    .photo-card {
-      overflow: hidden;
-      border: 1px solid rgba(105,255,105,.4);
-      border-radius: 18px;
-      background: rgba(8,48,20,.65);
-      transition: .35s;
-      cursor: pointer;
-      text-decoration: none;
-      color: white;
-      display: block;
+    .country-card {
+        height: 260px;
     }
-
-    .photo-card:hover {
-      transform: translateY(-6px);
-      border-color: #8aff72;
-      box-shadow: 0 0 25px rgba(105,255,105,.3);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      transition: .4s;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.06);
-    }
-
-    .photo-card p {
-      padding: 14px;
-      text-align: center;
-      color: #d0e7d1;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      padding: 25px 15px;
-      text-align: center;
-      color: #b7d9b9;
-      border-top: 1px solid rgba(100,255,100,.2);
-      background: rgba(0,15,5,.7);
-      font-size: 13px;
-    }
-
-    @media(max-width:800px) {
-      .gallery {
-        grid-template-columns: repeat(2,1fr);
-        gap: 14px;
-      }
-
-      .photo-card img {
-        height: 190px;
-      }
-    }
-
-    @media(max-width:480px) {
-      header {
-        padding: 16px 4%;
-      }
-
-      .logo {
-        font-size: 19px;
-      }
-
-      .nav-buttons {
-        gap: 6px;
-      }
-
-      .nav-buttons a {
-        padding: 8px 10px;
-        font-size: 11px;
-      }
-
-      .hero {
-        padding-top: 45px;
-      }
-
-      .hero small {
-        font-size: 10px;
-        letter-spacing: 2px;
-      }
-
-      .gallery {
-        width: 92%;
-        grid-template-columns: repeat(2,1fr);
-        gap: 12px;
-      }
-
-      .photo-card img {
-        height: 145px;
-      }
-
-      .photo-card p {
-        font-size: 11px;
-        padding: 10px 5px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+<header>
+    <div class="logo">❧ Green <span>Scape</span></div>
 
-    <nav class="nav-buttons">
-      <a href="index.html">⌂ Home</a>
-      <a href="explore-gallery.html">Explore</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="account.html">Login / Account</a>
     </nav>
-  </header>
+</header>
 
-  <section class="hero">
-    <small>DISCOVER THE BEAUTY OF NATURE</small>
-    <h1>World Nature <span>Gallery</span></h1>
-    <p>Explore beautiful nature, landscapes and breathtaking places from around the world.</p>
-  </section>
+<section class="hero">
+    <div class="hero-label">DISCOVER THE BEAUTY OF NATURE</div>
+    <h1>World <span>Nature</span></h1>
+    <p>
+        Explore beautiful countries, iconic destinations and breathtaking
+        natural wonders from around the world.
+    </p>
+</section>
 
-  <main class="gallery">
+<section class="gallery">
 
-    <a href="country-gallery.html?country=bangladesh" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Bangladesh Nature">
-      <p>Bangladesh</p>
+    <!-- 1. BANGLADESH -->
+    <a class="country-card"
+       href="country-gallery.html?country=bangladesh">
+        <img
+            src="https://bartakontho.com/en/wp-content/uploads/2025/11/1762779834-1baca1001f0d2c42e7e37fd63bee1cb1.jpg"
+            alt="Tanguar Haor, Bangladesh"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Bangladesh</h2>
+            <p>Sundarbans • Cox's Bazar • Ratargul • Sajek • Tanguar Haor</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=pakistan" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Pakistan Nature">
-      <p>Pakistan</p>
+    <!-- 2. PAKISTAN -->
+    <a class="country-card"
+       href="country-gallery.html?country=pakistan">
+        <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Hunza%20Valley%2C%20view%20from%20Eagle%27s%20Nest.jpg"
+            alt="Hunza Valley, Pakistan"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Pakistan</h2>
+            <p>Hunza Valley • Skardu • Fairy Meadows • Badshahi Mosque</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=saudi-arabia" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85" alt="Saudi Arabia Nature">
-      <p>Saudi Arabia</p>
+    <!-- 3. SAUDI ARABIA -->
+    <a class="country-card"
+       href="country-gallery.html?country=saudi-arabia">
+        <img
+            src="https://media.patheos.com/~/media/patheos-images/images/sacred-spaces/bulk/02_great-mosque-mecca-01_credit-pexels.jpg"
+            alt="Holy Kaaba at Masjid al-Haram, Makkah"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Saudi Arabia</h2>
+            <p>Holy Kaaba, Makkah • Masjid an-Nabawi, Madinah</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=oman" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Oman Nature">
-      <p>Oman</p>
+    <!-- 4. OMAN -->
+    <a class="country-card"
+       href="country-gallery.html?country=oman">
+        <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Jebel%20Akhdar%20view.jpg"
+            alt="Jebel Akhdar, Oman"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Oman</h2>
+            <p>Jebel Akhdar • Wadi Shab • Musandam • Muscat</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=switzerland" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85" alt="Switzerland Nature">
-      <p>Switzerland</p>
+    <!-- 5. SWITZERLAND -->
+    <a class="country-card"
+       href="country-gallery.html?country=switzerland">
+        <img
+            src="https://madeinbern.com/fileadmin/user_upload/Made_in_Bern/Bilder/Reiseziele/Regionen/Jungfrau_Region/lauterbrunnen-jungfrau-region-1.jpg"
+            alt="Lauterbrunnen Valley, Switzerland"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Switzerland</h2>
+            <p>Interlaken • Matterhorn • Lauterbrunnen • Lake Blausee</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=japan" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Japan Nature">
-      <p>Japan</p>
+    <!-- 6. JAPAN -->
+    <a class="country-card"
+       href="country-gallery.html?country=japan">
+        <img
+            src="https://static.333travel.nl/web-images/04/2020/5e9df2b3a8a1d/japan-mount-fuji-bloesem-lake-kawaguchiko.jpeg"
+            alt="Mount Fuji and cherry blossoms, Japan"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Japan</h2>
+            <p>Mount Fuji • Kyoto • Arashiyama • Lake Kawaguchiko</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=norway" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Norway Nature">
-      <p>Norway</p>
+    <!-- 7. NORWAY -->
+    <a class="country-card"
+       href="country-gallery.html?country=norway">
+        <img
+            src="https://images.lonelyplanetitalia.it/uploads/vista-da-togliere-il-fiato-sul-geirangerfjord-norv-668.jpg?p=slider&q=80&s=3f3b62764c62ee3ffa494bf1ea8efbdd"
+            alt="Geirangerfjord, Norway"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Norway</h2>
+            <p>Geirangerfjord • Lofoten Islands • Trolltunga</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=canada" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Canada Nature">
-      <p>Canada</p>
+    <!-- 8. CANADA -->
+    <a class="country-card"
+       href="country-gallery.html?country=canada">
+        <img
+            src="https://tiogatours.nl/dynamic/img/canada/alberta/banff-lake-louise-hotel.6.b958.jpg"
+            alt="Lake Louise, Banff, Canada"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Canada</h2>
+            <p>Banff National Park • Lake Louise • Niagara Falls</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=iceland" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85" alt="Iceland Nature">
-      <p>Iceland</p>
+    <!-- 9. ICELAND -->
+    <a class="country-card"
+       href="country-gallery.html?country=iceland">
+        <img
+            src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1200&q=85"
+            alt="Waterfall landscape, Iceland"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Iceland</h2>
+            <p>Skogafoss • Blue Lagoon • Jokulsarlon Glacier Lagoon</p>
+        </div>
     </a>
 
-    <a href="country-gallery.html?country=australia" class="photo-card">
-      <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85" alt="Australia Nature">
-      <p>Australia</p>
+    <!-- 10. AUSTRALIA -->
+    <a class="country-card"
+       href="country-gallery.html?country=australia">
+        <img
+            src="https://static-cms.routard.com/web-routard/uploads/australie_twelve_apostles_1487724_5af4b8d6b0.jpg"
+            alt="Twelve Apostles, Great Ocean Road, Australia"
+            loading="lazy">
+        <div class="country-info">
+            <h2>Australia</h2>
+            <p>Great Barrier Reef • Sydney • Twelve Apostles</p>
+        </div>
     </a>
 
-  </main>
+</section>
 
-  <footer>
-    © 2026 Green Scape — Created by Shahriar Ahsan Samy
-  </footer>
+<footer>
+    © 2026 Green Scape — Created by
+    <span>Shahriar Ahsan Samy</span>
+</footer>
 
 </body>
 </html>
