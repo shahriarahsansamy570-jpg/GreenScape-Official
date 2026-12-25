@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About Me | Green Scape</title>
+  <meta name="description" content="Learn more about the creator of Green Scape and the story behind this nature photography website.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      background:
+        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #75ff69;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-buttons a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 17px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
+      transition: .3s;
+      font-size: 13px;
+    }
+
+    .nav-buttons a:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin-top: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
+    }
+
+    .about-container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 25px auto 75px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .profile-card,
+    .about-card {
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
+      overflow: hidden;
+    }
+
+    .profile-card:hover,
+    .about-card:hover {
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
+    }
+
+    .profile-card {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      display: block;
+      border-radius: 13px;
+      border: 1px solid rgba(105,255,105,.4);
+      transition: .4s;
+    }
+
+    .profile-card:hover .profile-image {
+      transform: scale(1.02);
+    }
+
+    .profile-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #8aff78;
+      font-size: 25px;
+      margin-top: 20px;
+    }
+
+    .profile-card p {
+      color: #d0e7d1;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .about-card {
+      padding: 35px;
+    }
+
+    .about-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #7aff68;
+      font-size: 29px;
+      margin-bottom: 18px;
+    }
+
+    .about-card p {
+      color: #d0e7d1;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .about-card h3 {
+      color: #8aff78;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 25px 0 12px;
+    }
+
+    .quote {
+      padding: 18px;
+      margin-top: 25px;
+      border-left: 3px solid #75ff69;
+      background: rgba(0,20,8,.45);
+      color: #c9f5c6;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .info-section {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto 75px;
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      padding: 25px;
+      text-align: center;
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
+    }
+
+    .info-card h3 {
+      color: #8aff78;
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      color: #d0e7d1;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
+      font-size: 13px;
+    }
+
+    @media(max-width:800px) {
+      .about-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+      }
+
+      .profile-image {
+        height: 400px;
+      }
+    }
+
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .about-container,
+      .info-section {
+        width: 92%;
+      }
+
+      .profile-image {
+        height: 300px;
+      }
+
+      .about-card {
+        padding: 23px;
+      }
+
+      .about-card h2 {
+        font-size: 25px;
+      }
+
+      .about-card p {
+        font-size: 14px;
+      }
+
+      .info-section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
+      <a href="explore-gallery.html">Explore</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>THE PERSON BEHIND GREEN SCAPE</small>
+    <h1>About <span>Me</span></h1>
+    <p>Discover the story, passion and vision behind Green Scape.</p>
+  </section>
+
+  <main class="about-container">
+
+    <section class="profile-card">
+      <img
+        src="images/IMG-20260921-WA0066.jpg"
+        alt="Green Scape Creator"
+        class="profile-image"
+      >
+
+      <h2>Shahriar Ahsan Samy</h2>
+      <p>Creator of Green Scape</p>
+    </section>
+
+    <section class="about-card">
+
+      <h2>Hello, Welcome to Green Scape!</h2>
+
+      <p>
+        Hello! I'm Shahriar Ahsan Samy, the creator of Green Scape.
+        I created this website to share the beauty of nature
+        through photography and visual experiences.
+      </p>
+
+      <p>
+        Nature has a special beauty of its own.
+        From green forests and flowing rivers to beautiful
+        sunsets and peaceful landscapes, every natural scene
+        has a story to tell.
+      </p>
+
+      <h3>Why Green Scape?</h3>
+
+      <p>
+        Green Scape is a place where nature, creativity
+        and photography come together.
+        My goal is to create a beautiful collection of
+        natural photographs and videos for everyone to enjoy.
+      </p>
+
+      <h3>My Vision</h3>
+
+      <p>
+        I want Green Scape to grow into a beautiful
+        nature photography platform where people can
+        discover, explore and appreciate the wonders of nature.
+      </p>
+
+      <div class="quote">
+        "Nature is not just a place to visit.
+        It is a beautiful world to experience."
+      </div>
+
+    </section>
+
+  </main>
+
+  <section class="info-section">
+
+    <div class="info-card">
+      <h3>My Passion</h3>
+      <p>
+        Exploring nature, photography,
+        creativity and discovering beautiful
+        moments from the natural world.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>Green Scape</h3>
+      <p>
+        A nature-inspired website created
+        to celebrate the beauty of our planet
+        through photographs and videos.
+      </p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+</body>
+</html>
