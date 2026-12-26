@@ -5,353 +5,773 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Green Scape | Discover the Beauty of Nature</title>
-
-  <meta name="description" content="Explore beautiful nature photography, green fields, rivers, forests and sunsets at Green Scape.">
-
-  <meta name="google-site-verification" content="uOqGP7ETZB_D8IT_ed-zaPVyfs4OsnUCELp2U5qM3cA">
-
-  <meta property="og:site_name" content="Green Scape">
-  <meta property="og:title" content="Green Scape | Discover the Beauty of Nature">
-  <meta property="og:description" content="Explore beautiful nature photography, green fields, rivers, forests and sunsets.">
-
-  <link rel="canonical" href="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
-
-  <link rel="stylesheet" href="style.css">
+  <title>Green Scape | Discover The Beauty Of Nature</title>
+  <meta name="description" content="Green Scape — Discover, explore and experience the beauty of nature through beautiful photography.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    /* WORLD NATURE INSPIRED HOME THEME */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    .bon-home {
-      color: #ffffff;
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #fff;
+      background: #06140b;
+    }
+
+    .home {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+
+      background:
+        linear-gradient(90deg,
+          rgba(0, 12, 4, .57),
+          rgba(0, 15, 5, .12) 65%,
+          rgba(0, 0, 0, .10)
+        ),
+        linear-gradient(0deg,
+          rgba(0, 15, 4, .48),
+          transparent 45%
+        ),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* HEADER */
+
+    .header {
+      width: 100%;
+      padding: 22px 2.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 10;
     }
 
     /* LOGO */
 
-    .bon-logo {
-      font-family: 'Playfair Display', serif;
-      font-weight: 800;
-      color: #ffffff;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 255px;
+      text-decoration: none;
+      color: #fff;
     }
 
-    .bon-logo span {
-      color: #75ff69;
+    .logo-icon {
+      font-size: 48px;
+      color: #78ed00;
+      filter: drop-shadow(0 0 9px rgba(100,255,0,.4));
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .logo-text span {
+      color: #86e82f;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     /* NAVIGATION */
 
-    .bon-nav a {
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50px;
+      background: rgba(10,19,10,.66);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 15px;
+      border-radius: 30px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
       transition: .3s ease;
     }
 
-    .bon-nav a:hover,
-    .bon-nav a.bon-active {
-      color: #8aff78;
-      text-shadow: 0 0 12px rgba(138,255,120,.35);
+    .nav a:hover,
+    .nav a.active {
+      background: linear-gradient(135deg,#31a900,#08751b);
+      box-shadow: 0 0 15px rgba(80,255,0,.35);
+      transform: translateY(-1px);
     }
 
-    /* LOGIN BUTTON */
-
-    .bon-login {
-      border: 1px solid rgba(105,255,105,.75);
-      color: #ffffff;
-      transition: .3s ease;
+    .nav a i {
+      font-size: 16px;
     }
 
-    .bon-login:hover {
-      background: #65ff65;
-      color: #06200a;
-      box-shadow: 0 0 20px rgba(101,255,101,.45);
+    /* LOGIN */
+
+    .login {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 23px;
+      border-radius: 35px;
+      border: 1px solid #8edc45;
+      background: rgba(25,50,13,.72);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(112,255,38,.22);
+      transition: .3s;
+    }
+
+    .login:hover {
+      background: #258e20;
+      box-shadow: 0 0 20px rgba(112,255,38,.5);
       transform: scale(1.05);
     }
 
-    /* HERO SECTION */
+    /* HERO */
 
-    .bon-hero {
+    .hero {
+      width: 100%;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      padding: 70px 7.5% 145px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    .bon-welcome {
-      color: #8aff78;
-      letter-spacing: 3px;
+    .hero-content {
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .welcome {
+      font-family: 'Playfair Display', serif;
+      font-size: 49px;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: -2px;
+      text-align: left;
+      padding-left: 75px;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(65px, 6.5vw, 100px);
+      line-height: 1.08;
       font-weight: 700;
-      font-size: 15px;
-      text-shadow: 0 2px 10px rgba(0,0,0,.7);
+      font-style: italic;
+      color: #fff;
+      white-space: nowrap;
+      text-shadow: 0 3px 12px rgba(0,0,0,.3);
     }
 
-    .bon-title {
-      margin-top: 15px;
+    .main-title span {
+      color: #75e51c;
+      text-shadow: 0 0 18px rgba(90,255,0,.22);
+    }
+
+    .title-underline {
+      width: 52%;
+      height: 5px;
+      background: #7de52b;
+      border-radius: 50%;
+      margin: 0 0 0 auto;
+      transform: rotate(-2deg);
+      box-shadow: 0 0 12px rgba(100,255,0,.4);
+    }
+
+    .tagline {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(42px, 7vw, 76px);
-      font-weight: 800;
-      line-height: 1.15;
-      color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0,0,0,.5);
+      font-size: 36px;
+      font-style: italic;
+      font-weight: 700;
+      color: #ffdf59;
+      margin-top: 8px;
+      margin-bottom: 17px;
+      text-shadow: 0 2px 8px rgba(0,0,0,.4);
     }
 
-    .bon-title span {
-      color: #7aff68;
-      text-shadow: 0 0 18px rgba(122,255,104,.22);
+    .description {
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 700;
+      font-style: italic;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,.8);
+      margin-bottom: 25px;
     }
 
-    .bon-tagline {
-      margin-top: 16px;
-      color: #8aff78;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(19px, 3vw, 27px);
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 10px rgba(0,0,0,.65);
+    /* BUTTONS */
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .bon-description {
-      color: #d0e7d1;
-      font-size: 15px;
-      line-height: 1.9;
-      text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 190px;
+      padding: 15px 23px;
+      border-radius: 40px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: .3s ease;
     }
 
-    /* EXPLORE BUTTON */
-
-    .bon-button {
-      border: 1px solid #65ff65;
-      transition: .35s ease;
+    .btn-primary {
+      background: linear-gradient(135deg,#50d900,#087b13);
+      border: 1px solid #8cff4c;
+      box-shadow:
+        0 0 12px rgba(79,255,0,.65),
+        0 0 25px rgba(79,255,0,.3);
     }
 
-    .bon-button-primary {
-      background: linear-gradient(135deg, #53c982, #087d45);
-      color: #ffffff;
+    .btn-secondary {
+      background: rgba(0,25,12,.58);
+      border: 1.5px solid #72d99a;
     }
 
-    .bon-button:hover {
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 0 20px rgba(105,255,105,.45);
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 22px rgba(100,255,80,.55);
     }
 
     /* STATISTICS */
 
-    .bon-stat strong {
-      color: #7aff68;
-      text-shadow: 0 0 12px rgba(122,255,104,.2);
+    .stats {
+      position: absolute;
+      left: 2.1%;
+      bottom: 108px;
+      display: flex;
+      align-items: center;
+      background: rgba(0,35,12,.66);
+      border: 1px solid rgba(112,231,58,.65);
+      border-radius: 27px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      z-index: 3;
     }
 
-    .bon-stat small {
-      color: #d0e7d1;
+    .stat {
+      min-width: 225px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      border-right: 1px solid rgba(255,255,255,.08);
     }
 
-    .bon-nature-line {
-      color: #8aff78;
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat i {
+      font-size: 34px;
+      color: #82e900;
+    }
+
+    .stat p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      color: #fff;
+    }
+
+    /* SIGNATURE */
+
+    .nature-sign {
+      position: absolute;
+      right: 8%;
+      bottom: 75px;
       font-family: 'Playfair Display', serif;
+      font-size: 37px;
+      font-style: italic;
+      color: #fff;
+      transform: rotate(-7deg);
+      text-shadow: 0 2px 7px rgba(0,0,0,.7);
+      z-index: 3;
     }
 
-    /* FLOATING CONTACT BUTTONS */
-
-    .bon-float-btn {
-      border: 1px solid #65ff65;
-      color: #ffffff;
-      background: rgba(5, 45, 18, .85);
-      transition: .3s ease;
-    }
-
-    .bon-float-btn:hover {
-      background: #65ff65;
-      color: #06200a;
-      box-shadow: 0 0 20px rgba(101,255,101,.5);
-      transform: scale(1.08);
+    .nature-sign::after {
+      content: "";
+      display: block;
+      width: 150px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      margin: 8px auto 0;
+      transform: rotate(-5deg);
     }
 
     /* FOOTER */
 
-    .bon-footer {
-      color: #b7d9b9;
-      border-top: 1px solid rgba(100,255,100,.2);
-      background: rgba(0,15,5,.7);
+    .footer {
+      position: absolute;
+      left: 2.4%;
+      bottom: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      z-index: 4;
+      text-shadow: 0 2px 5px rgba(0,0,0,.8);
     }
 
-    /* MOBILE RESPONSIVE */
+    .footer i {
+      color: #7be52a;
+      margin-right: 8px;
+    }
 
-    @media (max-width: 700px) {
+    /* FLOATING BUTTONS */
 
-      .bon-title {
-        font-size: clamp(38px, 10vw, 54px);
+    .floating {
+      position: absolute;
+      right: 2%;
+      bottom: 95px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 5;
+    }
+
+    .float-btn {
+      width: 61px;
+      height: 61px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 27px;
+      text-decoration: none;
+      border-radius: 50%;
+      border: 2px solid #83f34d;
+      background: rgba(0,30,12,.85);
+      box-shadow: 0 0 13px rgba(74,255,0,.6);
+      transition: .3s;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.13);
+      background: #188c25;
+      box-shadow: 0 0 25px rgba(74,255,0,.8);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1200px) {
+      .header {
+        flex-wrap: wrap;
+        justify-content: center;
       }
 
-      .bon-welcome {
-        letter-spacing: 2px;
+      .logo {
+        margin-right: auto;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .login {
+        margin-left: auto;
+      }
+
+      .hero {
+        min-height: 600px;
+      }
+
+      .stat {
+        min-width: 180px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .home {
+        min-height: 100vh;
+        background-position: center;
+      }
+
+      .header {
+        padding: 14px 12px;
+        gap: 12px;
+      }
+
+      .logo {
+        min-width: 0;
+        margin-right: auto;
+      }
+
+      .logo-icon {
+        font-size: 32px;
+      }
+
+      .logo-text {
+        font-size: 21px;
+      }
+
+      .logo small {
+        font-size: 10px;
+      }
+
+      .login {
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        border-radius: 18px;
+        gap: 3px;
+        padding: 6px;
+      }
+
+      .nav a {
+        padding: 9px 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+
+      .nav a i {
         font-size: 12px;
       }
 
-      .bon-tagline {
-        font-size: 19px;
+      .hero {
+        min-height: 580px;
+        padding: 75px 15px 190px;
+        justify-content: center;
       }
 
-      .bon-description {
+      .hero-content {
+        width: 100%;
+      }
+
+      .welcome {
+        font-size: 31px;
+        padding-left: 15px;
+        text-align: center;
+      }
+
+      .main-title {
+        font-size: clamp(42px, 10vw, 62px);
+        white-space: normal;
+      }
+
+      .tagline {
+        font-size: 23px;
+      }
+
+      .description {
+        font-size: 14px;
+      }
+
+      .buttons {
+        gap: 12px;
+      }
+
+      .btn {
+        min-width: 150px;
+        padding: 12px 15px;
         font-size: 13px;
+      }
+
+      .stats {
+        left: 3%;
+        right: 3%;
+        bottom: 93px;
+        justify-content: center;
+        border-radius: 18px;
+      }
+
+      .stat {
+        min-width: 0;
+        flex: 1;
+        padding: 11px 7px;
+        gap: 7px;
+      }
+
+      .stat i {
+        font-size: 22px;
+      }
+
+      .stat p {
+        font-size: 10px;
+      }
+
+      .stat strong {
+        font-size: 15px;
+      }
+
+      .nature-sign {
+        display: none;
+      }
+
+      .footer {
+        left: 3%;
+        right: 3%;
+        bottom: 20px;
+        text-align: center;
+        font-size: 11px;
+      }
+
+      .floating {
+        right: 12px;
+        bottom: 190px;
+        gap: 10px;
+      }
+
+      .float-btn {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
       }
     }
 
-    /* REDUCED MOTION */
+    @media (max-width: 380px) {
+      .nav a {
+        padding: 8px;
+        font-size: 10px;
+      }
 
-    @media (prefers-reduced-motion: reduce) {
-      .bon-button,
-      .bon-login,
-      .bon-float-btn {
-        transition: none !important;
+      .nav a i {
+        display: none;
+      }
+
+      .stat {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .stat p {
+        font-size: 9px;
       }
     }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Green Scape",
-    "alternateName": "GreenScape",
-    "url": "https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/"
-  }
-  </script>
-
 </head>
 
 <body>
 
-  <main class="bon-home">
+  <main class="home">
 
     <!-- HEADER -->
+    <header class="header">
 
-    <header class="bon-header">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">❧</span>
 
-      <a href="index.html" class="bon-logo">
-        ❧ Green <span>Scape</span>
+        <span>
+          <span class="logo-text">
+            Green <span>Scape</span>
+          </span>
+          <small>Discover • Explore • Experience</small>
+        </span>
       </a>
 
-      <nav class="bon-nav">
+      <!-- NAVIGATION -->
+      <nav class="nav">
 
-        <a href="index.html" class="bon-active">⌂ Home</a>
+        <a href="index.html" class="active">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
 
-        <a href="explore-gallery.html">Explore Gallery</a>
+        <a href="world-nature.html">
+          <i class="fa-solid fa-tree"></i> Wild Nature
+        </a>
 
-        <a href="world-nature.html">World Nature</a>
+        <a href="explore-gallery.html">
+          <i class="fa-solid fa-images"></i> Explore Gallery
+        </a>
 
-        <a href="my-photography.html">My Photography</a>
+        <a href="my-photography.html">
+          <i class="fa-solid fa-camera"></i> My Photography
+        </a>
 
-        <a href="videos.html">Videos</a>
+        <a href="videos.html">
+          <i class="fa-solid fa-circle-play"></i> Videos
+        </a>
 
-        <a href="about.html">About Me</a>
+        <a href="about.html">
+          <i class="fa-solid fa-user"></i> About Me
+        </a>
 
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">
+          <i class="fa-regular fa-envelope"></i> Contact
+        </a>
 
       </nav>
 
-      <a href="login.html" class="bon-login">
-        Login / Account
+      <!-- LOGIN -->
+      <a href="login.html" class="login">
+        <i class="fa-solid fa-circle-user"></i>
+        Login
       </a>
 
     </header>
 
 
     <!-- HERO SECTION -->
+    <section class="hero">
 
-    <section class="bon-hero">
+      <div class="hero-content">
 
-      <p class="bon-welcome">
-        Welcome to
-      </p>
+        <p class="welcome">Welcome to</p>
 
-      <h1 class="bon-title">
-        ❧ Green <span>Scape</span>
-      </h1>
+        <h1 class="main-title">
+          Green <span>Scape</span>
+        </h1>
 
-      <p class="bon-tagline">
-        Discover The Beauty Of Nature
-      </p>
+        <div class="title-underline"></div>
 
-      <p class="bon-description">
-        Explore breathtaking landscapes, green fields,
-        beautiful rivers, peaceful forests and unforgettable
-        sunsets. Discover the wonderful beauty of our nature.
-      </p>
+        <h2 class="tagline">
+          Discover The Beauty Of Nature
+        </h2>
 
-      <!-- EXPLORE GALLERY BUTTON -->
+        <p class="description">
+          Explore breathtaking landscapes, beautiful photography<br>
+          and the wonderful world of nature.
+        </p>
 
-      <div class="bon-actions">
+        <div class="buttons">
 
-        <a href="explore-gallery.html"
-           class="bon-button bon-button-primary">
-          ❧ Explore Gallery →
-        </a>
+          <a href="explore-gallery.html"
+             class="btn btn-primary">
+            <i class="fa-solid fa-leaf"></i>
+            Explore Gallery
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <a href="videos.html"
+             class="btn btn-secondary">
+            <i class="fa-solid fa-circle-play"></i>
+            Watch Videos
+          </a>
+
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- NATURE STATISTICS -->
+    <!-- STATISTICS -->
+    <div class="stats">
 
-    <section class="bon-bottom">
-
-      <div class="bon-stats">
-
-        <div class="bon-stat">
+      <div class="stat">
+        <i class="fa-solid fa-camera"></i>
+        <p>
+          Stunning Photos
           <strong>1000+</strong>
-          <small>Beautiful Photos</small>
-        </div>
+        </p>
+      </div>
 
-        <div class="bon-stat">
+      <div class="stat">
+        <i class="fa-solid fa-tree"></i>
+        <p>
+          Nature Categories
           <strong>7+</strong>
-          <small>Nature Categories</small>
-        </div>
-
-        <div class="bon-stat">
-          <strong>Nature</strong>
-          <small>Our Inspiration</small>
-        </div>
-
+        </p>
       </div>
 
-      <div class="bon-nature-line">
-        Nature is Life...
+      <div class="stat">
+        <i class="fa-solid fa-heart"></i>
+        <p>
+          Nature Lovers
+          <strong>10K+</strong>
+        </p>
       </div>
 
-    </section>
+    </div>
+
+
+    <!-- NATURE SIGNATURE -->
+    <div class="nature-sign">
+      Nature is Life...
+    </div>
+
+
+    <!-- FLOATING BUTTONS -->
+    <div class="floating">
+
+      <a href="https://wa.me/8801951745505"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="float-btn"
+         aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+
+      <a href="https://www.facebook.com/shahriar.ahsan.samy.802530"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="float-btn"
+         aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+
+    </div>
 
 
     <!-- FOOTER -->
-
-    <footer class="bon-footer">
+    <footer class="footer">
+      <i class="fa-solid fa-leaf"></i>
       © 2026 Green Scape — Created by Shahriar Ahsan Samy
     </footer>
 
   </main>
-
-
-  <!-- FLOATING CONTACT BUTTONS -->
-
-  <div class="bon-floating">
-
-    <a class="bon-float-btn"
-       href="https://wa.me/8801951745505"
-       target="_blank"
-       rel="noopener"
-       aria-label="WhatsApp">
-      ☏
-    </a>
-
-    <a class="bon-float-btn"
-       href="https://www.facebook.com/shahriar.ahsan.samy.802530"
-       target="_blank"
-       rel="noopener"
-       aria-label="Facebook">
-      ✉
-    </a>
-
-  </div>
 
 </body>
 </html>
