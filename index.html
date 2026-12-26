@@ -134,6 +134,7 @@
       font-weight: 700;
       white-space: nowrap;
       transition: .3s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .nav a:hover,
@@ -141,6 +142,22 @@
       background: linear-gradient(135deg,#31a900,#08751b);
       box-shadow: 0 0 15px rgba(80,255,0,.35);
       transform: translateY(-1px);
+    }
+
+    /* PREVENT UNWANTED TAP / MOUSE FOCUS RING */
+
+    .nav a:focus:not(:focus-visible),
+    .login:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* KEEP KEYBOARD FOCUS VISIBLE */
+
+    .nav a:focus-visible,
+    .login:focus-visible {
+      outline: 2px solid #c6ed79;
+      outline-offset: 3px;
     }
 
     /* LOGIN */
@@ -160,6 +177,7 @@
       white-space: nowrap;
       box-shadow: 0 0 12px rgba(112,255,38,.22);
       transition: .3s;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .login:hover {
