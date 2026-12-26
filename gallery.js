@@ -9,10 +9,28 @@ const GreenScapeGallery = {
   repository: "GreenScape-Official",
 
   // Main image folder
-  rootFolder: "images/World Forest Images",
+  rootFolder: "images/world/forest",
+
+  // My Photography folder
+  personalFolder: "images/My Photography",
 
   // Supported image formats
   imageFormats: /\.(jpg|jpeg|png|webp|gif)$/i,
+
+  // Available categories
+  categories: [
+    "animals",
+    "birds",
+    "flowers",
+    "forest",
+    "green-fields",
+    "mountains",
+    "night-sky",
+    "rivers",
+    "sea-beach",
+    "sunset",
+    "waterfall"
+  ],
 
   // Load gallery automatically
   async load() {
@@ -25,21 +43,36 @@ const GreenScapeGallery = {
 
     const category = gallery.dataset.galleryCategory;
 
-    const folderPath =
-  category === "my-photography"
-    ? "images/My Photography"
-    : `${this.rootFolder}/${category}`; 
+    let folderPath;
+
+    if (category === "my-photography") {
+
+      folderPath = this.personalFolder;
+
+    } else if (this.categories.includes(category)) {
+
+      folderPath = `${this.rootFolder}/${category}`;
+
+    } else {
+
+      gallery.innerHTML =
+        '<p class="message">Invalid gallery category.</p>';
+
+      return;
+    }
+
     gallery.innerHTML =
       '<p class="message">Loading nature photographs...</p>';
 
     try {
 
-      // GitHub API folder address
+      // Encode GitHub folder path
       const encodedPath = folderPath
         .split("/")
         .map(part => encodeURIComponent(part))
         .join("/");
 
+      // GitHub API URL
       const apiURL =
         `https://api.github.com/repos/${this.owner}/${this.repository}/contents/${encodedPath}`;
 
@@ -134,7 +167,7 @@ const GreenScapeGallery = {
       console.error("GreenScape Gallery:", error);
 
       gallery.innerHTML =
-        '<p class="message">Unable to load photographs. Please check the folder name and repository settings.</p>';
+        '<p class="message">Unable to load photographs. Please check the folder name, repository settings or GitHub API limit.</p>';
 
     }
 
@@ -171,4 +204,3 @@ document.addEventListener("DOMContentLoaded", () => {
   GreenScapeGallery.load();
 
 });
-
