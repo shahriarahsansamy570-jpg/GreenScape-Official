@@ -22,26 +22,33 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'DM Sans', sans-serif;
       color: #fff;
       background: #06140b;
     }
 
+    /* MAIN HOME BACKGROUND */
+
     .home {
       min-height: 100vh;
+      min-height: 100svh;
       width: 100%;
       position: relative;
       overflow: hidden;
 
       background:
         linear-gradient(90deg,
-          rgba(0, 12, 4, .57),
-          rgba(0, 15, 5, .12) 65%,
-          rgba(0, 0, 0, .10)
+          rgba(0,12,4,.57),
+          rgba(0,15,5,.12) 65%,
+          rgba(0,0,0,.10)
         ),
         linear-gradient(0deg,
-          rgba(0, 15, 4, .48),
+          rgba(0,15,4,.48),
           transparent 45%
         ),
         url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
@@ -178,7 +185,7 @@
       text-align: center;
     }
 
-    /* NEW PREMIUM WELCOME TEXT */
+    /* WELCOME TO */
 
     .welcome {
       display: inline-block;
@@ -205,17 +212,20 @@
       margin-bottom: 5px;
       text-align: left;
       padding-left: 75px;
+
       animation: welcomeGlow 3s ease-in-out infinite alternate;
     }
 
-    .welcome::after {
-      content: "✦  ❧  ✦";
-      display: block;
-      font-size: 17px;
-      letter-spacing: 7px;
-      margin-top: 5px;
-      color: #c7e98a;
-      -webkit-text-fill-color: #c7e98a;
+    /* DECORATION BEFORE WELCOME */
+
+    .welcome::before {
+      content: "✦";
+      position: absolute;
+      left: 40px;
+      top: 5px;
+      font-size: 20px;
+      color: #d6ed91;
+      -webkit-text-fill-color: #d6ed91;
       text-shadow: 0 0 10px rgba(170,255,100,.5);
     }
 
@@ -279,7 +289,7 @@
       margin-bottom: 25px;
     }
 
-    /* BUTTONS */
+    /* EXPLORE BUTTON */
 
     .buttons {
       display: flex;
@@ -363,7 +373,7 @@
       color: #fff;
     }
 
-    /* SIGNATURE */
+    /* NATURE SIGNATURE */
 
     .nature-sign {
       position: absolute;
@@ -461,7 +471,7 @@
         inset 0 0 12px rgba(255,255,255,.12);
     }
 
-    /* CUSTOM CHAT ICON */
+    /* CUSTOM WHATSAPP MESSAGE ICON */
 
     .custom-chat {
       width: 27px;
@@ -505,62 +515,6 @@
       box-shadow: 6px 0 currentColor;
     }
 
-    /* CUSTOM CONNECTION ICON */
-
-    .custom-connect {
-      width: 28px;
-      height: 28px;
-      position: relative;
-      display: block;
-    }
-
-    .custom-connect .dot {
-      width: 8px;
-      height: 8px;
-      border: 2px solid currentColor;
-      background: #073019;
-      border-radius: 50%;
-      position: absolute;
-      z-index: 2;
-    }
-
-    .custom-connect .dot-one {
-      top: 1px;
-      left: 10px;
-    }
-
-    .custom-connect .dot-two {
-      bottom: 1px;
-      left: 1px;
-    }
-
-    .custom-connect .dot-three {
-      bottom: 1px;
-      right: 1px;
-    }
-
-    .custom-connect::before,
-    .custom-connect::after {
-      content: "";
-      position: absolute;
-      width: 17px;
-      height: 2px;
-      background: currentColor;
-      top: 15px;
-      transform-origin: center;
-      opacity: .9;
-    }
-
-    .custom-connect::before {
-      left: 0;
-      transform: rotate(-48deg);
-    }
-
-    .custom-connect::after {
-      right: 0;
-      transform: rotate(48deg);
-    }
-
     /* RESPONSIVE */
 
     @media (max-width: 1200px) {
@@ -592,11 +546,39 @@
       }
     }
 
+    /* TABLET AND MOBILE */
+
     @media (max-width: 700px) {
+
+      /* SHOW COMPLETE BACKGROUND IMAGE */
+
       .home {
-        min-height: 100vh;
-        background-position: center;
+        min-height: 100svh;
+        background-color: #06140b;
+
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(0,12,4,.22),
+            rgba(0,15,5,.08) 40%,
+            rgba(0,15,4,.60) 100%
+          ),
+          url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
+
+        background-size:
+          100% 100%,
+          100% auto;
+
+        background-position:
+          center,
+          center top;
+
+        background-repeat:
+          no-repeat,
+          no-repeat;
       }
+
+      /* MOBILE HEADER */
 
       .header {
         padding: 14px 12px;
@@ -625,18 +607,23 @@
         font-size: 13px;
       }
 
+      /* MOBILE NAVIGATION */
+
       .nav {
         order: 3;
         width: 100%;
         border-radius: 18px;
         gap: 3px;
         padding: 6px;
+        flex-wrap: wrap;
       }
 
       .nav a {
         padding: 9px 10px;
         font-size: 11px;
       }
+
+      /* MOBILE HERO */
 
       .hero {
         min-height: 580px;
@@ -652,16 +639,18 @@
 
       .welcome {
         font-size: 31px;
-        padding-left: 15px;
+        padding-left: 0;
         text-align: center;
         letter-spacing: 1px;
       }
 
-      .welcome::after {
-        font-size: 13px;
-        letter-spacing: 5px;
-        margin-top: 3px;
+      .welcome::before {
+        left: -23px;
+        top: 3px;
+        font-size: 16px;
       }
+
+      /* MOBILE TITLE */
 
       .main-title {
         font-size: clamp(42px, 10vw, 62px);
@@ -685,6 +674,8 @@
         padding: 12px 15px;
         font-size: 13px;
       }
+
+      /* MOBILE STATS */
 
       .stats {
         left: 3%;
@@ -717,6 +708,8 @@
         display: none;
       }
 
+      /* MOBILE FOOTER */
+
       .footer {
         left: 3%;
         right: 3%;
@@ -724,6 +717,8 @@
         text-align: center;
         font-size: 11px;
       }
+
+      /* MOBILE FLOATING BUTTONS */
 
       .floating {
         right: 12px;
@@ -740,12 +735,13 @@
         transform: scale(.78);
       }
 
-      .custom-connect {
-        transform: scale(.78);
+      .float-btn .fa-facebook-f {
+        font-size: 20px !important;
       }
     }
 
     @media (max-width: 380px) {
+
       .nav a {
         padding: 8px;
         font-size: 10px;
@@ -759,6 +755,18 @@
       .stat p {
         font-size: 9px;
       }
+
+      .welcome {
+        font-size: 27px;
+      }
+
+      .main-title {
+        font-size: 40px;
+      }
+
+      .tagline {
+        font-size: 20px;
+      }
     }
 
   </style>
@@ -769,9 +777,11 @@
   <main class="home">
 
     <!-- HEADER -->
+
     <header class="header">
 
       <a href="index.html" class="logo">
+
         <span class="logo-icon">❧</span>
 
         <span>
@@ -780,9 +790,11 @@
           </span>
           <small>Discover • Explore • Experience</small>
         </span>
+
       </a>
 
       <!-- NAVIGATION -->
+
       <nav class="nav">
 
         <a href="index.html" class="active">Home</a>
@@ -802,6 +814,7 @@
       </nav>
 
       <!-- LOGIN -->
+
       <a href="login.html" class="login">
         Login
       </a>
@@ -810,6 +823,7 @@
 
 
     <!-- HERO SECTION -->
+
     <section class="hero">
 
       <div class="hero-content">
@@ -835,9 +849,11 @@
 
           <a href="explore-gallery.html"
              class="btn btn-primary">
+
             <i class="fa-solid fa-leaf"></i>
             Explore Gallery
             <i class="fa-solid fa-arrow-right"></i>
+
           </a>
 
         </div>
@@ -848,45 +864,58 @@
 
 
     <!-- STATISTICS -->
+
     <div class="stats">
 
       <div class="stat">
+
         <i class="fa-solid fa-camera"></i>
+
         <p>
           Stunning Photos
           <strong>1000+</strong>
         </p>
+
       </div>
 
       <div class="stat">
+
         <i class="fa-solid fa-tree"></i>
+
         <p>
           Nature Categories
           <strong>7+</strong>
         </p>
+
       </div>
 
       <div class="stat">
+
         <i class="fa-solid fa-heart"></i>
+
         <p>
           Nature Lovers
           <strong>10K+</strong>
         </p>
+
       </div>
 
     </div>
 
 
     <!-- NATURE SIGNATURE -->
+
     <div class="nature-sign">
       Nature is Life...
     </div>
 
 
     <!-- FLOATING BUTTONS -->
+
     <div class="floating">
 
-      <!-- WHATSAPP -->
+      <!-- WHATSAPP BUTTON -->
+
       <a href="https://wa.me/8801951745505"
          target="_blank"
          rel="noopener noreferrer"
@@ -901,19 +930,17 @@
       </a>
 
 
-      <!-- FACEBOOK -->
+      <!-- FACEBOOK BUTTON -->
+
       <a href="https://www.facebook.com/shahriar.ahsan.samy.802530"
          target="_blank"
          rel="noopener noreferrer"
          class="float-btn"
          aria-label="Visit Facebook"
-         title="Connect">
+         title="Facebook">
 
-        <span class="custom-connect">
-          <span class="dot dot-one"></span>
-          <span class="dot dot-two"></span>
-          <span class="dot dot-three"></span>
-        </span>
+        <i class="fa-brands fa-facebook-f"
+           style="font-size:25px;"></i>
 
       </a>
 
@@ -921,9 +948,13 @@
 
 
     <!-- FOOTER -->
+
     <footer class="footer">
+
       <i class="fa-solid fa-leaf"></i>
+
       © 2026 Green Scape — Created by Shahriar Ahsan Samy
+
     </footer>
 
   </main>
