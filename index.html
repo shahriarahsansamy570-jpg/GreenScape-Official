@@ -10,7 +10,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -33,28 +32,31 @@
     }
 
     /* MAIN HOME BACKGROUND */
-      .home {
-  min-height: 100svh;
-  background-color: #06140b;
 
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(0,12,4,.18),
-      rgba(0,15,5,.10) 45%,
-      rgba(0,15,4,.58) 100%
-    ),
-    url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
-     background-size: 100% 100%, auto 100%;
-background-position: center, left center;
-    
+    .home {
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
 
-  background-repeat:
-    no-repeat,
-    no-repeat;
-}
-   
-      
+      background:
+        linear-gradient(90deg,
+          rgba(0,12,4,.57),
+          rgba(0,15,5,.12) 65%,
+          rgba(0,0,0,.10)
+        ),
+        linear-gradient(0deg,
+          rgba(0,15,4,.48),
+          transparent 45%
+        ),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
     /* HEADER */
 
     .header {
@@ -141,22 +143,6 @@ background-position: center, left center;
       transform: translateY(-1px);
     }
 
-    /* PREVENT UNWANTED TAP / MOUSE FOCUS RING */
-
-    .nav a:focus:not(:focus-visible),
-    .login:focus:not(:focus-visible) {
-      outline: none;
-      box-shadow: none;
-    }
-
-    /* KEEP KEYBOARD FOCUS VISIBLE */
-
-    .nav a:focus-visible,
-    .login:focus-visible {
-      outline: 2px solid #c6ed79;
-      outline-offset: 3px;
-    }
-
     /* LOGIN */
 
     .login {
@@ -181,6 +167,18 @@ background-position: center, left center;
       background: #258e20;
       box-shadow: 0 0 20px rgba(112,255,38,.5);
       transform: scale(1.05);
+    }
+
+    .nav a:focus:not(:focus-visible),
+    .login:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .nav a:focus-visible,
+    .login:focus-visible {
+      outline: 2px solid #c6ed79;
+      outline-offset: 3px;
     }
 
     /* HERO */
@@ -210,28 +208,13 @@ background-position: center, left center;
       font-style: italic;
       font-weight: 700;
       letter-spacing: 2px;
-
-      background: linear-gradient(
-        110deg,
-        #c6ed79,
-        #f5d88b,
-        #a8e66b
-      );
-
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-
-      text-shadow: 0 0 18px rgba(155,255,90,.18);
-
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
       margin-bottom: 5px;
       text-align: left;
       padding-left: 75px;
-
       animation: welcomeGlow 3s ease-in-out infinite alternate;
     }
-
-    /* DECORATION BEFORE WELCOME */
 
     .welcome::before {
       content: "✦";
@@ -240,7 +223,6 @@ background-position: center, left center;
       top: 5px;
       font-size: 20px;
       color: #d6ed91;
-      -webkit-text-fill-color: #d6ed91;
       text-shadow: 0 0 10px rgba(170,255,100,.5);
     }
 
@@ -249,7 +231,7 @@ background-position: center, left center;
         filter: drop-shadow(0 0 3px rgba(170,255,100,.15));
       }
       to {
-        filter: drop-shadow(0 0 12px rgba(170,255,100,.42));
+        filter: drop-shadow(0 0 9px rgba(170,255,100,.30));
       }
     }
 
@@ -267,18 +249,18 @@ background-position: center, left center;
     }
 
     .main-title span {
-      color: #75e51c;
-      text-shadow: 0 0 18px rgba(90,255,0,.22);
+      color: #80d69a;
+      text-shadow: 0 0 14px rgba(90,255,150,.18);
     }
 
     .title-underline {
       width: 52%;
       height: 5px;
-      background: #7de52b;
+      background: #80d69a;
       border-radius: 50%;
       margin: 0 0 0 auto;
       transform: rotate(-2deg);
-      box-shadow: 0 0 12px rgba(100,255,0,.4);
+      box-shadow: 0 0 10px rgba(100,255,150,.25);
     }
 
     /* TAGLINE */
@@ -288,7 +270,7 @@ background-position: center, left center;
       font-size: 36px;
       font-style: italic;
       font-weight: 700;
-      color: #ffdf59;
+      color: #b8f5c8;
       margin-top: 8px;
       margin-bottom: 17px;
       text-shadow: 0 2px 8px rgba(0,0,0,.4);
@@ -297,9 +279,9 @@ background-position: center, left center;
     .description {
       font-size: 19px;
       line-height: 1.55;
-      font-weight: 700;
+      font-weight: 600;
       font-style: italic;
-      color: #fff;
+      color: #e5f0e7;
       text-shadow: 0 2px 6px rgba(0,0,0,.8);
       margin-bottom: 25px;
     }
@@ -333,13 +315,13 @@ background-position: center, left center;
       background: linear-gradient(135deg,#50d900,#087b13);
       border: 1px solid #8cff4c;
       box-shadow:
-        0 0 12px rgba(79,255,0,.65),
-        0 0 25px rgba(79,255,0,.3);
+        0 0 12px rgba(79,255,0,.45),
+        0 0 25px rgba(79,255,0,.20);
     }
 
     .btn:hover {
       transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 0 22px rgba(100,255,80,.55);
+      box-shadow: 0 0 22px rgba(100,255,80,.45);
     }
 
     /* STATISTICS */
@@ -422,7 +404,7 @@ background-position: center, left center;
       bottom: 30px;
       font-size: 16px;
       font-weight: 600;
-      color: #fff;
+      color: #dce9df;
       z-index: 4;
       text-shadow: 0 2px 5px rgba(0,0,0,.8);
     }
@@ -565,7 +547,7 @@ background-position: center, left center;
 
     @media (max-width: 700px) {
 
-      /* SHOW COMPLETE BACKGROUND IMAGE */
+      /* MOBILE BACKGROUND - KEEP LEFT BAMBOO VISIBLE */
 
       .home {
         min-height: 100svh;
@@ -580,17 +562,11 @@ background-position: center, left center;
           ),
           url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
 
-        background-size:
-          100% 100%,
-          100% auto;
+        background-size: 100% 100%, auto 100%;
 
-        background-position:
-          center,
-          center top;
+        background-position: center, left center;
 
-        background-repeat:
-          no-repeat,
-          no-repeat;
+        background-repeat: no-repeat, no-repeat;
       }
 
       /* MOBILE HEADER */
@@ -836,7 +812,6 @@ background-position: center, left center;
 
     </header>
 
-
     <!-- HERO SECTION -->
 
     <section class="hero">
@@ -877,7 +852,6 @@ background-position: center, left center;
 
     </section>
 
-
     <!-- STATISTICS -->
 
     <div class="stats">
@@ -917,13 +891,11 @@ background-position: center, left center;
 
     </div>
 
-
     <!-- NATURE SIGNATURE -->
 
     <div class="nature-sign">
       Nature is Life...
     </div>
-
 
     <!-- FLOATING BUTTONS -->
 
@@ -944,7 +916,6 @@ background-position: center, left center;
 
       </a>
 
-
       <!-- FACEBOOK BUTTON -->
 
       <a href="https://www.facebook.com/shahriar.ahsan.samy.802530"
@@ -960,7 +931,6 @@ background-position: center, left center;
       </a>
 
     </div>
-
 
     <!-- FOOTER -->
 
