@@ -25,10 +25,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* WORLD NATURE INSPIRED HOME DESIGN */
+    /* WORLD NATURE INSPIRED HOME THEME */
 
     .bon-home {
-      color: #fff;
+      color: #ffffff;
     }
 
     /* LOGO */
@@ -36,7 +36,7 @@
     .bon-logo {
       font-family: 'Playfair Display', serif;
       font-weight: 800;
-      color: #fff;
+      color: #ffffff;
     }
 
     .bon-logo span {
@@ -45,8 +45,7 @@
 
     /* NAVIGATION */
 
-    .bon-nav a,
-    .bon-login {
+    .bon-nav a {
       transition: .3s ease;
     }
 
@@ -56,9 +55,12 @@
       text-shadow: 0 0 12px rgba(138,255,120,.35);
     }
 
+    /* LOGIN BUTTON */
+
     .bon-login {
       border: 1px solid rgba(105,255,105,.75);
-      color: #fff;
+      color: #ffffff;
+      transition: .3s ease;
     }
 
     .bon-login:hover {
@@ -68,7 +70,7 @@
       transform: scale(1.05);
     }
 
-    /* HERO */
+    /* HERO SECTION */
 
     .bon-hero {
       position: relative;
@@ -77,9 +79,9 @@
 
     .bon-welcome {
       color: #8aff78;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       font-weight: 700;
-      text-transform: uppercase;
+      font-size: 15px;
       text-shadow: 0 2px 10px rgba(0,0,0,.7);
     }
 
@@ -89,7 +91,7 @@
       font-size: clamp(42px, 7vw, 76px);
       font-weight: 800;
       line-height: 1.15;
-      color: #fff;
+      color: #ffffff;
       text-shadow: 0 4px 20px rgba(0,0,0,.5);
     }
 
@@ -124,78 +126,12 @@
 
     .bon-button-primary {
       background: linear-gradient(135deg, #53c982, #087d45);
-      color: #fff;
+      color: #ffffff;
     }
 
     .bon-button:hover {
       transform: translateY(-3px) scale(1.04);
       box-shadow: 0 0 20px rgba(105,255,105,.45);
-    }
-
-    /* SEARCH BOX */
-
-    .bon-search {
-      width: min(540px, 100%);
-      margin: 30px auto 0;
-    }
-
-    .bon-search-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px;
-      background: rgba(0, 20, 8, .78);
-      border: 1px solid rgba(105,255,105,.55);
-      border-radius: 40px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 5px 22px rgba(0,0,0,.25);
-      transition: .3s ease;
-    }
-
-    .bon-search-form:focus-within {
-      border-color: #8aff78;
-      box-shadow: 0 0 18px rgba(105,255,105,.22);
-    }
-
-    .bon-search input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 15px;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #fff;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-    }
-
-    .bon-search input::placeholder {
-      color: #d0e7d1;
-    }
-
-    .bon-search button {
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 30px;
-      background: linear-gradient(135deg, #53c982, #087d45);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .3s ease;
-    }
-
-    .bon-search button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 16px rgba(128,214,154,.5);
-    }
-
-    .bon-search-hint {
-      margin: 10px 0 0 12px;
-      color: #d0e7d1;
-      font-size: 11px;
-      text-shadow: 0 2px 6px #000;
     }
 
     /* STATISTICS */
@@ -214,11 +150,11 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* FLOATING BUTTONS */
+    /* FLOATING CONTACT BUTTONS */
 
     .bon-float-btn {
       border: 1px solid #65ff65;
-      color: #fff;
+      color: #ffffff;
       background: rgba(5, 45, 18, .85);
       transition: .3s ease;
     }
@@ -238,16 +174,17 @@
       background: rgba(0,15,5,.7);
     }
 
-    /* MOBILE */
+    /* MOBILE RESPONSIVE */
 
     @media (max-width: 700px) {
+
       .bon-title {
         font-size: clamp(38px, 10vw, 54px);
       }
 
       .bon-welcome {
-        letter-spacing: 3px;
-        font-size: 11px;
+        letter-spacing: 2px;
+        font-size: 12px;
       }
 
       .bon-tagline {
@@ -257,29 +194,11 @@
       .bon-description {
         font-size: 13px;
       }
-
-      .bon-search {
-        width: 100%;
-        margin-top: 24px;
-      }
-
-      .bon-search input {
-        font-size: 12px;
-        padding: 10px;
-      }
-
-      .bon-search button {
-        padding: 10px 15px;
-        font-size: 11px;
-      }
-
-      .bon-search-hint {
-        font-size: 10px;
-      }
     }
 
+    /* REDUCED MOTION */
+
     @media (prefers-reduced-motion: reduce) {
-      .bon-search *,
       .bon-button,
       .bon-login,
       .bon-float-btn {
@@ -297,6 +216,7 @@
     "url": "https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/"
   }
   </script>
+
 </head>
 
 <body>
@@ -304,6 +224,7 @@
   <main class="bon-home">
 
     <!-- HEADER -->
+
     <header class="bon-header">
 
       <a href="index.html" class="bon-logo">
@@ -311,13 +232,21 @@
       </a>
 
       <nav class="bon-nav">
+
         <a href="index.html" class="bon-active">⌂ Home</a>
+
         <a href="explore-gallery.html">Explore Gallery</a>
+
         <a href="world-nature.html">World Nature</a>
+
         <a href="my-photography.html">My Photography</a>
+
         <a href="videos.html">Videos</a>
+
         <a href="about.html">About Me</a>
+
         <a href="contact.html">Contact</a>
+
       </nav>
 
       <a href="login.html" class="bon-login">
@@ -326,11 +255,13 @@
 
     </header>
 
+
     <!-- HERO SECTION -->
+
     <section class="bon-hero">
 
       <p class="bon-welcome">
-        DISCOVER THE BEAUTY OF NATURE
+        Welcome to
       </p>
 
       <h1 class="bon-title">
@@ -347,42 +278,22 @@
         sunsets. Discover the wonderful beauty of our nature.
       </p>
 
-      <!-- EXPLORE BUTTON -->
+      <!-- EXPLORE GALLERY BUTTON -->
+
       <div class="bon-actions">
+
         <a href="explore-gallery.html"
            class="bon-button bon-button-primary">
           ❧ Explore Gallery →
         </a>
-      </div>
-
-      <!-- HOME SEARCH -->
-      <div class="bon-search">
-
-        <form class="bon-search-form" id="natureSearchForm">
-
-          <input
-            type="search"
-            id="natureSearchInput"
-            placeholder="Search mountain, river, Bangladesh nature..."
-            aria-label="Search nature gallery"
-            required
-          >
-
-          <button type="submit">
-            Search →
-          </button>
-
-        </form>
-
-        <p class="bon-search-hint">
-          Explore mountains, rivers, waterfalls, flowers and more.
-        </p>
 
       </div>
 
     </section>
 
+
     <!-- NATURE STATISTICS -->
+
     <section class="bon-bottom">
 
       <div class="bon-stats">
@@ -410,14 +321,18 @@
 
     </section>
 
+
     <!-- FOOTER -->
+
     <footer class="bon-footer">
       © 2026 Green Scape — Created by Shahriar Ahsan Samy
     </footer>
 
   </main>
 
+
   <!-- FLOATING CONTACT BUTTONS -->
+
   <div class="bon-floating">
 
     <a class="bon-float-btn"
@@ -437,90 +352,6 @@
     </a>
 
   </div>
-
-  <!-- SEARCH FUNCTION -->
-  <script>
-    const searchForm = document.getElementById("natureSearchForm");
-    const searchInput = document.getElementById("natureSearchInput");
-
-    searchForm.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const query = searchInput.value.trim().toLowerCase();
-
-      if (!query) return;
-
-      const searchRoutes = [
-        {
-          words: ["mountain", "mountains", "mountain view", "পর্বত", "পাহাড়"],
-          url: "mountains.html"
-        },
-        {
-          words: ["river", "rivers", "নদী"],
-          url: "rivers.html"
-        },
-        {
-          words: ["waterfall", "waterfalls", "jharna", "ঝর্ণা"],
-          url: "waterfall.html"
-        },
-        {
-          words: ["flower", "flowers", "ফুল"],
-          url: "flowers.html"
-        },
-        {
-          words: ["forest", "forests", "জঙ্গল", "বন"],
-          url: "forest.html"
-        },
-        {
-          words: ["animal", "animals", "প্রাণী"],
-          url: "animals.html"
-        },
-        {
-          words: ["bird", "birds", "পাখি"],
-          url: "birds.html"
-        },
-        {
-          words: ["sunset", "sunrise", "সূর্যাস্ত", "সূর্যোদয়"],
-          url: "sunset.html"
-        },
-        {
-          words: ["night", "night sky", "stars", "রাত"],
-          url: "night-sky.html"
-        },
-        {
-          words: ["sea", "beach", "ocean", "সমুদ্র", "সৈকত"],
-          url: "sea-beach.html"
-        },
-        {
-          words: ["green field", "green fields", "ধানক্ষেত", "মাঠ"],
-          url: "green-fields.html"
-        },
-        {
-          words: ["bangladesh", "bangladesh nature", "বাংলাদেশ"],
-          url: "world-nature.html"
-        },
-        {
-          words: ["nature", "gallery", "explore", "প্রকৃতি"],
-          url: "explore-gallery.html"
-        },
-        {
-          words: ["my photography", "my photos", "আমার ছবি"],
-          url: "my-photography.html"
-        }
-      ];
-
-      const match = searchRoutes.find(route =>
-        route.words.some(word => query.includes(word))
-      );
-
-      if (match) {
-        window.location.href = match.url;
-      } else {
-        window.location.href =
-          "explore-gallery.html?search=" + encodeURIComponent(query);
-      }
-    });
-  </script>
 
 </body>
 </html>
