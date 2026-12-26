@@ -33,31 +33,33 @@
     }
 
     /* MAIN HOME BACKGROUND */
+      .home {
+  min-height: 100svh;
+  background-color: #06140b;
 
-    .home {
-      min-height: 100vh;
-      min-height: 100svh;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0,12,4,.18),
+      rgba(0,15,5,.10) 45%,
+      rgba(0,15,4,.58) 100%
+    ),
+    url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
 
-      background:
-        linear-gradient(90deg,
-          rgba(0,12,4,.57),
-          rgba(0,15,5,.12) 65%,
-          rgba(0,0,0,.10)
-        ),
-        linear-gradient(0deg,
-          rgba(0,15,4,.48),
-          transparent 45%
-        ),
-        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png");
+  background-size:
+    100% 100%,
+    100% 100%;
 
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
+  background-position:
+    center,
+    center;
 
+  background-repeat:
+    no-repeat,
+    no-repeat;
+}
+   
+      
     /* HEADER */
 
     .header {
