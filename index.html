@@ -119,7 +119,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
       padding: 13px 15px;
       border-radius: 30px;
       color: #fff;
@@ -137,17 +136,12 @@
       transform: translateY(-1px);
     }
 
-    .nav a i {
-      font-size: 16px;
-    }
-
     /* LOGIN */
 
     .login {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       padding: 12px 23px;
       border-radius: 35px;
       border: 1px solid #8edc45;
@@ -184,15 +178,57 @@
       text-align: center;
     }
 
+    /* NEW PREMIUM WELCOME TEXT */
+
     .welcome {
+      display: inline-block;
+      position: relative;
       font-family: 'Playfair Display', serif;
       font-size: 49px;
       font-style: italic;
-      color: #fff;
-      margin-bottom: -2px;
+      font-weight: 700;
+      letter-spacing: 2px;
+
+      background: linear-gradient(
+        110deg,
+        #c6ed79,
+        #f5d88b,
+        #a8e66b
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      text-shadow: 0 0 18px rgba(155,255,90,.18);
+
+      margin-bottom: 5px;
       text-align: left;
       padding-left: 75px;
+      animation: welcomeGlow 3s ease-in-out infinite alternate;
     }
+
+    .welcome::after {
+      content: "✦  ❧  ✦";
+      display: block;
+      font-size: 17px;
+      letter-spacing: 7px;
+      margin-top: 5px;
+      color: #c7e98a;
+      -webkit-text-fill-color: #c7e98a;
+      text-shadow: 0 0 10px rgba(170,255,100,.5);
+    }
+
+    @keyframes welcomeGlow {
+      from {
+        filter: drop-shadow(0 0 3px rgba(170,255,100,.15));
+      }
+      to {
+        filter: drop-shadow(0 0 12px rgba(170,255,100,.42));
+      }
+    }
+
+    /* MAIN TITLE */
 
     .main-title {
       font-family: 'Playfair Display', serif;
@@ -219,6 +255,8 @@
       transform: rotate(-2deg);
       box-shadow: 0 0 12px rgba(100,255,0,.4);
     }
+
+    /* TAGLINE */
 
     .tagline {
       font-family: 'Playfair Display', serif;
@@ -274,11 +312,6 @@
         0 0 25px rgba(79,255,0,.3);
     }
 
-    .btn-secondary {
-      background: rgba(0,25,12,.58);
-      border: 1.5px solid #72d99a;
-    }
-
     .btn:hover {
       transform: translateY(-4px) scale(1.04);
       box-shadow: 0 0 22px rgba(100,255,80,.55);
@@ -289,7 +322,7 @@
     .stats {
       position: absolute;
       left: 2.1%;
-      bottom: 108px;
+      bottom: 72px;
       display: flex;
       align-items: center;
       background: rgba(0,35,12,.66);
@@ -392,20 +425,140 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 27px;
+      color: #d9ffd0;
       text-decoration: none;
       border-radius: 50%;
       border: 2px solid #83f34d;
-      background: rgba(0,30,12,.85);
-      box-shadow: 0 0 13px rgba(74,255,0,.6);
-      transition: .3s;
+      background:
+        radial-gradient(circle at 30% 25%,
+          rgba(96,255,75,.25),
+          transparent 65%),
+        rgba(0,30,12,.92);
+      box-shadow:
+        0 0 10px rgba(74,255,0,.35),
+        inset 0 0 12px rgba(74,255,0,.12);
+      transition: .35s ease;
+      position: relative;
+    }
+
+    .float-btn::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(190,255,170,.35);
+      border-radius: 50%;
+      pointer-events: none;
     }
 
     .float-btn:hover {
-      transform: scale(1.13);
-      background: #188c25;
-      box-shadow: 0 0 25px rgba(74,255,0,.8);
+      transform: scale(1.13) rotate(5deg);
+      background: linear-gradient(145deg,#2ba82b,#075b20);
+      color: #fff;
+      border-color: #c0ff91;
+      box-shadow:
+        0 0 14px rgba(74,255,0,.7),
+        0 0 28px rgba(74,255,0,.45),
+        inset 0 0 12px rgba(255,255,255,.12);
+    }
+
+    /* CUSTOM CHAT ICON */
+
+    .custom-chat {
+      width: 27px;
+      height: 23px;
+      position: relative;
+      display: block;
+    }
+
+    .custom-chat::before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 13px;
+      left: 1px;
+      top: 1px;
+      border: 2px solid currentColor;
+      border-radius: 7px 7px 7px 2px;
+    }
+
+    .custom-chat::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 11px;
+      right: 0;
+      bottom: 0;
+      border: 2px solid currentColor;
+      border-radius: 6px 6px 2px 6px;
+      background: #073019;
+    }
+
+    .custom-chat span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      top: 7px;
+      left: 6px;
+      z-index: 1;
+      box-shadow: 6px 0 currentColor;
+    }
+
+    /* CUSTOM CONNECTION ICON */
+
+    .custom-connect {
+      width: 28px;
+      height: 28px;
+      position: relative;
+      display: block;
+    }
+
+    .custom-connect .dot {
+      width: 8px;
+      height: 8px;
+      border: 2px solid currentColor;
+      background: #073019;
+      border-radius: 50%;
+      position: absolute;
+      z-index: 2;
+    }
+
+    .custom-connect .dot-one {
+      top: 1px;
+      left: 10px;
+    }
+
+    .custom-connect .dot-two {
+      bottom: 1px;
+      left: 1px;
+    }
+
+    .custom-connect .dot-three {
+      bottom: 1px;
+      right: 1px;
+    }
+
+    .custom-connect::before,
+    .custom-connect::after {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 2px;
+      background: currentColor;
+      top: 15px;
+      transform-origin: center;
+      opacity: .9;
+    }
+
+    .custom-connect::before {
+      left: 0;
+      transform: rotate(-48deg);
+    }
+
+    .custom-connect::after {
+      right: 0;
+      transform: rotate(48deg);
     }
 
     /* RESPONSIVE */
@@ -483,11 +636,6 @@
       .nav a {
         padding: 9px 10px;
         font-size: 11px;
-        gap: 5px;
-      }
-
-      .nav a i {
-        font-size: 12px;
       }
 
       .hero {
@@ -500,10 +648,19 @@
         width: 100%;
       }
 
+      /* MOBILE WELCOME */
+
       .welcome {
         font-size: 31px;
         padding-left: 15px;
         text-align: center;
+        letter-spacing: 1px;
+      }
+
+      .welcome::after {
+        font-size: 13px;
+        letter-spacing: 5px;
+        margin-top: 3px;
       }
 
       .main-title {
@@ -532,7 +689,7 @@
       .stats {
         left: 3%;
         right: 3%;
-        bottom: 93px;
+        bottom: 65px;
         justify-content: center;
         border-radius: 18px;
       }
@@ -577,7 +734,14 @@
       .float-btn {
         width: 43px;
         height: 43px;
-        font-size: 19px;
+      }
+
+      .custom-chat {
+        transform: scale(.78);
+      }
+
+      .custom-connect {
+        transform: scale(.78);
       }
     }
 
@@ -585,10 +749,6 @@
       .nav a {
         padding: 8px;
         font-size: 10px;
-      }
-
-      .nav a i {
-        display: none;
       }
 
       .stat {
@@ -600,6 +760,7 @@
         font-size: 9px;
       }
     }
+
   </style>
 </head>
 
@@ -624,39 +785,24 @@
       <!-- NAVIGATION -->
       <nav class="nav">
 
-        <a href="index.html" class="active">
-          <i class="fa-solid fa-house"></i> Home
-        </a>
+        <a href="index.html" class="active">Home</a>
 
-        <a href="world-nature.html">
-          <i class="fa-solid fa-tree"></i> Wild Nature
-        </a>
+        <a href="explore-gallery.html">Explore Gallery</a>
 
-        <a href="explore-gallery.html">
-          <i class="fa-solid fa-images"></i> Explore Gallery
-        </a>
+        <a href="world-nature.html">World Nature</a>
 
-        <a href="my-photography.html">
-          <i class="fa-solid fa-camera"></i> My Photography
-        </a>
+        <a href="my-photography.html">My Photography</a>
 
-        <a href="videos.html">
-          <i class="fa-solid fa-circle-play"></i> Videos
-        </a>
+        <a href="videos.html">Videos</a>
 
-        <a href="about.html">
-          <i class="fa-solid fa-user"></i> About Me
-        </a>
+        <a href="about.html">About Me</a>
 
-        <a href="contact.html">
-          <i class="fa-regular fa-envelope"></i> Contact
-        </a>
+        <a href="contact.html">Contact</a>
 
       </nav>
 
       <!-- LOGIN -->
       <a href="login.html" class="login">
-        <i class="fa-solid fa-circle-user"></i>
         Login
       </a>
 
@@ -692,12 +838,6 @@
             <i class="fa-solid fa-leaf"></i>
             Explore Gallery
             <i class="fa-solid fa-arrow-right"></i>
-          </a>
-
-          <a href="videos.html"
-             class="btn btn-secondary">
-            <i class="fa-solid fa-circle-play"></i>
-            Watch Videos
           </a>
 
         </div>
@@ -746,20 +886,35 @@
     <!-- FLOATING BUTTONS -->
     <div class="floating">
 
+      <!-- WHATSAPP -->
       <a href="https://wa.me/8801951745505"
          target="_blank"
          rel="noopener noreferrer"
          class="float-btn"
-         aria-label="WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
+         aria-label="Contact on WhatsApp"
+         title="Message">
+
+        <span class="custom-chat">
+          <span></span>
+        </span>
+
       </a>
 
+
+      <!-- FACEBOOK -->
       <a href="https://www.facebook.com/shahriar.ahsan.samy.802530"
          target="_blank"
          rel="noopener noreferrer"
          class="float-btn"
-         aria-label="Facebook">
-        <i class="fa-brands fa-facebook-f"></i>
+         aria-label="Visit Facebook"
+         title="Connect">
+
+        <span class="custom-connect">
+          <span class="dot dot-one"></span>
+          <span class="dot dot-two"></span>
+          <span class="dot dot-three"></span>
+        </span>
+
       </a>
 
     </div>
