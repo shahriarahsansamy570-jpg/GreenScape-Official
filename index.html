@@ -7,19 +7,15 @@
 
   <title>Green Scape | Discover the Beauty of Nature</title>
 
-  <meta name="description"
-    content="Explore beautiful nature photography, green fields, rivers, forests and sunsets at Green Scape.">
+  <meta name="description" content="Explore beautiful nature photography, green fields, rivers, forests and sunsets at Green Scape.">
 
-  <meta name="google-site-verification"
-    content="uOqGP7ETZB_D8IT_ed-zaPVyfs4OsnUCELp2U5qM3cA">
+  <meta name="google-site-verification" content="uOqGP7ETZB_D8IT_ed-zaPVyfs4OsnUCELp2U5qM3cA">
 
   <meta property="og:site_name" content="Green Scape">
   <meta property="og:title" content="Green Scape | Discover the Beauty of Nature">
-  <meta property="og:description"
-    content="Explore beautiful nature photography, green fields, rivers, forests and sunsets at Green Scape.">
+  <meta property="og:description" content="Explore beautiful nature photography, green fields, rivers, forests and sunsets.">
 
-  <link rel="canonical"
-    href="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
+  <link rel="canonical" href="https://shahriarahsansamy570-jpg.github.io/GreenScape-Official/">
 
   <link rel="stylesheet" href="style.css">
 
@@ -27,6 +23,96 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* HOME SEARCH */
+
+    .bon-search {
+      width: min(540px, 100%);
+      margin: 25px 0 0 35px;
+    }
+
+    .bon-search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px;
+
+      background: rgba(0, 20, 10, .82);
+      border: 1px solid rgba(184, 245, 200, .65);
+      border-radius: 40px;
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      box-shadow: 0 5px 22px rgba(0,0,0,.25);
+    }
+
+    .bon-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 15px;
+
+      border: none;
+      outline: none;
+      background: transparent;
+
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+    }
+
+    .bon-search input::placeholder {
+      color: #d5e6d9;
+    }
+
+    .bon-search button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 30px;
+
+      background: linear-gradient(135deg, #53c982, #087d45);
+      color: #fff;
+
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .bon-search button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 16px rgba(128,214,154,.6);
+    }
+
+    .bon-search-hint {
+      margin: 9px 0 0 12px;
+      color: #e5f0e7;
+      font-size: 11px;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    @media (max-width: 700px) {
+      .bon-search {
+        width: 100%;
+        margin: 22px 0 0;
+      }
+
+      .bon-search input {
+        font-size: 12px;
+        padding: 10px;
+      }
+
+      .bon-search button {
+        padding: 10px 15px;
+        font-size: 11px;
+      }
+
+      .bon-search-hint {
+        font-size: 10px;
+      }
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -39,46 +125,35 @@
   </script>
 </head>
 
-
 <body>
 
   <main class="bon-home">
 
     <!-- HEADER -->
-
     <header class="bon-header">
 
       <a href="index.html" class="bon-logo">
-        </span>❧ Green Scape</span> 
+        ❧ Green <span>Scape</span>
       </a>
 
       <nav class="bon-nav">
-
         <a href="index.html" class="bon-active">⌂ Home</a>
-
         <a href="explore-gallery.html">Explore Gallery</a>
-
         <a href="world-nature.html">World Nature</a>
-
         <a href="my-photography.html">My Photography</a>
-
         <a href="videos.html">Videos</a>
-
         <a href="about.html">About Me</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
-        <a href="contact.html">Contact</a>     
-  </nav>
-<a href="login.html" class="bon-login">
-  Login / Account
-</a>
-
-     
+      <a href="login.html" class="bon-login">
+        Login / Account
+      </a>
 
     </header>
 
 
-    <!-- MAIN HOME CONTENT -->
-
+    <!-- HERO SECTION -->
     <section class="bon-hero">
 
       <p class="bon-welcome">
@@ -86,7 +161,7 @@
       </p>
 
       <h1 class="bon-title">
-    <span>❧ Green Scape</span>
+        <span>❧ Green Scape</span>
       </h1>
 
       <p class="bon-tagline">
@@ -99,14 +174,40 @@
         sunsets. Discover the wonderful beauty of our nature.
       </p>
 
+
+      <!-- EXPLORE BUTTON -->
       <div class="bon-actions">
 
-         <a href="explore-gallery.html"
-          class="bon-button bon-button-primary">
+        <a href="explore-gallery.html"
+           class="bon-button bon-button-primary">
           ❧ Explore Gallery →
         </a>
 
-        </a>
+      </div>
+
+
+      <!-- HOME SEARCH -->
+      <div class="bon-search">
+
+        <form class="bon-search-form" id="natureSearchForm">
+
+          <input
+            type="search"
+            id="natureSearchInput"
+            placeholder="Search mountain, river, Bangladesh nature..."
+            aria-label="Search nature gallery"
+            required
+          >
+
+          <button type="submit">
+            Search →
+          </button>
+
+        </form>
+
+        <p class="bon-search-hint">
+          Explore mountains, rivers, waterfalls, flowers and more.
+        </p>
 
       </div>
 
@@ -114,7 +215,6 @@
 
 
     <!-- NATURE STATISTICS -->
-
     <section class="bon-bottom">
 
       <div class="bon-stats">
@@ -144,36 +244,118 @@
 
 
     <!-- FOOTER -->
-
     <footer class="bon-footer">
-      © 2026 Green Scape—
-      Crated by-Shahriar Ahsan Samy
+      © 2026 Green Scape — Created by Shahriar Ahsan Samy
     </footer>
 
   </main>
 
 
   <!-- FLOATING CONTACT BUTTONS -->
-
   <div class="bon-floating">
 
     <a class="bon-float-btn"
-      href="https://wa.me/8801951745505"
-      target="_blank"
-      rel="noopener"
-      aria-label="WhatsApp">
+       href="https://wa.me/8801951745505"
+       target="_blank"
+       rel="noopener"
+       aria-label="WhatsApp">
       ☏
     </a>
 
     <a class="bon-float-btn"
-      href="https://www.facebook.com/shahriar.ahsan.samy.802530"
-      target="_blank"
-      rel="noopener"
-      aria-label="Facebook">
+       href="https://www.facebook.com/shahriar.ahsan.samy.802530"
+       target="_blank"
+       rel="noopener"
+       aria-label="Facebook">
       ✉
     </a>
 
   </div>
+
+
+  <!-- SEARCH FUNCTION -->
+  <script>
+    const searchForm = document.getElementById("natureSearchForm");
+    const searchInput = document.getElementById("natureSearchInput");
+
+    searchForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const query = searchInput.value.trim().toLowerCase();
+
+      if (!query) return;
+
+      const searchRoutes = [
+        {
+          words: ["mountain", "mountains", "mountain view", "পর্বত", "পাহাড়"],
+          url: "mountains.html"
+        },
+        {
+          words: ["river", "rivers", "নদী"],
+          url: "rivers.html"
+        },
+        {
+          words: ["waterfall", "waterfalls", "jharna", "ঝর্ণা"],
+          url: "waterfall.html"
+        },
+        {
+          words: ["flower", "flowers", "ফুল"],
+          url: "flowers.html"
+        },
+        {
+          words: ["forest", "forests", "জঙ্গল", "বন"],
+          url: "forest.html"
+        },
+        {
+          words: ["animal", "animals", "প্রাণী"],
+          url: "animals.html"
+        },
+        {
+          words: ["bird", "birds", "পাখি"],
+          url: "birds.html"
+        },
+        {
+          words: ["sunset", "sunrise", "সূর্যাস্ত", "সূর্যোদয়"],
+          url: "sunset.html"
+        },
+        {
+          words: ["night", "night sky", "stars", "রাত"],
+          url: "night-sky.html"
+        },
+        {
+          words: ["sea", "beach", "ocean", "সমুদ্র", "সৈকত"],
+          url: "sea-beach.html"
+        },
+        {
+          words: ["green field", "green fields", "ধানক্ষেত", "মাঠ"],
+          url: "green-fields.html"
+        },
+        {
+          words: ["bangladesh", "bangladesh nature", "বাংলাদেশ"],
+          url: "world-nature.html"
+        },
+        {
+          words: ["nature", "gallery", "explore", "প্রকৃতি"],
+          url: "explore-gallery.html"
+        },
+        {
+          words: ["my photography", "my photos", "আমার ছবি"],
+          url: "my-photography.html"
+        }
+      ];
+
+      const match = searchRoutes.find(route =>
+        route.words.some(word => query.includes(word))
+      );
+
+      if (match) {
+        window.location.href = match.url;
+      } else {
+        window.location.href =
+          "explore-gallery.html?search=" + encodeURIComponent(query);
+      }
+    });
+  </script>
 
 </body>
 </html>
