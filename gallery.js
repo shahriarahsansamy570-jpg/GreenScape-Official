@@ -214,10 +214,23 @@ const GreenScapeGallery = {
       card.appendChild(image);
       card.appendChild(caption);
 
-      card.addEventListener("click", () => {
-        this.openLightbox(index);
-      });
+     card.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
 
+  console.log("Green Scape: Photo clicked!", index);
+
+  this.openLightbox(index);
+});
+
+image.style.cursor = "zoom-in";
+
+image.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  this.openLightbox(index);
+});
       container.appendChild(card);
     });
   },
