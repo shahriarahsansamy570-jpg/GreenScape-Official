@@ -414,10 +414,10 @@
             photo.failed = true;
             card.remove();
 
-            if (photos.every(item => item.failed)) {
-              gallery.innerHTML =
-                '<p class="message">No photographs found. Please check your JPG filenames and country folder.</p>';
-            }
+           if (photos.every(item => item.failed)) {
+  gallery.innerHTML =
+    '<p class="message">No uploaded photos are available yet.</p>';
+}
           };
 
           const caption = document.createElement('p');
