@@ -366,12 +366,11 @@
 
         const imageList = data[country];
 
-        if (!Array.isArray(imageList) || imageList.length === 0) {
-          gallery.innerHTML =
-            '<p class="message">No photographs added for ' +
-            countryName + ' yet.</p>';
-          return;
-        }
+            if (!Array.isArray(imageList) || imageList.length === 0) {
+  gallery.innerHTML =
+    '<p class="message">No uploaded photos are available yet.</p>';
+  return;
+}
 
         // Only JPG filenames, maximum 50 images per country.
         const validNames = imageList
