@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Country Gallery | Green Scape</title>
-  <meta name="description" content="Explore beautiful nature photography from around the world.">
+  <meta name="description" content="Explore beautiful nature photography from countries around the world at Green Scape.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -16,91 +20,146 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #06140d;
-      color: #fff;
       min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: white;
+      background:
+        linear-gradient(rgba(2,17,8,.93), rgba(2,20,9,.96)),
+        url("images/Sunset%20Rice%20Fields%20and%20Bamboo%20Hut.png")
+        center/cover fixed;
     }
 
     header {
-      text-align: center;
-      padding: 35px 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 6%;
+      background: rgba(0,20,8,.75);
+      border-bottom: 1px solid rgba(100,255,100,.25);
+      backdrop-filter: blur(12px);
     }
 
-    header h1 {
-      color: #a5e6ad;
-      font-size: 32px;
-      margin-bottom: 10px;
+    .logo {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
     }
 
-    header p {
-      color: #c5d8c9;
+    .logo span {
+      color: #75ff69;
     }
 
-    .back {
-      display: inline-block;
-      margin: 10px 0 25px;
-      padding: 11px 22px;
-      border: 1px solid #75c987;
-      border-radius: 30px;
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-buttons a {
       color: white;
       text-decoration: none;
+      padding: 10px 17px;
+      border: 1px solid #65ff65;
+      border-radius: 30px;
       transition: .3s;
+      font-size: 13px;
     }
 
-    .back:hover {
-      background: #75c987;
-      color: #06140d;
+    .nav-buttons a:hover {
+      background: #65ff65;
+      color: #06200a;
+      box-shadow: 0 0 18px #65ff65;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .hero small {
+      color: #8aff78;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin-top: 15px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 65px);
+    }
+
+    .hero h1 span {
+      color: #7aff68;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      color: #d0e7d1;
+      font-size: 15px;
     }
 
     .gallery {
-      width: 92%;
+      width: 90%;
       max-width: 1250px;
-      margin: auto;
+      margin: 25px auto 75px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      padding-bottom: 50px;
     }
 
     .photo-card {
       overflow: hidden;
-      border: 1px solid #285b39;
-      border-radius: 15px;
-      background: #10251a;
+      border: 1px solid rgba(105,255,105,.4);
+      border-radius: 18px;
+      background: rgba(8,48,20,.65);
+      transition: .35s;
       cursor: pointer;
-      transition: .3s;
     }
 
     .photo-card:hover {
-      transform: scale(1.035);
-      border-color: #a5e6ad;
-      box-shadow: 0 0 18px #75c98755;
+      transform: translateY(-6px);
+      border-color: #8aff72;
+      box-shadow: 0 0 25px rgba(105,255,105,.3);
     }
 
     .photo-card img {
-      display: block;
       width: 100%;
       height: 230px;
       object-fit: cover;
+      display: block;
+      transition: .4s;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-card p {
+      padding: 14px;
+      text-align: center;
+      color: #d0e7d1;
+      font-size: 14px;
+      overflow-wrap: anywhere;
     }
 
     .message {
-      grid-column: 1 / -1;
       text-align: center;
-      color: #c5d8c9;
-      padding: 40px 10px;
+      color: #c4e8c7;
+      padding: 25px;
+      grid-column: 1 / -1;
     }
 
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 1000;
-      background: rgba(0,0,0,.96);
+      z-index: 10;
+      background: rgba(0,0,0,.94);
       align-items: center;
       justify-content: center;
-      padding: 55px 55px;
+      padding: 20px;
     }
 
     .lightbox.active {
@@ -108,60 +167,100 @@
     }
 
     .lightbox img {
-      max-width: 100%;
+      max-width: 95%;
       max-height: 85vh;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 12px;
     }
 
-    .close, .prev, .next {
+    .lightbox button {
       position: absolute;
       color: white;
-      background: #183c26;
-      border: 1px solid #75c987;
+      cursor: pointer;
+      background: rgba(8,48,20,.9);
+      border: 1px solid #65ff65;
       border-radius: 50%;
       width: 44px;
       height: 44px;
-      font-size: 25px;
-      cursor: pointer;
+      font-size: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .close {
-      top: 15px;
-      right: 18px;
+      top: 18px;
+      right: 25px;
     }
 
     .prev {
-      left: 12px;
+      left: 15px;
     }
 
     .next {
-      right: 12px;
+      right: 15px;
     }
 
     footer {
+      padding: 25px 15px;
       text-align: center;
-      padding: 22px 10px;
-      color: #a8c5ad;
-      border-top: 1px solid #23442e;
+      color: #b7d9b9;
+      border-top: 1px solid rgba(100,255,100,.2);
+      background: rgba(0,15,5,.7);
+      font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 25px;
+    @media(max-width:800px) {
+      .gallery {
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
+      }
+
+      .photo-card img {
+        height: 190px;
+      }
+    }
+
+    @media(max-width:480px) {
+      header {
+        padding: 16px 4%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-buttons {
+        gap: 6px;
+      }
+
+      .nav-buttons a {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 2px;
       }
 
       .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 92%;
+        grid-template-columns: repeat(2,1fr);
         gap: 12px;
       }
 
       .photo-card img {
-        height: 155px;
+        height: 145px;
       }
 
-      .lightbox {
-        padding: 50px 42px;
+      .photo-card p {
+        font-size: 11px;
+        padding: 10px 5px;
       }
     }
   </style>
@@ -170,20 +269,31 @@
 <body>
 
   <header>
-    <h1 id="countryTitle">World Nature</h1>
-    <p>Discover the beauty of nature around the world.</p>
-    <a class="back" href="world-nature.html">← Back to World Nature</a>
+    <a href="index.html" class="logo">❧ Green <span>Scape</span></a>
+
+    <nav class="nav-buttons">
+      <a href="index.html">⌂ Home</a>
+      <a href="world-nature.html">World Nature</a>
+    </nav>
   </header>
 
+  <section class="hero">
+    <small id="countrySubtitle">DISCOVER THE BEAUTY OF NATURE</small>
+    <h1 id="countryTitle">Country <span>Gallery</span></h1>
+    <p id="countryDescription">
+      Explore beautiful nature, landscapes and amazing places around the world.
+    </p>
+  </section>
+
   <main class="gallery" id="gallery">
-    <p class="message">Loading photographs...</p>
+    <p class="message">Loading nature photographs...</p>
   </main>
 
   <div class="lightbox" id="lightbox">
-    <button class="close" id="closeBtn" aria-label="Close">×</button>
-    <button class="prev" id="prevBtn" aria-label="Previous">‹</button>
-    <img id="lightboxImage" src="" alt="Nature photograph">
-    <button class="next" id="nextBtn" aria-label="Next">›</button>
+    <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
+    <button class="prev" id="prevPhoto" aria-label="Previous">&#10094;</button>
+    <img id="largeImage" src="" alt="Nature photograph">
+    <button class="next" id="nextPhoto" aria-label="Next">&#10095;</button>
   </div>
 
   <footer>
@@ -210,31 +320,55 @@
 
     const gallery = document.getElementById("gallery");
     const title = document.getElementById("countryTitle");
+    const subtitle = document.getElementById("countrySubtitle");
+    const description = document.getElementById("countryDescription");
 
     let photos = [];
     let currentIndex = 0;
 
     if (!countryName) {
-      title.textContent = "Country Not Found";
+      title.innerHTML = 'Country <span>Not Found</span>';
       gallery.innerHTML =
         '<p class="message">Please select a country from World Nature.</p>';
     } else {
-      title.textContent = countryName + " Nature Gallery";
-      document.title = countryName + " Gallery | Green Scape";
+      title.innerHTML = countryName + ' <span>Gallery</span>';
+      subtitle.textContent = 'DISCOVER THE BEAUTY OF ' + countryName.toUpperCase();
+      description.textContent =
+        'Explore beautiful nature, landscapes and amazing places in ' + countryName + '.';
+
+      document.title = countryName + ' Gallery | Green Scape';
+
       loadPhotos();
     }
 
-    function imagePath(number, extension) {
-      return "images/World%20Nature/" +
-        encodeURIComponent(countryName) + "/" +
-        String(number).padStart(2, "0") + "." + extension;
+    function getImagePath(number, extension) {
+      return 'images/World%20Nature/' +
+        encodeURIComponent(countryName) + '/' +
+        String(number).padStart(2, '0') + '.' + extension;
+    }
+
+    async function checkImage(number, extension) {
+      const path = getImagePath(number, extension);
+
+      try {
+        const response = await fetch(path, { method: 'HEAD' });
+
+        if (response.ok) {
+          photos.push({
+            number: number,
+            path: path
+          });
+        }
+      } catch (error) {
+        // Ignore missing image files.
+      }
     }
 
     async function loadPhotos() {
       gallery.innerHTML =
         '<p class="message">Loading ' + countryName + ' photographs...</p>';
 
-      const extensions = ["jpg", "jpeg", "png", "webp"];
+      const extensions = ['jpg', 'jpeg', 'png', 'webp'];
       const checks = [];
 
       for (let number = 1; number <= 100; number++) {
@@ -245,90 +379,92 @@
 
       await Promise.all(checks);
 
-      gallery.innerHTML = "";
+      photos.sort((a, b) => a.number - b.number);
+      gallery.innerHTML = '';
 
       if (photos.length === 0) {
         gallery.innerHTML =
-          '<p class="message">No photographs found. Please upload images named 01.jpg, 02.jpg, 03.jpg and so on into this country folder.</p>';
+          '<p class="message">No photographs found. Upload images named 01.jpg, 02.jpg, 03.jpg and so on into the ' +
+          countryName + ' folder.</p>';
         return;
       }
 
-      photos.sort((a, b) => a.number - b.number);
-
       photos.forEach((photo, index) => {
-        const card = document.createElement("div");
-        card.className = "photo-card";
+        const card = document.createElement('div');
+        card.className = 'photo-card';
 
-        const img = document.createElement("img");
+        const img = document.createElement('img');
         img.src = photo.path;
-        img.alt = countryName + " nature photograph " + photo.number;
-        img.loading = "lazy";
+        img.alt = countryName + ' Nature ' + photo.number;
+        img.loading = 'lazy';
+
+        const caption = document.createElement('p');
+        caption.textContent = countryName + ' Nature ' +
+          String(photo.number).padStart(2, '0');
 
         card.appendChild(img);
-        card.addEventListener("click", () => openLightbox(index));
+        card.appendChild(caption);
+
+        card.addEventListener('click', () => openLightbox(index));
 
         gallery.appendChild(card);
       });
     }
 
-    async function checkImage(number, extension) {
-      const path = imagePath(number, extension);
-
-      try {
-        const response = await fetch(path, { method: "HEAD" });
-
-        if (response.ok) {
-          photos.push({ number, path });
-        }
-      } catch (error) {
-        // Ignore unavailable image files.
-      }
-    }
-
     function openLightbox(index) {
       currentIndex = index;
       showPhoto();
-
-      document.getElementById("lightbox").classList.add("active");
+      document.getElementById('lightbox').classList.add('active');
     }
 
     function showPhoto() {
-      document.getElementById("lightboxImage").src =
+      document.getElementById('largeImage').src =
         photos[currentIndex].path;
     }
 
     function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("active");
+      document.getElementById('lightbox').classList.remove('active');
     }
 
     function nextPhoto() {
+      if (!photos.length) return;
       currentIndex = (currentIndex + 1) % photos.length;
       showPhoto();
     }
 
-    function prevPhoto() {
+    function previousPhoto() {
+      if (!photos.length) return;
       currentIndex =
         (currentIndex - 1 + photos.length) % photos.length;
       showPhoto();
     }
 
-    document.getElementById("closeBtn").addEventListener("click", closeLightbox);
-    document.getElementById("nextBtn").addEventListener("click", nextPhoto);
-    document.getElementById("prevBtn").addEventListener("click", prevPhoto);
+    document.getElementById('closeLightbox')
+      .addEventListener('click', closeLightbox);
 
-    document.getElementById("lightbox").addEventListener("click", event => {
-      if (event.target.id === "lightbox") closeLightbox();
-    });
+    document.getElementById('nextPhoto')
+      .addEventListener('click', nextPhoto);
 
-    document.addEventListener("keydown", event => {
-      if (!document.getElementById("lightbox").classList.contains("active")) return;
+    document.getElementById('prevPhoto')
+      .addEventListener('click', previousPhoto);
 
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowRight") nextPhoto();
-      if (event.key === "ArrowLeft") prevPhoto();
+    document.getElementById('lightbox')
+      .addEventListener('click', function(event) {
+        if (event.target.id === 'lightbox') {
+          closeLightbox();
+        }
+      });
+
+    document.addEventListener('keydown', function(event) {
+      if (!document.getElementById('lightbox').classList.contains('active')) {
+        return;
+      }
+
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowRight') nextPhoto();
+      if (event.key === 'ArrowLeft') previousPhoto();
     });
   </script>
 
 </body>
 </html>
-```
