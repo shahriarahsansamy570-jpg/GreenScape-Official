@@ -1,0 +1,334 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Country Gallery | Green Scape</title>
+  <meta name="description" content="Explore beautiful nature photography from around the world.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #06140d;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 15px 20px;
+    }
+
+    header h1 {
+      color: #a5e6ad;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #c5d8c9;
+    }
+
+    .back {
+      display: inline-block;
+      margin: 10px 0 25px;
+      padding: 11px 22px;
+      border: 1px solid #75c987;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .back:hover {
+      background: #75c987;
+      color: #06140d;
+    }
+
+    .gallery {
+      width: 92%;
+      max-width: 1250px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      padding-bottom: 50px;
+    }
+
+    .photo-card {
+      overflow: hidden;
+      border: 1px solid #285b39;
+      border-radius: 15px;
+      background: #10251a;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.035);
+      border-color: #a5e6ad;
+      box-shadow: 0 0 18px #75c98755;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .message {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #c5d8c9;
+      padding: 40px 10px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,.96);
+      align-items: center;
+      justify-content: center;
+      padding: 55px 55px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .close, .prev, .next {
+      position: absolute;
+      color: white;
+      background: #183c26;
+      border: 1px solid #75c987;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .close {
+      top: 15px;
+      right: 18px;
+    }
+
+    .prev {
+      left: 12px;
+    }
+
+    .next {
+      right: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 10px;
+      color: #a8c5ad;
+      border-top: 1px solid #23442e;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 25px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .photo-card img {
+        height: 155px;
+      }
+
+      .lightbox {
+        padding: 50px 42px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="countryTitle">World Nature</h1>
+    <p>Discover the beauty of nature around the world.</p>
+    <a class="back" href="world-nature.html">← Back to World Nature</a>
+  </header>
+
+  <main class="gallery" id="gallery">
+    <p class="message">Loading photographs...</p>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="closeBtn" aria-label="Close">×</button>
+    <button class="prev" id="prevBtn" aria-label="Previous">‹</button>
+    <img id="lightboxImage" src="" alt="Nature photograph">
+    <button class="next" id="nextBtn" aria-label="Next">›</button>
+  </div>
+
+  <footer>
+    © 2026 Green Scape — Created by Shahriar Ahsan Samy
+  </footer>
+
+  <script>
+    const countries = {
+      "bangladesh": "Bangladesh",
+      "pakistan": "Pakistan",
+      "saudi-arabia": "Saudi Arabia",
+      "oman": "Oman",
+      "switzerland": "Switzerland",
+      "japan": "Japan",
+      "norway": "Norway",
+      "canada": "Canada",
+      "china": "China",
+      "australia": "Australia"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const country = params.get("country");
+    const countryName = countries[country];
+
+    const gallery = document.getElementById("gallery");
+    const title = document.getElementById("countryTitle");
+
+    let photos = [];
+    let currentIndex = 0;
+
+    if (!countryName) {
+      title.textContent = "Country Not Found";
+      gallery.innerHTML =
+        '<p class="message">Please select a country from World Nature.</p>';
+    } else {
+      title.textContent = countryName + " Nature Gallery";
+      document.title = countryName + " Gallery | Green Scape";
+      loadPhotos();
+    }
+
+    function imagePath(number, extension) {
+      return "images/World%20Nature/" +
+        encodeURIComponent(countryName) + "/" +
+        String(number).padStart(2, "0") + "." + extension;
+    }
+
+    async function loadPhotos() {
+      gallery.innerHTML =
+        '<p class="message">Loading ' + countryName + ' photographs...</p>';
+
+      const extensions = ["jpg", "jpeg", "png", "webp"];
+      const checks = [];
+
+      for (let number = 1; number <= 100; number++) {
+        for (const extension of extensions) {
+          checks.push(checkImage(number, extension));
+        }
+      }
+
+      await Promise.all(checks);
+
+      gallery.innerHTML = "";
+
+      if (photos.length === 0) {
+        gallery.innerHTML =
+          '<p class="message">No photographs found. Please upload images named 01.jpg, 02.jpg, 03.jpg and so on into this country folder.</p>';
+        return;
+      }
+
+      photos.sort((a, b) => a.number - b.number);
+
+      photos.forEach((photo, index) => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const img = document.createElement("img");
+        img.src = photo.path;
+        img.alt = countryName + " nature photograph " + photo.number;
+        img.loading = "lazy";
+
+        card.appendChild(img);
+        card.addEventListener("click", () => openLightbox(index));
+
+        gallery.appendChild(card);
+      });
+    }
+
+    async function checkImage(number, extension) {
+      const path = imagePath(number, extension);
+
+      try {
+        const response = await fetch(path, { method: "HEAD" });
+
+        if (response.ok) {
+          photos.push({ number, path });
+        }
+      } catch (error) {
+        // Ignore unavailable image files.
+      }
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      showPhoto();
+
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function showPhoto() {
+      document.getElementById("lightboxImage").src =
+        photos[currentIndex].path;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    function nextPhoto() {
+      currentIndex = (currentIndex + 1) % photos.length;
+      showPhoto();
+    }
+
+    function prevPhoto() {
+      currentIndex =
+        (currentIndex - 1 + photos.length) % photos.length;
+      showPhoto();
+    }
+
+    document.getElementById("closeBtn").addEventListener("click", closeLightbox);
+    document.getElementById("nextBtn").addEventListener("click", nextPhoto);
+    document.getElementById("prevBtn").addEventListener("click", prevPhoto);
+
+    document.getElementById("lightbox").addEventListener("click", event => {
+      if (event.target.id === "lightbox") closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!document.getElementById("lightbox").classList.contains("active")) return;
+
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowRight") nextPhoto();
+      if (event.key === "ArrowLeft") prevPhoto();
+    });
+  </script>
+
+</body>
+</html>
+```
