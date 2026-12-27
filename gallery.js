@@ -1,8 +1,8 @@
 
 /* ==========================================
-   GREEN SCAPE - GALLERY SYSTEM
-   Version: 3.0
-   JSON Gallery + Fullscreen Lightbox
+   GREEN SCAPE - AUTOMATIC MEDIA GALLERY
+   Version: 4.0
+   Images + Videos + JSON Loader
 ========================================== */
 
 const GreenScapeGallery = {
@@ -15,6 +15,7 @@ const GreenScapeGallery = {
 
   worldFolder: "images/world/forest",
   personalFolder: "images/My Photography",
+  videoFolder: "videos",
 
   categories: {
     animals: "Animals",
@@ -28,10 +29,12 @@ const GreenScapeGallery = {
     "sea-beach": "Sea & Beach",
     sunset: "Sunset",
     waterfall: "Waterfall",
-    "my-photography": "My Photography"
+    "my-photography": "My Photography",
+    videos: "Videos"
   },
 
   imageExtensions: /\.(jpg|jpeg|png|webp|gif)$/i,
+  videoExtensions: /\.(mp4|webm|ogg)$/i,
 
   currentImages: [],
   currentIndex: 0,
@@ -49,6 +52,10 @@ const GreenScapeGallery = {
       return this.personalFolder;
     }
 
+    if (category === "videos") {
+      return this.videoFolder;
+    }
+
     if (this.categories[category]) {
       return `${this.worldFolder}/${category}`;
     }
@@ -56,15 +63,12 @@ const GreenScapeGallery = {
     return null;
   },
 
-  getImageURL(folder, filename) {
-
+  getMediaURL(folder, filename) {
     const fullPath = `${folder}/${filename}`;
-
     return `${this.siteBase}/${this.encodePath(fullPath)}`;
   },
 
   getCategory() {
-
     const element =
       document.querySelector("[data-gallery-category]");
 
@@ -77,7 +81,6 @@ const GreenScapeGallery = {
   },
 
   getGalleryContainer() {
-
     return document.querySelector(
       "[data-gallery-container], #galleryGrid, #photoGallery, #gallery, .gallery-grid, .photo-grid, .gallery-container"
     );
@@ -94,9 +97,11 @@ const GreenScapeGallery = {
     }
 
     const folder = this.getFolder(category);
+    const isVideoGallery = category === "videos";
 
-    container.innerHTML =
-      '<p class="message">Loading beautiful nature photos...</p>';
+    container.innerHTML = isVideoGallery
+      ? '<p class="message">Loading videos...</p>'
+      : '<p class="message">Loading beautiful nature photos...</p>';
 
     try {
 
@@ -106,9 +111,7 @@ const GreenScapeGallery = {
       );
 
       if (!response.ok) {
-        throw new Error(
-          `Gallery data error: ${response.status}`
-        );
+        throw new Error(`Gallery data error: ${response.status}`);
       }
 
       const data = await response.json();
@@ -124,20 +127,30 @@ const GreenScapeGallery = {
         filenames = categoryData.images;
       }
 
+      const extension = isVideoGallery
+        ? this.videoExtensions
+        : this.imageExtensions;
+
       filenames = filenames.filter(filename =>
         typeof filename === "string" &&
-        this.imageExtensions.test(filename)
+        extension.test(filename)
       );
 
       if (!filenames.length) {
         this.showMessage(
           container,
-          "No photos have been added yet."
+          isVideoGallery
+            ? "No videos have been added yet."
+            : "No photos have been added yet."
         );
         return;
       }
 
-      await this.displayImages(container, filenames, folder);
+      if (isVideoGallery) {
+        await this.displayVideos(container, filenames, folder);
+      } else {
+        await this.displayImages(container, filenames, folder);
+      }
 
     } catch (error) {
 
@@ -145,16 +158,13 @@ const GreenScapeGallery = {
 
       this.showMessage(
         container,
-        "Unable to load photos. Please check gallery-data.json."
+        "Unable to load gallery data. Please check gallery-data.json."
       );
     }
   },
 
-  // Check which image files actually exist
   checkImage(url) {
-
     return new Promise(resolve => {
-
       const image = new Image();
 
       image.onload = () => resolve(true);
@@ -164,7 +174,32 @@ const GreenScapeGallery = {
     });
   },
 
-  // Display available photos
+  checkVideo(url) {
+    return new Promise(resolve => {
+
+      const video = document.createElement("video");
+      let finished = false;
+
+      const done = result => {
+        if (finished) return;
+        finished = true;
+        video.removeAttribute("src");
+        video.load();
+        resolve(result);
+      };
+
+      video.preload = "metadata";
+
+      video.onloadedmetadata = () => done(true);
+      video.onerror = () => done(false);
+
+      video.src = url;
+      video.load();
+
+      setTimeout(() => done(false), 15000);
+    });
+  },
+
   async displayImages(container, filenames, folder) {
 
     container.innerHTML = "";
@@ -172,13 +207,10 @@ const GreenScapeGallery = {
     const checkedImages = await Promise.all(
       filenames.map(async filename => {
 
-        const url = this.getImageURL(folder, filename);
-
+        const url = this.getMediaURL(folder, filename);
         const available = await this.checkImage(url);
 
-        return available
-          ? { filename, url }
-          : null;
+        return available ? { filename, url } : null;
       })
     );
 
@@ -204,33 +236,73 @@ const GreenScapeGallery = {
       image.alt = item.filename;
       image.loading = "lazy";
       image.decoding = "async";
+      image.style.cursor = "zoom-in";
 
       const caption = document.createElement("p");
       caption.className = "photo-caption";
-
       caption.textContent =
         item.filename.replace(/\.[^/.]+$/, "");
 
       card.appendChild(image);
       card.appendChild(caption);
 
-     card.addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
+      card.addEventListener("click", () => {
+        this.openLightbox(index);
+      });
 
-  console.log("Green Scape: Photo clicked!", index);
+      container.appendChild(card);
+    });
+  },
 
-  this.openLightbox(index);
-});
+  async displayVideos(container, filenames, folder) {
 
-image.style.cursor = "zoom-in";
+    container.innerHTML = "";
 
-image.addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
+    const checkedVideos = await Promise.all(
+      filenames.map(async filename => {
 
-  this.openLightbox(index);
-});
+        const url = this.getMediaURL(folder, filename);
+        const available = await this.checkVideo(url);
+
+        return available ? { filename, url } : null;
+      })
+    );
+
+    const validVideos = checkedVideos.filter(Boolean);
+
+    if (!validVideos.length) {
+      this.showMessage(
+        container,
+        "No uploaded videos are available yet."
+      );
+      return;
+    }
+
+    validVideos.forEach(item => {
+
+      const card = document.createElement("div");
+      card.className = "photo-card video-card";
+
+      const video = document.createElement("video");
+
+      video.src = item.url;
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.setAttribute("controlsList", "nodownload");
+      video.style.width = "100%";
+      video.style.display = "block";
+      video.style.borderRadius = "12px";
+      video.style.background = "#000";
+
+      const caption = document.createElement("p");
+      caption.className = "photo-caption";
+      caption.textContent =
+        item.filename.replace(/\.[^/.]+$/, "");
+
+      card.appendChild(video);
+      card.appendChild(caption);
+
       container.appendChild(card);
     });
   },
@@ -246,7 +318,6 @@ image.addEventListener("click", (event) => {
     container.appendChild(paragraph);
   },
 
-  // Add Lightbox design automatically
   addLightboxStyles() {
 
     if (document.getElementById("greenScapeLightboxStyles")) {
@@ -254,7 +325,6 @@ image.addEventListener("click", (event) => {
     }
 
     const style = document.createElement("style");
-
     style.id = "greenScapeLightboxStyles";
 
     style.textContent = `
@@ -262,13 +332,11 @@ image.addEventListener("click", (event) => {
         display: none;
         position: fixed;
         inset: 0;
-        width: 100%;
-        height: 100%;
         z-index: 999999;
-        background: rgba(0, 0, 0, 0.96);
+        background: rgba(0,0,0,.96);
         align-items: center;
         justify-content: center;
-        padding: 65px 65px 75px;
+        padding: 65px;
       }
 
       .green-scape-lightbox.active {
@@ -276,100 +344,53 @@ image.addEventListener("click", (event) => {
       }
 
       .green-scape-lightbox .lightbox-image {
-        display: block;
         max-width: 100%;
         max-height: 82vh;
-        width: auto;
-        height: auto;
         object-fit: contain;
         border-radius: 12px;
-        box-shadow: 0 0 35px rgba(100, 255, 100, 0.18);
       }
 
       .green-scape-lightbox button {
         position: absolute;
-        border: 1px solid rgba(130, 255, 120, 0.5);
-        background: rgba(10, 45, 18, 0.85);
+        border: 1px solid rgba(130,255,120,.5);
+        background: rgba(10,45,18,.85);
         color: white;
         cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: 0.25s;
+        border-radius: 10px;
+        padding: 12px 18px;
+        font-size: 22px;
       }
 
       .green-scape-lightbox button:hover {
         background: #65ff65;
         color: #06200a;
-        box-shadow: 0 0 18px #65ff65;
       }
 
       .green-scape-lightbox .lightbox-close {
         top: 18px;
         right: 22px;
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        font-size: 32px;
-      }
-
-      .green-scape-lightbox .lightbox-prev,
-      .green-scape-lightbox .lightbox-next {
-        top: 50%;
-        transform: translateY(-50%);
-        width: 48px;
-        height: 58px;
-        border-radius: 12px;
-        font-size: 25px;
       }
 
       .green-scape-lightbox .lightbox-prev {
         left: 15px;
+        top: 50%;
       }
 
       .green-scape-lightbox .lightbox-next {
         right: 15px;
+        top: 50%;
       }
 
       .green-scape-lightbox .lightbox-caption {
         position: absolute;
         bottom: 22px;
-        left: 10px;
-        right: 10px;
-        text-align: center;
         color: #aaff9d;
-        font-size: 14px;
-        font-family: Arial, sans-serif;
+        text-align: center;
       }
 
       @media(max-width:600px) {
         .green-scape-lightbox {
-          padding: 65px 45px 75px;
-        }
-
-        .green-scape-lightbox .lightbox-image {
-          max-width: 100%;
-          max-height: 75vh;
-        }
-
-        .green-scape-lightbox .lightbox-prev,
-        .green-scape-lightbox .lightbox-next {
-          width: 34px;
-          height: 45px;
-          font-size: 19px;
-        }
-
-        .green-scape-lightbox .lightbox-prev {
-          left: 5px;
-        }
-
-        .green-scape-lightbox .lightbox-next {
-          right: 5px;
-        }
-
-        .green-scape-lightbox .lightbox-close {
-          top: 12px;
-          right: 12px;
+          padding: 50px 40px;
         }
       }
     `;
@@ -377,12 +398,9 @@ image.addEventListener("click", (event) => {
     document.head.appendChild(style);
   },
 
-  // Create Lightbox
   createLightbox() {
 
-    if (document.getElementById("greenScapeLightbox")) {
-      return;
-    }
+    if (document.getElementById("greenScapeLightbox")) return;
 
     this.addLightboxStyles();
 
@@ -393,17 +411,9 @@ image.addEventListener("click", (event) => {
 
     lightbox.innerHTML = `
       <button class="lightbox-close" aria-label="Close">&times;</button>
-
-      <button class="lightbox-prev" aria-label="Previous photo">
-        &#10094;
-      </button>
-
+      <button class="lightbox-prev" aria-label="Previous photo">&#10094;</button>
       <img class="lightbox-image" src="" alt="Nature photograph">
-
-      <button class="lightbox-next" aria-label="Next photo">
-        &#10095;
-      </button>
-
+      <button class="lightbox-next" aria-label="Next photo">&#10095;</button>
       <div class="lightbox-caption"></div>
     `;
 
@@ -419,7 +429,6 @@ image.addEventListener("click", (event) => {
       .addEventListener("click", () => this.nextImage());
 
     lightbox.addEventListener("click", event => {
-
       if (event.target === lightbox) {
         this.closeLightbox();
       }
@@ -431,14 +440,12 @@ image.addEventListener("click", (event) => {
     if (!this.currentImages.length) return;
 
     this.createLightbox();
-
     this.currentIndex = index;
 
     const lightbox =
       document.getElementById("greenScapeLightbox");
 
     lightbox.classList.add("active");
-
     document.body.style.overflow = "hidden";
 
     this.updateLightbox();
@@ -451,20 +458,16 @@ image.addEventListener("click", (event) => {
 
     if (!lightbox) return;
 
-    const image =
-      lightbox.querySelector(".lightbox-image");
-
-    const caption =
-      lightbox.querySelector(".lightbox-caption");
+    const image = lightbox.querySelector(".lightbox-image");
+    const caption = lightbox.querySelector(".lightbox-caption");
 
     const imageURL = this.currentImages[this.currentIndex];
 
     image.src = imageURL;
 
     caption.textContent =
-      decodeURIComponent(
-        imageURL.split("/").pop()
-      ).replace(/\.[^/.]+$/, "");
+      decodeURIComponent(imageURL.split("/").pop())
+        .replace(/\.[^/.]+$/, "");
   },
 
   previousImage() {
@@ -496,7 +499,6 @@ image.addEventListener("click", (event) => {
     if (!lightbox) return;
 
     lightbox.classList.remove("active");
-
     document.body.style.overflow = "";
   },
 
@@ -512,31 +514,18 @@ image.addEventListener("click", (event) => {
         return;
       }
 
-      if (event.key === "Escape") {
-        this.closeLightbox();
-      }
-
-      if (event.key === "ArrowLeft") {
-        this.previousImage();
-      }
-
-      if (event.key === "ArrowRight") {
-        this.nextImage();
-      }
+      if (event.key === "Escape") this.closeLightbox();
+      if (event.key === "ArrowLeft") this.previousImage();
+      if (event.key === "ArrowRight") this.nextImage();
     });
   },
 
   init() {
-
     this.setupKeyboard();
     this.loadGallery();
   }
 };
 
-
-// Start gallery after page loads
 document.addEventListener("DOMContentLoaded", () => {
-
   GreenScapeGallery.init();
-
 });
