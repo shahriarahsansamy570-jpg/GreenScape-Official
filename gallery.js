@@ -1,44 +1,46 @@
 
 /* ==========================================
-   GREEN SCAPE - JSON BASED GALLERY SYSTEM
-   ========================================== */
+   GREEN SCAPE - GALLERY SYSTEM
+   Version: 2.0
+   Uses gallery-data.json
+========================================== */
 
 const GreenScapeGallery = {
 
-  owner: "shahriari...".replace("...", "ahsansamy570-jpg"),
+  // GitHub information
+  owner: "shahriarahsansamy570-jpg",
   repository: "GreenScape-Official",
 
-  // GitHub Pages image location
+  // GitHub Pages website address
   siteBase:
-    "https://shahriari...".replace("...", "ahsansamy570-jpg") +
-    ".github.io/GreenScape-Official",
+    "https://shahriarahsansamy570-jpg.github.io/GreenScape-Official",
 
-  // Main image folder
-  rootFolder: "images/world/forest",
-
-  // My Photography folder
+  // Image folders
+  worldFolder: "images/world/forest",
   personalFolder: "images/My Photography",
 
-  // Supported image formats
-  imageFormats: /\.(jpg|jpeg|png|webp|gif)$/i,
+  // Gallery categories
+  categories: {
+    animals: "Animals",
+    birds: "Birds",
+    flowers: "Flowers",
+    forest: "Forest",
+    "green-fields": "Green Fields",
+    mountains: "Mountains",
+    "night-sky": "Night Sky",
+    rivers: "Rivers",
+    "sea-beach": "Sea & Beach",
+    sunset: "Sunset",
+    waterfall: "Waterfall",
+    "my-photography": "My Photography"
+  },
 
-  // All gallery categories
-  categories: [
-    "animals",
-    "birds",
-    "flowers",
-    "forest",
-    "green-fields",
-    "mountains",
-    "night-sky",
-    "rivers",
-    "sea-beach",
-    "sunset",
-    "waterfall",
-    "my-photography"
-  ],
+  imageExtensions: /\.(jpg|jpeg|png|webp|gif)$/i,
 
-  // Encode folder and file names safely
+  currentImages: [],
+  currentIndex: 0,
+
+  // Encode folder names and filenames safely
   encodePath(path) {
     return path
       .split("/")
@@ -46,180 +48,378 @@ const GreenScapeGallery = {
       .join("/");
   },
 
-  // Load gallery data from JSON
-  async load() {
+  // Get the correct image folder
+  getFolder(category) {
 
-    const gallery = document.querySelector(
-      "[data-gallery-category]"
-    );
+    if (category === "my-photography") {
+      return this.personalFolder;
+    }
 
-    if (!gallery) return;
+    if (this.categories[category]) {
+      return `${this.worldFolder}/${category}`;
+    }
 
-    const category = gallery.dataset.galleryCategory;
+    return null;
+  },
 
-    if (!this.categories.includes(category)) {
-      gallery.innerHTML =
-        '<p class="message">Invalid gallery category.</p>';
+  // Get image URL
+  getImageURL(folder, filename) {
+
+    const fullPath = `${folder}/${filename}`;
+
+    return `${this.siteBase}/${this.encodePath(fullPath)}`;
+  },
+
+  // Find gallery category from HTML
+  getCategory() {
+
+    const elements = [
+      document.querySelector("[data-gallery-category]"),
+      document.body
+    ];
+
+    for (const element of elements) {
+      if (!element) continue;
+
+      const category =
+        element.getAttribute("data-gallery-category");
+
+      if (category && this.categories[category]) {
+        return category;
+      }
+    }
+
+    return null;
+  },
+
+  // Find gallery container
+  getGalleryContainer() {
+
+    const selectors = [
+      "[data-gallery-container]",
+      "#galleryGrid",
+      "#photoGallery",
+      "#gallery",
+      ".gallery-grid",
+      ".photo-grid",
+      ".gallery-container"
+    ];
+
+    for (const selector of selectors) {
+      const element = document.querySelector(selector);
+
+      if (element) return element;
+    }
+
+    return null;
+  },
+
+  // Load gallery data
+  async loadGallery() {
+
+    const category = this.getCategory();
+    const container = this.getGalleryContainer();
+
+    if (!category) {
+      console.error(
+        "Green Scape: Gallery category not found."
+      );
       return;
     }
 
-    gallery.innerHTML =
-      '<p class="message">Loading nature photographs...</p>';
+    if (!container) {
+      console.error(
+        "Green Scape: Gallery container not found."
+      );
+      return;
+    }
+
+    const folder = this.getFolder(category);
+
+    if (!folder) {
+      this.showMessage(
+        container,
+        "This gallery category was not found."
+      );
+      return;
+    }
+
+    container.innerHTML =
+      '<p class="gallery-loading">Loading beautiful nature photos...</p>';
 
     try {
 
-      // Load central gallery data
       const response = await fetch(
-        "./gallery-data.json",
+        `${this.siteBase}/gallery-data.json`,
         { cache: "no-cache" }
       );
 
       if (!response.ok) {
-        throw new Error("Gallery data could not be loaded.");
+        throw new Error(
+          `Could not load gallery-data.json (${response.status})`
+        );
       }
 
       const data = await response.json();
 
-      const filenames = data[category];
+      const categoryData = data[category];
 
-      if (!Array.isArray(filenames)) {
-        throw new Error("Category data not found.");
+      let filenames = [];
+
+      if (Array.isArray(categoryData)) {
+        filenames = categoryData;
+      } else if (categoryData && Array.isArray(categoryData.files)) {
+        filenames = categoryData.files;
+      } else if (categoryData && Array.isArray(categoryData.images)) {
+        filenames = categoryData.images;
       }
 
-      // Select the correct image folder
-      const folderPath =
-        category === "my-photography"
-          ? this.personalFolder
-          : `${this.rootFolder}/${category}`;
+      filenames = filenames.filter(filename =>
+        typeof filename === "string" &&
+        this.imageExtensions.test(filename)
+      );
 
-      gallery.innerHTML = "";
-
-      const imageNames = filenames
-        .filter(name =>
-          typeof name === "string" &&
-          this.imageFormats.test(name)
+      if (filenames.length === 0) {
+        this.showMessage(
+          container,
+          "No photos have been added to this gallery yet."
         );
-
-      if (imageNames.length === 0) {
-        gallery.innerHTML =
-          '<p class="message">No photographs found in this category yet.</p>';
         return;
       }
 
-      // Display images
-      imageNames.forEach(fileName => {
+      this.currentImages = filenames.map(filename =>
+        this.getImageURL(folder, filename)
+      );
 
-        const card = document.createElement("div");
-        card.className = "photo-card";
-
-        const image = document.createElement("img");
-
-        const imagePath =
-          `${folderPath}/${fileName}`;
-
-        const imageURL =
-          `${this.siteBase}/${this.encodePath(imagePath)}`;
-
-        image.src = imageURL;
-        image.alt = fileName;
-        image.loading = "lazy";
-
-        const caption = document.createElement("p");
-        caption.textContent = fileName;
-
-        card.appendChild(image);
-        card.appendChild(caption);
-
-        // Remove missing images instead of showing broken images
-        image.onerror = () => {
-          card.remove();
-
-          if (!gallery.querySelector(".photo-card")) {
-            gallery.innerHTML =
-              '<p class="message">No available photographs found in this category yet.</p>';
-          }
-        };
-
-        // Open image in lightbox
-        card.addEventListener("click", () => {
-
-          if (!image.complete || !image.naturalWidth) return;
-
-          const lightbox =
-            document.getElementById("lightbox");
-
-          const largeImage =
-            document.getElementById("largeImage");
-
-          if (lightbox && largeImage) {
-
-            largeImage.src = imageURL;
-            lightbox.style.display = "flex";
-
-          } else {
-
-            window.open(
-              imageURL,
-              "_blank",
-              "noopener"
-            );
-
-          }
-
-        });
-
-        gallery.appendChild(card);
-
-      });
+      this.displayImages(container, filenames, folder);
 
     } catch (error) {
 
-      console.error("Green Scape Gallery:", error);
+      console.error("Green Scape Gallery Error:", error);
 
-      gallery.innerHTML =
-        '<p class="message">Unable to load photographs. Please check gallery-data.json and your internet connection.</p>';
-
+      this.showMessage(
+        container,
+        "Unable to load photos. Please check gallery-data.json."
+      );
     }
+  },
+
+  // Display images
+  displayImages(container, filenames, folder) {
+
+    container.innerHTML = "";
+
+    filenames.forEach((filename, index) => {
+
+      const imageURL = this.getImageURL(folder, filename);
+
+      const card = document.createElement("div");
+      card.className = "photo-card";
+
+      const image = document.createElement("img");
+      image.src = imageURL;
+      image.alt = filename.replace(/\.[^/.]+$/, "");
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      const caption = document.createElement("p");
+      caption.className = "photo-caption";
+      caption.textContent = filename.replace(/\.[^/.]+$/, "");
+
+      image.onerror = () => {
+        card.remove();
+      };
+
+      card.appendChild(image);
+      card.appendChild(caption);
+
+      card.addEventListener("click", () => {
+        this.openLightbox(index);
+      });
+
+      container.appendChild(card);
+    });
+  },
+
+  // Show messages
+  showMessage(container, message) {
+
+    container.innerHTML = "";
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "gallery-message";
+    paragraph.textContent = message;
+
+    container.appendChild(paragraph);
+  },
+
+  // Create lightbox
+  createLightbox() {
+
+    if (document.getElementById("greenScapeLightbox")) {
+      return;
+    }
+
+    const lightbox = document.createElement("div");
+
+    lightbox.id = "greenScapeLightbox";
+    lightbox.className = "green-scape-lightbox";
+
+    lightbox.innerHTML = `
+      <button class="lightbox-close" aria-label="Close">&times;</button>
+
+      <button class="lightbox-prev" aria-label="Previous photo">
+        &#10094;
+      </button>
+
+      <img class="lightbox-image" src="" alt="Nature photograph">
+
+      <button class="lightbox-next" aria-label="Next photo">
+        &#10095;
+      </button>
+
+      <div class="lightbox-caption"></div>
+    `;
+
+    document.body.appendChild(lightbox);
+
+    lightbox.querySelector(".lightbox-close")
+      .addEventListener("click", () => this.closeLightbox());
+
+    lightbox.querySelector(".lightbox-prev")
+      .addEventListener("click", () => this.previousImage());
+
+    lightbox.querySelector(".lightbox-next")
+      .addEventListener("click", () => this.nextImage());
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        this.closeLightbox();
+      }
+    });
+  },
+
+  // Open lightbox
+  openLightbox(index) {
+
+    if (!this.currentImages.length) return;
+
+    this.createLightbox();
+
+    this.currentIndex = index;
+
+    const lightbox =
+      document.getElementById("greenScapeLightbox");
+
+    lightbox.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+    this.updateLightbox();
+  },
+
+  // Update lightbox image
+  updateLightbox() {
+
+    const lightbox =
+      document.getElementById("greenScapeLightbox");
+
+    if (!lightbox) return;
+
+    const image =
+      lightbox.querySelector(".lightbox-image");
+
+    const caption =
+      lightbox.querySelector(".lightbox-caption");
+
+    const imageURL = this.currentImages[this.currentIndex];
+
+    image.src = imageURL;
+
+    caption.textContent =
+      decodeURIComponent(
+        imageURL.split("/").pop()
+      ).replace(/\.[^/.]+$/, "");
+
+  },
+
+  // Previous image
+  previousImage() {
+
+    if (!this.currentImages.length) return;
+
+    this.currentIndex =
+      (this.currentIndex - 1 + this.currentImages.length) %
+      this.currentImages.length;
+
+    this.updateLightbox();
+  },
+
+  // Next image
+  nextImage() {
+
+    if (!this.currentImages.length) return;
+
+    this.currentIndex =
+      (this.currentIndex + 1) % this.currentImages.length;
+
+    this.updateLightbox();
+  },
+
+  // Close lightbox
+  closeLightbox() {
+
+    const lightbox =
+      document.getElementById("greenScapeLightbox");
+
+    if (!lightbox) return;
+
+    lightbox.classList.remove("active");
+
+    document.body.style.overflow = "";
+  },
+
+  // Keyboard controls
+  setupKeyboard() {
+
+    document.addEventListener("keydown", event => {
+
+      const lightbox =
+        document.getElementById("greenScapeLightbox");
+
+      if (!lightbox ||
+          !lightbox.classList.contains("active")) {
+        return;
+      }
+
+      if (event.key === "Escape") {
+        this.closeLightbox();
+      }
+
+      if (event.key === "ArrowLeft") {
+        this.previousImage();
+      }
+
+      if (event.key === "ArrowRight") {
+        this.nextImage();
+      }
+    });
+  },
+
+  // Start gallery
+  init() {
+
+    this.setupKeyboard();
+    this.loadGallery();
 
   }
 
 };
 
 
-// Close image lightbox
+// Start after page loads
 document.addEventListener("DOMContentLoaded", () => {
 
-  const lightbox =
-    document.getElementById("lightbox");
-
-  const closeButton =
-    document.getElementById("closeLightbox");
-
-  if (closeButton && lightbox) {
-
-    closeButton.addEventListener("click", () => {
-      lightbox.style.display = "none";
-    });
-
-    lightbox.addEventListener("click", event => {
-
-      if (event.target === lightbox) {
-        lightbox.style.display = "none";
-      }
-
-    });
-
-    // Close lightbox with Escape key
-    document.addEventListener("keydown", event => {
-
-      if (event.key === "Escape") {
-        lightbox.style.display = "none";
-      }
-
-    });
-
-  }
-
-  GreenScapeGallery.load();
+  GreenScapeGallery.init();
 
 });
