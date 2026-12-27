@@ -110,6 +110,7 @@
       gap: 22px;
     }
 
+    .photo-card,
     .video-card {
       overflow: hidden;
       border: 1px solid rgba(105,255,105,.4);
@@ -118,12 +119,14 @@
       transition: .35s;
     }
 
+    .photo-card:hover,
     .video-card:hover {
       transform: translateY(-6px);
       border-color: #8aff72;
       box-shadow: 0 0 25px rgba(105,255,105,.3);
     }
 
+    .photo-card video,
     .video-card video {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -132,6 +135,7 @@
       background: #07140c;
     }
 
+    .photo-card p,
     .video-card p {
       padding: 14px;
       text-align: center;
@@ -145,22 +149,6 @@
       color: #c4e8c7;
       padding: 25px;
       grid-column: 1 / -1;
-    }
-
-    .loader {
-      width: 34px;
-      height: 34px;
-      border: 3px solid rgba(117,255,105,.2);
-      border-top-color: #75ff69;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 15px;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
     }
 
     footer {
@@ -212,6 +200,7 @@
         gap: 12px;
       }
 
+      .photo-card p,
       .video-card p {
         font-size: 11px;
         padding: 10px 5px;
@@ -237,120 +226,21 @@
     <p>Experience beautiful nature through videos and moving moments.</p>
   </section>
 
-  <main class="gallery" id="videoGallery">
-    <div class="message">
-      <div class="loader"></div>
-      Loading nature videos...
-    </div>
+  <main
+    class="gallery"
+    id="videoGallery"
+    data-gallery-category="videos"
+    data-gallery-container>
+
+    <p class="message">Loading nature videos...</p>
+
   </main>
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
   </footer>
 
-  <script>
-    const videoGallery = document.getElementById("videoGallery");
-
-    const apiURL =
-      "https://api.github.com/repos/shahriarahsansamy570-jpg/GreenScape-Official/contents/videos";
-
-    async function loadVideos() {
-
-      videoGallery.innerHTML = `
-        <div class="message">
-          <div class="loader"></div>
-          Loading nature videos...
-        </div>
-      `;
-
-      try {
-        const response = await fetch(apiURL);
-
-        if (!response.ok) {
-          throw new Error("Unable to load videos.");
-        }
-
-        const files = await response.json();
-
-        const videos = files.filter(file =>
-          file.type === "file" &&
-          /\.(mp4|webm|ogg)$/i.test(file.name)
-        );
-
-        videos.sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
-
-        videoGallery.innerHTML = "";
-
-        if (videos.length === 0) {
-          videoGallery.innerHTML = `
-            <p class="message">
-              No Videos Available Yet.
-              <br>
-              Beautiful nature videos will appear here soon.
-            </p>
-          `;
-          return;
-        }
-
-        videos.forEach(file => {
-
-          const card = document.createElement("div");
-          card.className = "video-card";
-
-          const video = document.createElement("video");
-          video.controls = true;
-          video.preload = "metadata";
-          video.playsInline = true;
-
-          const source = document.createElement("source");
-          source.src = file.download_url;
-
-          const extension = file.name.split(".").pop().toLowerCase();
-
-          source.type = {
-            mp4: "video/mp4",
-            webm: "video/webm",
-            ogg: "video/ogg"
-          }[extension];
-
-          video.appendChild(source);
-
-          video.addEventListener("error", () => {
-            card.querySelector("p").textContent =
-              "Video Not Available";
-          });
-
-          const title = document.createElement("p");
-
-          title.textContent = file.name.replace(
-            /\.[^/.]+$/, ""
-          );
-
-          card.appendChild(video);
-          card.appendChild(title);
-
-          videoGallery.appendChild(card);
-
-        });
-
-      } catch (error) {
-
-        videoGallery.innerHTML = `
-          <p class="message">
-            Videos Not Available.
-            <br>
-            Please check your internet connection and try again.
-          </p>
-        `;
-
-        console.error(error);
-      }
-    }
-
-    loadVideos();
-  </script>
+  <script src="gallery.js" defer></script>
 
 </body>
 </html>
