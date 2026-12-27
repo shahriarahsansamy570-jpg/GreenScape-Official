@@ -332,94 +332,140 @@
         '<p class="message">Please select a country from World Nature.</p>';
     } else {
       title.innerHTML = countryName + ' <span>Gallery</span>';
-      subtitle.textContent = 'DISCOVER THE BEAUTY OF ' + countryName.toUpperCase();
+      subtitle.textContent =
+        'DISCOVER THE BEAUTY OF ' + countryName.toUpperCase();
+
       description.textContent =
-        'Explore beautiful nature, landscapes and amazing places in ' + countryName + '.';
+        'Explore beautiful nature, landscapes and amazing places in ' +
+        countryName + '.';
 
       document.title = countryName + ' Gallery | Green Scape';
 
       loadPhotos();
     }
 
-    function getImagePath(number, extension) {
+    function getImagePath(fileName) {
       return 'images/World%20Nature/' +
         encodeURIComponent(countryName) + '/' +
-        String(number).padStart(2, '0') + '.' + extension;
-    }
-
-    async function checkImage(number, extension) {
-      const path = getImagePath(number, extension);
-
-      try {
-        const response = await fetch(path, { method: 'HEAD' });
-
-        if (response.ok) {
-          photos.push({
-            number: number,
-            path: path
-          });
-        }
-      } catch (error) {
-        // Ignore missing image files.
-      }
+        encodeURIComponent(fileName);
     }
 
     async function loadPhotos() {
       gallery.innerHTML =
         '<p class="message">Loading ' + countryName + ' photographs...</p>';
 
-      const extensions = ['jpg', 'jpeg', 'png', 'webp'];
-      const checks = [];
+      try {
+        // Only one request to load the country image list.
+        const response = await fetch('country-gallery-data.json');
 
-      for (let number = 1; number <= 100; number++) {
-        for (const extension of extensions) {
-          checks.push(checkImage(number, extension));
+        if (!response.ok) {
+          throw new Error('Could not load country gallery data.');
         }
-      }
 
-      await Promise.all(checks);
+        const data = await response.json();
 
-      photos.sort((a, b) => a.number - b.number);
-      gallery.innerHTML = '';
+        const imageList = data[country];
 
-      if (photos.length === 0) {
+        if (!Array.isArray(imageList) || imageList.length === 0) {
+          gallery.innerHTML =
+            '<p class="message">No photographs added for ' +
+            countryName + ' yet.</p>';
+          return;
+        }
+
+        // Only JPG filenames, maximum 50 images per country.
+        const validNames = imageList
+          .filter(name =>
+            typeof name === 'string' &&
+            /^\d{1,2}\.jpg$/i.test(name)
+          )
+          .slice(0, 50);
+
+        if (validNames.length === 0) {
+          gallery.innerHTML =
+            '<p class="message">No valid JPG photographs found.</p>';
+          return;
+        }
+
+        gallery.innerHTML = '';
+
+        validNames.forEach((fileName) => {
+          const photo = {
+            path: getImagePath(fileName),
+            name: fileName,
+            loaded: false,
+            failed: false
+          };
+
+          photos.push(photo);
+
+          const card = document.createElement('div');
+          card.className = 'photo-card';
+
+          const img = document.createElement('img');
+          img.src = photo.path;
+          img.alt = countryName + ' Nature ' + fileName;
+          img.loading = 'lazy';
+
+          img.onload = () => {
+            photo.loaded = true;
+          };
+
+          img.onerror = () => {
+            photo.failed = true;
+            card.remove();
+
+            if (photos.every(item => item.failed)) {
+              gallery.innerHTML =
+                '<p class="message">No photographs found. Please check your JPG filenames and country folder.</p>';
+            }
+          };
+
+          const caption = document.createElement('p');
+          caption.textContent =
+            countryName + ' Nature ' + fileName.replace('.jpg', '');
+
+          card.appendChild(img);
+          card.appendChild(caption);
+
+          card.addEventListener('click', () => {
+            if (photo.loaded && !photo.failed) {
+              openLightbox(photo);
+            }
+          });
+
+          gallery.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error(error);
+
         gallery.innerHTML =
-          '<p class="message">No photographs found. Upload images named 01.jpg, 02.jpg, 03.jpg and so on into the ' +
-          countryName + ' folder.</p>';
-        return;
+          '<p class="message">Could not load country gallery data. Please check country-gallery-data.json.</p>';
       }
-
-      photos.forEach((photo, index) => {
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-
-        const img = document.createElement('img');
-        img.src = photo.path;
-        img.alt = countryName + ' Nature ' + photo.number;
-        img.loading = 'lazy';
-
-        const caption = document.createElement('p');
-        caption.textContent = countryName + ' Nature ' +
-          String(photo.number).padStart(2, '0');
-
-        card.appendChild(img);
-        card.appendChild(caption);
-
-        card.addEventListener('click', () => openLightbox(index));
-
-        gallery.appendChild(card);
-      });
     }
 
-    function openLightbox(index) {
-      currentIndex = index;
+    function getAvailablePhotos() {
+      return photos.filter(photo => photo.loaded && !photo.failed);
+    }
+
+    function openLightbox(photo) {
+      const available = getAvailablePhotos();
+      currentIndex = available.indexOf(photo);
+
+      if (currentIndex < 0) return;
+
       showPhoto();
       document.getElementById('lightbox').classList.add('active');
     }
 
     function showPhoto() {
+      const available = getAvailablePhotos();
+
+      if (!available.length) return;
+
       document.getElementById('largeImage').src =
-        photos[currentIndex].path;
+        available[currentIndex].path;
     }
 
     function closeLightbox() {
@@ -427,15 +473,22 @@
     }
 
     function nextPhoto() {
-      if (!photos.length) return;
-      currentIndex = (currentIndex + 1) % photos.length;
+      const available = getAvailablePhotos();
+
+      if (!available.length) return;
+
+      currentIndex = (currentIndex + 1) % available.length;
       showPhoto();
     }
 
     function previousPhoto() {
-      if (!photos.length) return;
+      const available = getAvailablePhotos();
+
+      if (!available.length) return;
+
       currentIndex =
-        (currentIndex - 1 + photos.length) % photos.length;
+        (currentIndex - 1 + available.length) % available.length;
+
       showPhoto();
     }
 
