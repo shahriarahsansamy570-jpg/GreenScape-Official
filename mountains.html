@@ -151,35 +151,6 @@
       grid-column: 1 / -1;
     }
 
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      background: rgba(0,0,0,.94);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox img {
-      max-width: 95%;
-      max-height: 85vh;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .close {
-      position: absolute;
-      top: 18px;
-      right: 25px;
-      color: white;
-      font-size: 35px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
     footer {
       padding: 25px 15px;
       text-align: center;
@@ -262,14 +233,9 @@
     <p>Explore the majestic mountains, peaceful hills and beautiful landscapes of nature.</p>
   </section>
 
-  <main class="gallery" data-gallery-category="mountains">
+  <main class="gallery" data-gallery-category="mountains" data-gallery-container>
     <p class="message">Loading mountain photographs...</p>
   </main>
-
-  <div class="lightbox" id="lightbox">
-    <button class="close" id="closeLightbox" aria-label="Close">&times;</button>
-    <img id="largeImage" src="" alt="Mountain photograph">
-  </div>
 
   <footer>
     © 2026 Green Scape — Created by Shahriar Ahsan Samy
