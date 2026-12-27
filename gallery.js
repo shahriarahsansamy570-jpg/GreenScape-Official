@@ -1,12 +1,17 @@
 
 /* ==========================================
-   GREEN SCAPE - AUTOMATIC GALLERY SYSTEM
+   GREEN SCAPE - JSON BASED GALLERY SYSTEM
    ========================================== */
 
 const GreenScapeGallery = {
 
-  owner: "shahriarahsansamy570-jpg",
+  owner: "shahriari...".replace("...", "ahsansamy570-jpg"),
   repository: "GreenScape-Official",
+
+  // GitHub Pages image location
+  siteBase:
+    "https://shahriari...".replace("...", "ahsansamy570-jpg") +
+    ".github.io/GreenScape-Official",
 
   // Main image folder
   rootFolder: "images/world/forest",
@@ -17,7 +22,7 @@ const GreenScapeGallery = {
   // Supported image formats
   imageFormats: /\.(jpg|jpeg|png|webp|gif)$/i,
 
-  // Available categories
+  // All gallery categories
   categories: [
     "animals",
     "birds",
@@ -29,10 +34,19 @@ const GreenScapeGallery = {
     "rivers",
     "sea-beach",
     "sunset",
-    "waterfall"
+    "waterfall",
+    "my-photography"
   ],
 
-  // Load gallery automatically
+  // Encode folder and file names safely
+  encodePath(path) {
+    return path
+      .split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/");
+  },
+
+  // Load gallery data from JSON
   async load() {
 
     const gallery = document.querySelector(
@@ -43,21 +57,9 @@ const GreenScapeGallery = {
 
     const category = gallery.dataset.galleryCategory;
 
-    let folderPath;
-
-    if (category === "my-photography") {
-
-      folderPath = this.personalFolder;
-
-    } else if (this.categories.includes(category)) {
-
-      folderPath = `${this.rootFolder}/${category}`;
-
-    } else {
-
+    if (!this.categories.includes(category)) {
       gallery.innerHTML =
         '<p class="message">Invalid gallery category.</p>';
-
       return;
     }
 
@@ -66,74 +68,82 @@ const GreenScapeGallery = {
 
     try {
 
-      // Encode GitHub folder path
-      const encodedPath = folderPath
-        .split("/")
-        .map(part => encodeURIComponent(part))
-        .join("/");
-
-      // GitHub API URL
-      const apiURL =
-        `https://api.github.com/repos/${this.owner}/${this.repository}/contents/${encodedPath}`;
-
-      const response = await fetch(apiURL, {
-        headers: {
-          Accept: "application/vnd.github+json"
-        }
-      });
+      // Load central gallery data
+      const response = await fetch(
+        "./gallery-data.json",
+        { cache: "no-cache" }
+      );
 
       if (!response.ok) {
-        throw new Error(
-          `GitHub API error: ${response.status}`
-        );
+        throw new Error("Gallery data could not be loaded.");
       }
 
-      const files = await response.json();
+      const data = await response.json();
 
-      if (!Array.isArray(files)) {
-        throw new Error("Invalid folder response.");
+      const filenames = data[category];
+
+      if (!Array.isArray(filenames)) {
+        throw new Error("Category data not found.");
       }
 
-      // Find all image files
-      const images = files
-        .filter(file =>
-          file.type === "file" &&
-          this.imageFormats.test(file.name)
-        )
-        .sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
+      // Select the correct image folder
+      const folderPath =
+        category === "my-photography"
+          ? this.personalFolder
+          : `${this.rootFolder}/${category}`;
 
       gallery.innerHTML = "";
 
-      if (images.length === 0) {
+      const imageNames = filenames
+        .filter(name =>
+          typeof name === "string" &&
+          this.imageFormats.test(name)
+        );
 
+      if (imageNames.length === 0) {
         gallery.innerHTML =
           '<p class="message">No photographs found in this category yet.</p>';
-
         return;
       }
 
-      // Display images automatically
-      images.forEach(file => {
+      // Display images
+      imageNames.forEach(fileName => {
 
         const card = document.createElement("div");
         card.className = "photo-card";
 
         const image = document.createElement("img");
 
-        image.src = file.download_url;
-        image.alt = file.name;
+        const imagePath =
+          `${folderPath}/${fileName}`;
+
+        const imageURL =
+          `${this.siteBase}/${this.encodePath(imagePath)}`;
+
+        image.src = imageURL;
+        image.alt = fileName;
         image.loading = "lazy";
 
         const caption = document.createElement("p");
-        caption.textContent = file.name;
+        caption.textContent = fileName;
 
         card.appendChild(image);
         card.appendChild(caption);
 
+        // Remove missing images instead of showing broken images
+        image.onerror = () => {
+          card.remove();
+
+          if (!gallery.querySelector(".photo-card")) {
+            gallery.innerHTML =
+              '<p class="message">No available photographs found in this category yet.</p>';
+          }
+        };
+
         // Open image in lightbox
         card.addEventListener("click", () => {
+
+          if (!image.complete || !image.naturalWidth) return;
 
           const lightbox =
             document.getElementById("lightbox");
@@ -143,13 +153,13 @@ const GreenScapeGallery = {
 
           if (lightbox && largeImage) {
 
-            largeImage.src = file.download_url;
+            largeImage.src = imageURL;
             lightbox.style.display = "flex";
 
           } else {
 
             window.open(
-              file.download_url,
+              imageURL,
               "_blank",
               "noopener"
             );
@@ -164,10 +174,10 @@ const GreenScapeGallery = {
 
     } catch (error) {
 
-      console.error("GreenScape Gallery:", error);
+      console.error("Green Scape Gallery:", error);
 
       gallery.innerHTML =
-        '<p class="message">Unable to load photographs. Please check the folder name, repository settings or GitHub API limit.</p>';
+        '<p class="message">Unable to load photographs. Please check gallery-data.json and your internet connection.</p>';
 
     }
 
@@ -194,6 +204,15 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.addEventListener("click", event => {
 
       if (event.target === lightbox) {
+        lightbox.style.display = "none";
+      }
+
+    });
+
+    // Close lightbox with Escape key
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
         lightbox.style.display = "none";
       }
 
